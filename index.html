@@ -42,10 +42,11 @@ button,select,input{font:inherit;color:inherit}
 .hpic img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .hpic div{padding:10px 14px 12px;font-size:13px;color:#cfe3dc}.hpic b{display:block;color:var(--lime);font:700 20px "Inter Tight",Inter,sans-serif}
 .hero p{max-width:68ch;color:#cfe3dc;margin:14px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:28px;border-top:1px solid #ffffff33}
-.kpi{padding:14px 16px 4px 0;border-right:1px solid #ffffff22}.kpi:last-child{border-right:0}
-.kpi b{display:block;font:700 clamp(22px,2.6vw,32px)/1.1 "Inter Tight",Inter,sans-serif;color:var(--lime)}
-.kpi span{font-size:13px;color:#bcd6ce}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 0;margin-top:28px;border-top:1px solid #ffffff33;padding-top:14px}
+.kpi{padding:2px 14px 4px;border-left:1px solid #ffffff26}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi b{display:block;font:700 clamp(22px,2.3vw,30px)/1.15 "Inter Tight",Inter,sans-serif;color:var(--lime);white-space:nowrap}
+.kpi span{display:block;font-size:13px;line-height:1.35;color:#bcd6ce;margin-top:4px}
 .hero a{color:var(--lime)}
 </style>
 <header class="hero band"><div class="wrap">
@@ -267,12 +268,12 @@ eyebrow:'X Ads Repository · search "explee" · data pulled {d}',loading:"Loadin
 headline:'Explee bought {imp} X impressions with {n} ads, and {p} of them landed in {c}',
 lede:'{k} distinct creatives ran from {a} to {b}, across {acc} accounts. The best performer alone drew {top} impressions over {tn} ads. After {c}, the next markets were {next}.',
 hpicImp:'{imp} impressions',hpicSub:'Top creative · {n} ads · {a} accounts',
-kAds:'ads',kCr:'unique creatives',kImp:'impressions',kImpC:'impressions in {c}',kReach:'unique users (summed per ad)',kLive:'ads live now',kAcc:'accounts running them',
+kAds:'ads',kCr:'unique creatives',kImp:'impressions',kImpC:'impressions in {c}',kReach:'unique users (summed)',kLive:'ads live now',kAcc:'accounts running them',
 scopeAll:'Showing all {t} ads.',scopeF:'Filtered to {p}: {n} of {t} ads.',pLive:'live ads',pEnded:'ended ads',pDeleted:'deleted ads',pLast:'launched in last {n} days',pQ:'copy contains "{q}"',
 ovDayT:'Impressions by launch day',ovDayN:"Each ad's lifetime impressions, placed on the day it launched. Bars split by account.",
 ovCtyT:'Where the impressions went',ovCtyN:'Share of reported impressions by country. Click a country to filter the whole portal.',
 ovTopT:'Top 8 creatives',ovTopN:'Ranked by impressions under the current filters. Open a card for its copy, countries and every ad that used it.',
-tCost:'Cost model',kCost:'estimated spend (avg CPM {cpm})',ledeCost:'At assumed CPMs that is {cost} in spend, an average CPM of {cpm}.',mCost:'Est. spend',sCost:'Est. spend',cCost:'Est. spend',dCost:'Est. spend',cTier:'Market group',cShareCost:'Share of spend',
+tCost:'Cost model',kCost:'est. spend, avg CPM {cpm}',ledeCost:'At assumed CPMs that is {cost} in spend, an average CPM of {cpm}.',mCost:'Est. spend',sCost:'Est. spend',cCost:'Est. spend',dCost:'Est. spend',cTier:'Market group',cShareCost:'Share of spend',
 costT:'How spend is estimated',costIntro:"X does not publish spend in the Ads Repository, so every dollar figure in this portal is an estimate: each country's impressions multiplied by an assumed CPM (cost per 1,000 impressions). Change the CPMs below or pick a scenario, and every number in the portal updates.",costWhy:"Why these defaults: public 2025–2026 benchmarks put X's median CPM near $2 and broad-audience averages at $5–9, mostly from US campaigns. Explee's delivery looks like cheap, reach-optimized buying: 41% of impressions in Brazil, English-language targeting, very high volume per ad. So the base case sits below US benchmarks, with Brazil cheapest and Western and Nordic Europe most expensive.",costTotal:'Estimated total: {cost} at an average CPM of {cpm}',scenario:'Scenario',pLow:'Low',pBase:'Base',pHigh:'High',srcT:'Benchmarks used',tier_br:'Brazil',tier_west:'Western & Nordic EU',tier_south:'Southern EU',tier_east:'Central & Eastern EU',
 ovFmtT:'Format mix',ovTgtT:'Targeting used',nAds:'{n} ads',impAds:'{imp} · {n} ads',other:'Other',noMatch:'No ads match these filters.',
 crT:'Creative leaderboard',crN:'A creative is one image or video (or one text-only post). Many ads reuse the same creative across accounts and copy variants, so its numbers add up all of them.',
@@ -300,12 +301,12 @@ eyebrow:'X Ads Repository · поиск «explee» · данные на {d}',loa
 headline:'Explee получил {imp} показов в X с {n} объявлений. Главный рынок: {c}, {p} всех показов',
 lede:'Уникальных креативов: {k}, аккаунтов: {acc}, период с {a} по {b}. Лучший креатив в одиночку собрал {top} показов (объявлений: {tn}). Следующие рынки: {next}.',
 hpicImp:'{imp} показов',hpicSub:'Лучший креатив · объявлений: {n} · аккаунтов: {a}',
-kAds:'объявления',kCr:'уникальные креативы',kImp:'показы',kImpC:'показы, {c}',kReach:'уник. пользователи (сумма по объявлениям)',kLive:'активны сейчас',kAcc:'аккаунты',
+kAds:'объявления',kCr:'уникальные креативы',kImp:'показы',kImpC:'показы, {c}',kReach:'уник. пользователи (сумма)',kLive:'активны сейчас',kAcc:'аккаунты',
 scopeAll:'Показаны все объявления: {t}.',scopeF:'Фильтр: {p}. Объявлений: {n} из {t}.',pLive:'активные',pEnded:'завершённые',pDeleted:'удалённые',pLast:'запущены за {n} дн.',pQ:'текст содержит «{q}»',
 ovDayT:'Показы по дню запуска',ovDayN:'Все показы объявления отнесены ко дню его запуска. Столбцы разбиты по аккаунтам.',
 ovCtyT:'Куда ушли показы',ovCtyN:'Доля показов по странам. Нажмите на страну, чтобы отфильтровать весь портал.',
 ovTopT:'Топ-8 креативов',ovTopN:'Рейтинг по показам с учётом фильтров. Откройте карточку, чтобы увидеть тексты, страны и все объявления с этим креативом.',
-tCost:'Стоимость',kCost:'оценка затрат (средний CPM {cpm})',ledeCost:'По предполагаемым CPM это {cost} затрат, средний CPM {cpm}.',mCost:'Затраты',sCost:'Затраты',cCost:'Затраты',dCost:'Затраты',cTier:'Группа рынков',cShareCost:'Доля затрат',
+tCost:'Стоимость',kCost:'оценка затрат, CPM {cpm}',ledeCost:'По предполагаемым CPM это {cost} затрат, средний CPM {cpm}.',mCost:'Затраты',sCost:'Затраты',cCost:'Затраты',dCost:'Затраты',cTier:'Группа рынков',cShareCost:'Доля затрат',
 costT:'Как считается стоимость',costIntro:'X не раскрывает расходы в репозитории, поэтому все суммы в портале оценочные: показы в каждой стране умножаются на предполагаемый CPM (цена 1000 показов). Измените CPM ниже или выберите сценарий, и все цифры в портале пересчитаются.',costWhy:'Почему такие значения: публичные бенчмарки 2025–2026 дают медианный CPM в X около $2 и $5–9 для широких аудиторий, в основном по кампаниям в США. Доставка Explee похожа на дешёвую закупку на охват: 41% показов в Бразилии, таргетинг по английскому языку, очень большой объём на объявление. Поэтому базовый сценарий ниже американских бенчмарков: дешевле всего Бразилия, дороже всего Западная и Северная Европа.',costTotal:'Итого оценочно: {cost} при среднем CPM {cpm}',scenario:'Сценарий',pLow:'Низкий',pBase:'Базовый',pHigh:'Высокий',srcT:'Использованные бенчмарки',tier_br:'Бразилия',tier_west:'Западная и Северная Европа',tier_south:'Южная Европа',tier_east:'Центральная и Восточная Европа',
 ovFmtT:'Форматы',ovTgtT:'Таргетинг',nAds:'объявлений: {n}',impAds:'{imp} · объявлений: {n}',other:'Другие',noMatch:'Под эти фильтры объявлений нет.',
 crT:'Рейтинг креативов',crN:'Креатив: одно изображение или видео (или один текстовый пост). Многие объявления используют один креатив в разных аккаунтах и с разными текстами, поэтому его цифры суммируют их все.',
@@ -348,7 +349,7 @@ const TIERS=['br','west','south','east'];
 const PRESETS={low:{br:.5,west:1.8,south:1.1,east:.7},base:{br:.8,west:3,south:1.8,east:1.2},high:{br:1.5,west:5.5,south:3.2,east:2.2}};
 let CPM={...PRESETS.base};try{const sv=JSON.parse(localStorage.getItem('explee-cpm')||'null');if(sv&&TIERS.every(k=>typeof sv[k]==='number'&&sv[k]>=0))CPM=sv}catch(e){}
 const tierOf=c=>TIER_OF[c]||'west';const cpmOf=c=>CPM[tierOf(c)];
-const money=n=>'≈ '+CF.format(n);const cpmTxt=n=>CPF.format(n);
+const usd=n=>'$'+NF.format(Math.round(n));const money=n=>'≈ '+usd(n);const cpmTxt=n=>'$'+n.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
 const costIn=(a,c)=>c?(a.dm[c]?.[0]||0)*cpmOf(c)/1000:a.cost;
 const recost=()=>{if(ADS)ADS.forEach(a=>a.cost=a.del.reduce((x,[c,i])=>x+i*cpmOf(c)/1000,0))};
 const cn=c=>{try{return (DN&&DN.of(c))||CN[c]||c}catch(e){return CN[c]||c}};
@@ -398,7 +399,7 @@ function card(g,i,c){
 function kpis(ads){
   const imp=ads.reduce((s,a)=>s+impIn(a,st.c),0),reach=ads.reduce((s,a)=>s+reachIn(a,st.c),0),cost=ads.reduce((s,a)=>s+costIn(a,st.c),0);
   const crs=new Set(ads.map(a=>a.cr)).size,advs=new Set(ads.map(a=>a.adv)).size,act=ads.filter(a=>a.status==='ACTIVE').length;
-  $('#kpis').innerHTML=[[full(ads.length),t('kAds')],[crs,t('kCr')],[fmt(imp),st.c?t('kImpC',{c:cn(st.c)}):t('kImp')],[money(cost),t('kCost',{cpm:cpmTxt(imp?cost/imp*1000:0)})],[fmt(reach),t('kReach')],[act,t('kLive')],[advs,t('kAcc')]]
+  $('#kpis').innerHTML=[[full(ads.length),t('kAds')],[crs,t('kCr')],[fmt(imp),st.c?t('kImpC',{c:cn(st.c)}):t('kImp')],[usd(cost),t('kCost',{cpm:cpmTxt(imp?cost/imp*1000:0)})],[fmt(reach),t('kReach')],[act,t('kLive')],[advs,t('kAcc')]]
     .map(([b,s])=>`<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 }
 
@@ -546,7 +547,7 @@ function costView(){
   $('#costTotal').textContent=t('costTotal',{cost:money(tot),cpm:cpmTxt(imp?tot/imp*1000:0)});
   const pk=Object.keys(PRESETS).find(k=>TIERS.every(x=>PRESETS[k][x]===CPM[x]));
   document.querySelectorAll('#presets [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
-  $('#costTable').innerHTML=`<thead><tr><th>${t('cTier')}</th><th>${t('cCountries')}</th><th class="r">CPM, $</th><th class="r">${t('cImp')}</th><th class="r">${t('cCost')}</th><th class="r">${t('cShareCost')}</th></tr></thead><tbody>`+TIERS.map(k=>{const c=by[k].imp*CPM[k]/1000;return `<tr style="cursor:default"><td><b>${esc(t('tier_'+k))}</b></td><td style="max-width:360px">${esc([...by[k].cs].map(cn).join(', '))}</td><td class="r"><input class="cpmin" type="number" min="0" step="0.1" inputmode="decimal" data-t="${k}" value="${CPM[k]}" aria-label="CPM ${esc(t('tier_'+k))}"></td><td class="r num">${fmt(by[k].imp)}</td><td class="r num">${money(c)}</td><td class="r num">${pct(tot?c/tot:0)}</td></tr>`}).join('')+'</tbody>';
+  $('#costTable').innerHTML=`<thead><tr><th>${t('cTier')}</th><th>${t('cCountries')}</th><th class="r">CPM ($)</th><th class="r">${t('cImp')}</th><th class="r">${t('cCost')}</th><th class="r">${t('cShareCost')}</th></tr></thead><tbody>`+TIERS.map(k=>{const c=by[k].imp*CPM[k]/1000;return `<tr style="cursor:default"><td><b>${esc(t('tier_'+k))}</b></td><td style="max-width:360px">${esc([...by[k].cs].map(cn).join(', '))}</td><td class="r"><input class="cpmin" type="number" min="0" step="0.1" inputmode="decimal" data-t="${k}" value="${CPM[k]}" aria-label="CPM ${esc(t('tier_'+k))}"></td><td class="r num">${fmt(by[k].imp)}</td><td class="r num">${money(c)}</td><td class="r num">${pct(tot?c/tot:0)}</td></tr>`}).join('')+'</tbody>';
   $('#costTable').querySelectorAll('input[data-t]').forEach(inp=>inp.addEventListener('change',()=>{const v=parseFloat(String(inp.value).replace(',','.'));if(isFinite(v)&&v>=0){CPM[inp.dataset.t]=v;applyCpm()}else inp.value=CPM[inp.dataset.t]}));
 }
 function applyCpm(){try{localStorage.setItem('explee-cpm',JSON.stringify(CPM))}catch(e){}recost();headline();render()}
