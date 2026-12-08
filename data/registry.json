@@ -527,9 +527,10 @@
    "fmt": "IMAGE",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c53.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "recoveredFrom": "https://pbs.twimg.com/media/HVpTdH5WkAAkkVH?format=jpg&name=small"
   },
   {
    "id": "c54",
@@ -827,9 +828,10 @@
    "fmt": "IMAGE",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c83.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "recoveredFrom": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg"
   },
   {
    "id": "c84",
@@ -1237,9 +1239,10 @@
    "fmt": "VIDEO",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c124.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "recoveredFrom": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg"
   },
   {
    "id": "c125",
@@ -1247,9 +1250,10 @@
    "fmt": "IMAGE",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c125.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "recoveredFrom": "https://pbs.twimg.com/media/HVpcdbbWoAAnzKG?format=jpg&name=small"
   },
   {
    "id": "c126",

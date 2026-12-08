@@ -102,8 +102,30 @@ def main():
     ap.add_argument('--repo', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument('--redact', default='', help='comma-separated creative ids to hide (photos of well-known people)')
     ap.add_argument('--rebuild', action='store_true', help='only rebuild data.json from the store')
+    ap.add_argument('--images', help='JSON {creativeId: {data: dataURL, src}} of images recovered from posts on x.com')
+    ap.add_argument('--suspended', default='', help='comma-separated @handles that X has suspended (checked on x.com)')
     a = ap.parse_args()
     R = a.repo
+    if a.images or a.suspended:
+        reg = load(os.path.join(R, 'data/registry.json'), None)
+        acc = load(os.path.join(R, 'data/accounts.json'), {'suspended': []})
+        if a.suspended:
+            acc['suspended'] = sorted(set(acc['suspended']) | {x.strip().lstrip('@') for x in a.suspended.split(',') if x.strip()})
+            acc['checked'] = load(os.path.join(R, 'data/pulls.json'), [{}])[-1].get('date')
+            save(os.path.join(R, 'data/accounts.json'), acc)
+        if a.images:
+            imgs = json.load(open(a.images))
+            for c in reg['creatives']:
+                if c['id'] in imgs and not c.get('redacted'):
+                    raw = base64.b64decode(imgs[c['id']]['data'].split(',', 1)[1])
+                    rel = f"creatives/{c['id']}.jpg"
+                    with open(os.path.join(R, rel), 'wb') as f:
+                        f.write(raw)
+                    c['img'] = rel
+                    c['recoveredFrom'] = imgs[c['id']].get('src')
+            save(os.path.join(R, 'data/registry.json'), reg)
+        if not a.bundle:
+            a.rebuild = True
     if a.rebuild or a.redact:
         reg = load(os.path.join(R, 'data/registry.json'), None)
         if reg and a.redact:
@@ -274,10 +296,16 @@ def build_site(R, reg, ads_store, history, pulls):
         if c.get('redacted') and c.get('img') and os.path.exists(os.path.join(R, c['img'])):
             os.remove(os.path.join(R, c['img']))
             c['img'] = None
+    suspended = set(load(os.path.join(R, 'data/accounts.json'), {'suspended': []}).get('suspended', []))
+    for c in creatives:
+        if not c['img'] and not c['redacted'] and c['fmt'] in ('IMAGE', 'VIDEO'):
+            advs = {x['adv'] for x in out_ads if x['cr'] == c['id']}
+            if advs and advs <= suspended:
+                c['mediaNote'] = 'suspended'
     codes = {d[0] for x in out_ads for d in x['del']}
     starts = [x['start'] for x in out_ads if x['start']]
     lasts = [x['last'] for x in out_ads if x['last']]
-    data = {'asOf': pulls[-1]['date'], 'pulls': pulls, 'query': 'explee',
+    data = {'asOf': pulls[-1]['date'], 'pulls': pulls, 'query': 'explee', 'suspended': sorted(suspended),
             'period': {'from': min(starts) if starts else None, 'to': max(lasts) if lasts else None},
             'countries': {k: CN.get(k, k) for k in codes}, 'creatives': sorted(creatives, key=lambda c: int(re.sub(r'\D', '', c['id']) or 0)),
             'ads': out_ads}

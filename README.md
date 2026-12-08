@@ -17,6 +17,7 @@ Live: https://xadsexp-production.up.railway.app/ru · https://xadsexp-production
 | `data/ads.json` | Every ad ever seen, latest record from the repository. |
 | `data/history.json` | Impressions, reach and status of each ad at every pull. |
 | `data/registry.json` | Creative IDs with their image hash or copy key. Keeps IDs stable between pulls. `"redacted": true` hides an image. |
+| `data/accounts.json` | Accounts X has suspended (their posts and images are gone). |
 | `data/pulls.json` | One entry per pull: date, ads found, new ads, new creatives. |
 | `pipeline/collect_in_browser.js` | Collector that runs inside a browser tab on ads.x.com. |
 | `pipeline/merge.py` | Merges a collector bundle into `data/` and rebuilds `data.json`. |
@@ -36,8 +37,12 @@ only re-reads active and recent ads.
 6. `python3 -I pipeline/merge.py ~/Downloads/explee-ads-bundle-YYYY-MM-DD.json`
 7. Review the new creative images it lists. Any image built on a photo of a well-known person:
    `python3 -I pipeline/merge.py --redact c140,c141 --rebuild`
-8. Check locally: `PORT=4568 node server.js` and open http://localhost:4568/ru
-9. Commit and push to `main`, then in Railway run **Deploy latest commit** (Cmd+K) on the `xadsexp` service.
+8. Missing images: for image or video creatives without a picture, open one of their posts on x.com in the browser.
+   If the account is suspended, record it: `python3 -I pipeline/merge.py --suspended handle1,handle2`.
+   If the post is live, grab the post's media URL, save `{creativeId: {data: <jpeg data URL>, src}}` to a JSON file
+   from an ads.x.com tab (x.com blocks downloads), then `python3 -I pipeline/merge.py --images that.json`.
+9. Check locally: `PORT=4568 node server.js` and open http://localhost:4568/ru
+10. Commit and push to `main`, then in Railway run **Deploy latest commit** (Cmd+K) on the `xadsexp` service.
    Railway's GitHub app has no access to this repo, so pushes do not deploy by themselves.
 
 Merging never deletes anything: ads that vanish from search keep their last record, and the site shows
