@@ -118,6 +118,27 @@
       return { ads: ads.length, idsListed: ids.length, mediaWithImage: Object.keys(media).length, sizeMB: +(JSON.stringify(XR._bundle).length / 1e6).toFixed(2) };
     },
 
+    // Full-resolution originals for creatives that do not have one yet.
+    // map = output of `python3 -I pipeline/originals_map.py` ({creativeId: [adIds]}); call after XR.start() finished.
+    async originals(map) {
+      const toData = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+      const tryUrl = async u => { try { const r = await fetch(u, { mode: 'cors' }); if (!r.ok) return null; const b = await r.blob(); const bm = await createImageBitmap(b); return { data: await toData(b), w: bm.width, h: bm.height, src: u, type: b.type }; } catch { return null; } };
+      const out = {}, miss = [];
+      for (const [cid, ids] of Object.entries(map)) {
+        let got = null;
+        for (const id of ids) {
+          const a = ls.get('ad_' + id); const m = a && (a.post?.media || [])[0]; if (!m) continue;
+          const base = m.type === 'photo' ? m.url : (m.posterUrl || m.url); if (!base) continue;
+          got = await tryUrl(base + (base.includes('?') ? '&' : '?') + 'name=large') || await tryUrl(base); if (got) break;
+        }
+        if (got) out[cid] = got; else miss.push(cid);
+      }
+      const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `explee-creative-originals-${new Date().toLocaleDateString('en-CA')}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      return { saved: Object.keys(out).length, missing: miss };
+    },
+
     download() {
       if (!XR._bundle) return 'run await XR.bundle() first';
       const blob = new Blob([JSON.stringify(XR._bundle)], { type: 'application/json' });

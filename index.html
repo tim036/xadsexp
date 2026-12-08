@@ -151,6 +151,14 @@ h3{font-size:18px;margin-bottom:10px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .cc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
 .cc:hover{border-color:var(--g2)}
+.ccb{all:unset;display:flex;flex-direction:column;cursor:pointer;flex:1;box-sizing:border-box}.ccb:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.ccl{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13px}
+.ccl a,.ccl button{color:var(--g2);font-weight:600;text-decoration:none;border:0;background:none;padding:2px 0;cursor:pointer;font-size:13px}
+.ccl a:hover{text-decoration:underline}.ccl .mut{padding:2px 0}
+.dls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--g);color:var(--lime)!important;font-weight:600;font-size:14px;text-decoration:none!important}
+.btn2{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink)!important;font-weight:600;font-size:14px;text-decoration:none!important}
+.nodl .dlx{display:none!important}
 .cc .im{position:relative;aspect-ratio:1/1;background:var(--line);overflow:hidden}
 .cc .im img{width:100%;height:100%;object-fit:cover;display:block}
 .cc .im .txt{padding:44px 14px 14px;font-size:14px;line-height:1.4;height:100%;overflow:hidden;white-space:pre-line}
@@ -173,6 +181,7 @@ h3{font-size:18px;margin-bottom:10px}
 <section data-view="creatives">
   <h2 id="crTitle"></h2>
   <p class="note" data-i="crN"></p>
+  <div class="dls dlx"><a class="btn" href="downloads/explee_creatives_ranked.zip" download data-i="dlZip"></a><a class="btn2" href="downloads/explee_creatives_ranking.csv" download data-i="dlCsvCr"></a></div>
   <div class="sortrow" id="crSort"><span data-i="sortBy"></span>
     <button data-s="imp" data-i="sImp"></button><button data-s="cost" data-i="sCost"></button><button data-s="reach" data-i="sReach"></button><button data-s="per" data-i="sPer"></button><button data-s="perday" data-i="sPerday"></button><button data-s="n" data-i="sN"></button><button data-s="new" data-i="sNew"></button>
   </div>
@@ -224,6 +233,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
 <section data-view="ads">
   <h2 data-i="adsT"></h2>
   <p class="note" data-i="adsN"></p>
+  <div class="dls dlx"><a class="btn" href="downloads/explee_x_ads.csv" download data-i="dlCsvAds"></a><a class="btn2" href="data.json" download="explee_x_ads_data.json" data-i="dlJson"></a><a class="btn2" href="downloads/explee_creatives_ranked.zip" download data-i="dlZip"></a></div>
   <div class="scroll" style="margin-top:12px"><table id="adTable"></table></div>
   <div class="pager"><button id="adPrev" type="button" data-i="prev"></button><span class="note" id="adPage"></span><button id="adNext" type="button" data-i="next"></button></div>
 </section>
@@ -263,7 +273,7 @@ dialog::backdrop{background:#000a}
 .copy{white-space:pre-wrap;background:var(--card);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 8px}
 .dl a{color:var(--g2)}
 </style>
-  <div class="foot" id="foot"></div>
+  <div class="foot"><div id="foot"></div><div class="dls dlx" style="margin-top:10px"><span data-i="dlT"></span><a href="downloads/explee_creatives_ranked.zip" download data-i="dlZip"></a> · <a href="downloads/explee_creatives_ranking.csv" download data-i="dlCsvCr"></a> · <a href="downloads/explee_x_ads.csv" download data-i="dlCsvAds"></a> · <a href="data.json" download="explee_x_ads_data.json" data-i="dlJson"></a></div></div>
 </div></main>
 
 <dialog id="dlg"><div class="dx"><strong id="dlgT"></strong><button type="button" id="dlgX">✕</button></div><div id="dlgB"></div></dialog>
@@ -288,6 +298,7 @@ ovCtyT:'Where the impressions went',ovCtyN:'Share of reported impressions by cou
 ovTopT:'Top 8 creatives',ovTopN:'Ranked by impressions under the current filters. Open a card for its copy, countries and every ad that used it.',
 tCost:'Cost model',kCost:'est. spend, avg CPM {cpm}',ledeCost:'At assumed CPMs that is {cost} in spend, an average CPM of {cpm}.',mCost:'Est. spend',sCost:'Est. spend',cCost:'Est. spend',dCost:'Est. spend',cTier:'Market group',cShareCost:'Share of spend',
 costT:'How spend is estimated',costIntro:"X does not publish spend in the Ads Repository, so every dollar figure in this portal is an estimate: each country's impressions multiplied by an assumed CPM (cost per 1,000 impressions). Change the CPMs below or pick a scenario, and every number in the portal updates.",costWhy:"Why these defaults: public 2025–2026 benchmarks put X's median CPM near $2 and broad-audience averages at $5–9, mostly from US campaigns. Explee's delivery looks like cheap, reach-optimized buying: 41% of impressions in Brazil, English-language targeting, very high volume per ad. So the base case sits below US benchmarks, with Brazil cheapest and Western and Nordic Europe most expensive.",costTotal:'Estimated total: {cost} at an average CPM of {cpm}',scenario:'Scenario',pLow:'Low',pBase:'Base',pHigh:'High',srcT:'Benchmarks used',tier_br:'Brazil',tier_west:'Western & Nordic EU',tier_south:'Southern EU',tier_east:'Central & Eastern EU',
+dl:'Download',dlOrig:'Download original ({d})',repoL:'Ad Repository',postL:'Post on X',postGone:'Post removed (account suspended)',allAdsL:'All {n} ads',dlZip:'Download all creatives, ranked (ZIP)',dlCsvCr:'Creatives ranking (CSV)',dlCsvAds:'All ads (CSV)',dlJson:'Full data (JSON)',dlT:'Downloads:',
 suspT:'Account suspended by X',suspD:'X suspended the account that posted this ad, so the post and its image are gone. Delivery numbers remain.',suspB:'suspended by X',perT:'Impressions period',pulledT:'Data pulled',daysN:'{n} days',pullsN:'Updates',sinceT:'+{v} since {d}',newSince:'New since last update',scopeLbl:'Filters',showingAll:'All {t} ads, period {p}',showingF:'{n} of {t} ads, period {p}',fDay:'launched {d}',fTgt:'targeting: {x}',fLp:'landing: {x}',clearAll:'Clear all',remove:'Remove',allInCountry:'All creatives in {c}',
 adT:'Ad {id}',aImp:'Impressions',aReach:'Unique users',aFreq:'Frequency',aCost:'Est. spend',aDates:'Impressions from / to',aSched:'Scheduled',aDays:'Days with impressions',aPerDay:'Impressions per day',aTgt:'Targeting',aCopy:'Copy',aHist:'Impressions at each update',aCreative:'Creative',openCr:'Open creative',aPaid:'Paid for by',aBrand:'Brand',aLp:'Landing page',none:'none',
 ovFmtT:'Format mix',ovTgtT:'Targeting used',nAds:'{n} ads',impAds:'{imp} · {n} ads',other:'Other',noMatch:'No ads match these filters.',
@@ -323,6 +334,7 @@ ovCtyT:'Куда ушли показы',ovCtyN:'Доля показов по с�
 ovTopT:'Топ-8 креативов',ovTopN:'Рейтинг по показам с учётом фильтров. Откройте карточку, чтобы увидеть тексты, страны и все объявления с этим креативом.',
 tCost:'Стоимость',kCost:'оценка затрат, CPM {cpm}',ledeCost:'По предполагаемым CPM это {cost} затрат, средний CPM {cpm}.',mCost:'Затраты',sCost:'Затраты',cCost:'Затраты',dCost:'Затраты',cTier:'Группа рынков',cShareCost:'Доля затрат',
 costT:'Как считается стоимость',costIntro:'X не раскрывает расходы в репозитории, поэтому все суммы в портале оценочные: показы в каждой стране умножаются на предполагаемый CPM (цена 1000 показов). Измените CPM ниже или выберите сценарий, и все цифры в портале пересчитаются.',costWhy:'Почему такие значения: публичные бенчмарки 2025–2026 дают медианный CPM в X около $2 и $5–9 для широких аудиторий, в основном по кампаниям в США. Доставка Explee похожа на дешёвую закупку на охват: 41% показов в Бразилии, таргетинг по английскому языку, очень большой объём на объявление. Поэтому базовый сценарий ниже американских бенчмарков: дешевле всего Бразилия, дороже всего Западная и Северная Европа.',costTotal:'Итого оценочно: {cost} при среднем CPM {cpm}',scenario:'Сценарий',pLow:'Низкий',pBase:'Базовый',pHigh:'Высокий',srcT:'Использованные бенчмарки',tier_br:'Бразилия',tier_west:'Западная и Северная Европа',tier_south:'Южная Европа',tier_east:'Центральная и Восточная Европа',
+dl:'Скачать',dlOrig:'Скачать оригинал ({d})',repoL:'Ad Repository',postL:'Пост в X',postGone:'Пост удалён (аккаунт заблокирован)',allAdsL:'Все объявления ({n})',dlZip:'Скачать все креативы по рейтингу (ZIP)',dlCsvCr:'Рейтинг креативов (CSV)',dlCsvAds:'Все объявления (CSV)',dlJson:'Все данные (JSON)',dlT:'Скачать:',
 suspT:'Аккаунт заблокирован в X',suspD:'X заблокировал аккаунт, который публиковал это объявление, поэтому пост и картинка недоступны. Цифры показов сохранились.',suspB:'заблокирован в X',perT:'Период показов',pulledT:'Данные собраны',daysN:'{n} дн.',pullsN:'Обновлений',sinceT:'+{v} с {d}',newSince:'Новые с прошлого обновления',scopeLbl:'Фильтры',showingAll:'Все объявления: {t}, период {p}',showingF:'Объявлений: {n} из {t}, период {p}',fDay:'запуск {d}',fTgt:'таргетинг: {x}',fLp:'страница: {x}',clearAll:'Сбросить всё',remove:'Убрать',allInCountry:'Все креативы: {c}',
 adT:'Объявление {id}',aImp:'Показы',aReach:'Уник. пользователи',aFreq:'Частота',aCost:'Затраты',aDates:'Показы с / по',aSched:'Запланировано',aDays:'Дней с показами',aPerDay:'Показов в день',aTgt:'Таргетинг',aCopy:'Текст',aHist:'Показы на каждом обновлении',aCreative:'Креатив',openCr:'Открыть креатив',aPaid:'Оплачено',aBrand:'Бренд',aLp:'Страница',none:'нет',
 ovFmtT:'Форматы',ovTgtT:'Таргетинг',nAds:'объявлений: {n}',impAds:'{imp} · объявлений: {n}',other:'Другие',noMatch:'Под эти фильтры объявлений нет.',
@@ -406,13 +418,20 @@ function vis(cr,n){
   return `<div class="txt">${['IMAGE','VIDEO'].includes(cr.fmt)?`<span class="gone">${esc(t('gone'))}</span>`:''}${esc(cr.text.slice(0,n||240))}</div>`;
 }
 const thumbSm=cr=>cr.img?`<img class="th" src="${esc(cr.img)}" alt="" loading="lazy">`:`<span class="th tt">${esc(FMTn(cr.fmt))}</span>`;
+const repoUrl=id=>`https://ads.x.com/ads-repository/ads/${id}`;
+const postUrl=a=>`https://x.com/${a.adv}/status/${a.id}`;
+const isSusp=a=>(D.suspended||[]).includes(a.adv);
+const fileOf=cr=>cr.full||cr.img;
+const dlName=(cr,i)=>`explee_${i!=null?String(i+1).padStart(3,'0')+'_':''}${cr.id}${(fileOf(cr)||'.jpg').slice((fileOf(cr)||'.jpg').lastIndexOf('.'))}`;
+const linksRow=(g,i)=>{const top=[...g.ads].sort((a,b)=>b.imp-a.imp)[0];const cr=g.cr;
+  return `<div class="ccl">${fileOf(cr)?`<a class="dlx" href="${esc(fileOf(cr))}" download="${esc(dlName(cr,i))}">${esc(t('dl'))}</a>`:''}<a href="${repoUrl(esc(top.id))}" target="_blank" rel="noopener">${esc(t('repoL'))}</a>${isSusp(top)?`<span class="mut">${esc(t('postGone'))}</span>`:`<a href="${esc(postUrl(top))}" target="_blank" rel="noopener">${esc(t('postL'))}</a>`}${g.n>1?`<button type="button" data-cr="${esc(cr.id)}">${esc(t('allAdsL',{n:g.n}))}</button>`:''}</div>`};
 function card(g,i,c){
   const cr=g.cr;
-  return `<button class="cc" type="button" data-cr="${esc(cr.id)}"><div class="im">${vis(cr)}<span class="rk ${i===0?'top':''}">#${i+1}</span><span class="badge">${esc(FMTn(cr.fmt))}${g.active?' · '+esc(t('live',{n:g.active})):''}</span></div>
+  return `<div class="cc"><button class="ccb" type="button" data-cr="${esc(cr.id)}"><div class="im">${vis(cr)}<span class="rk ${i===0?'top':''}">#${i+1}</span><span class="badge">${esc(FMTn(cr.fmt))}${g.active?' · '+esc(t('live',{n:g.active})):''}</span></div>
   <div class="bd"><div class="big num">${fmt(g.imp)} <small>${esc(c?t('impIn',{c:cn(c)}):t('impWord'))}</small></div>
   <div class="mets"><span>${esc(t('mReach'))}</span><b class="num">${fmt(g.reach)}</b><span>${esc(t('mAds'))}</span><b class="num">${g.n}</b><span>${esc(t('mCost'))}</span><b class="num">${money(g.cost)}</b><span>${esc(t('mPer'))}</span><b class="num">${fmt(g.per)}</b><span>${esc(t('mRan'))}</span><b class="num">${dShort(g.first)} – ${dShort(g.last)}</b></div>
   <div class="chips">${g.topC.map(([cc,v])=>`<span class="chip">${esc(cn(cc))} ${fmt(v)}</span>`).join('')}</div>
-  <div class="hook">${esc(cr.hook)}</div></div></button>`;
+  <div class="hook">${esc(cr.hook)}</div></div></button>${linksRow(g,c?null:i)}</div>`;
 }
 
 const dLong=s=>s?new Date(s+'T00:00:00').toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):'—';
@@ -523,7 +542,7 @@ function topByCountry(){
     const idx=gs.filter(x=>x.imp>=Math.max(20000,tt*0.01)).map(x=>({x,r:(x.imp/tt)/((overall[x.cr.id]||1)/totAll)})).sort((a,b)=>b.r-a.r)[0];
     return `<div class="cc tbc"><button class="im" type="button" data-cr="${esc(g.cr.id)}">${vis(g.cr)}<span class="rk top">${esc(cn(c))}</span></button><div class="bd"><div class="big num">${fmt(g.imp)} <small>${esc(t('ofT',{t:fmt(tt),p:pct(g.imp/tt)}))} · ${money(g.cost)}</small></div><div class="hook">${esc(g.cr.hook)}</div>
     <div class="sub">${esc(t('runners'))}</div>${gs.slice(1,3).map(x=>mini(x,tt)).join('')}
-    ${idx&&idx.r>1.15?`<div class="sub">${esc(t('overIdx',{r:idx.r.toLocaleString(loc(),{maximumFractionDigits:1})}))}</div>${mini(idx.x,tt)}`:''}<button type="button" class="lnk" data-country="${esc(c)}" style="margin-top:6px;text-align:left">${esc(t('allInCountry',{c:cn(c)}))} →</button></div></div>`}).join('');
+    ${idx&&idx.r>1.15?`<div class="sub">${esc(t('overIdx',{r:idx.r.toLocaleString(loc(),{maximumFractionDigits:1})}))}</div>${mini(idx.x,tt)}`:''}<button type="button" class="lnk" data-country="${esc(c)}" style="margin-top:6px;text-align:left">${esc(t('allInCountry',{c:cn(c)}))} →</button></div>${linksRow(g,null)}</div>`}).join('');
   $('#tbcGrid').querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{setCountry(b.dataset.country);goto('creatives')});
 }
 
@@ -562,11 +581,13 @@ function openCreative(id){
   const variants={};ads.forEach(a=>{variants[a.text]=variants[a.text]||{n:0,imp:0};variants[a.text].n++;variants[a.text].imp+=a.imp});
   const ctry=Object.entries(g.ctry).sort((x,y)=>y[1]-x[1]);
   $('#dlgT').textContent=t('dlgT',{f:FMTn(cr.fmt),imp:fmt(g.imp),n:g.n});
-  $('#dlgB').innerHTML=`<div class="dl"><div>${cr.img?`<img src="${esc(cr.img)}" alt="">`:`<div class="cc" style="cursor:default"><div class="im">${vis(cr,600)}</div></div>`}${cr.video?`<p class="note">${esc(t('video'))}</p>`:''}${cr.card?`<p class="note">${esc(t('card'))}: <b>${esc(cr.card)}</b></p>`:''}
+  const topA=[...ads].sort((x,y)=>y.imp-x.imp)[0];
+  const bar=`<div class="dls" style="margin:0 0 14px">${fileOf(cr)?`<a class="btn dlx" href="${esc(fileOf(cr))}" download="${esc(dlName(cr,null))}">${esc(cr.w?t('dlOrig',{d:cr.w+'×'+cr.h}):t('dl'))}</a>`:''}<a class="btn2" href="${repoUrl(esc(topA.id))}" target="_blank" rel="noopener">${esc(t('repoL'))}</a>${isSusp(topA)?'':`<a class="btn2" href="${esc(postUrl(topA))}" target="_blank" rel="noopener">${esc(t('postL'))}</a>`}</div>`;
+  $('#dlgB').innerHTML=`<div class="dl"><div>${bar}${cr.img?`<img src="${esc(cr.img)}" alt="">`:`<div class="cc" style="cursor:default"><div class="im">${vis(cr,600)}</div></div>`}${cr.video?`<p class="note">${esc(t('video'))}</p>`:''}${cr.card?`<p class="note">${esc(t('card'))}: <b>${esc(cr.card)}</b></p>`:''}
   <h3 style="margin-top:16px">${esc(t('variants',{n:Object.keys(variants).length}))}</h3>${Object.entries(variants).sort((x,y)=>y[1].imp-x[1].imp).map(([tx,v])=>`<p class="copy">${esc(tx)}</p><p class="note" style="margin:-4px 0 12px">${esc(t('varLine',{n:v.n,imp:fmt(v.imp)}))}</p>`).join('')}</div>
   <div><div class="mets" style="font-size:14px"><span>${t('dImp')}</span><b class="num">${full(g.imp)}</b><span>${t('dCost')}</span><b class="num">${money(g.cost)} · CPM ${cpmTxt(g.cpm)}</b><span>${t('dReach')}</span><b class="num">${full(g.reach)}</b><span>${t('dAds')}</span><b class="num">${esc(t('dAdsV',{n:g.n,a:g.active}))}</b><span>${t('dAcc')}</span><b>${[...g.advs].map(x=>`<button type="button" class="lnk" data-fadv="${esc(x)}">@${esc(x)}</button>`).join(', ')}</b><span>${t('dRan')}</span><b class="num">${dShort(g.first)} – ${dShort(g.last)}</b><span>${t('dDay')}</span><b class="num">${fmt(g.perday)}</b></div>
   <h3 style="margin-top:18px">${t('dByC')}</h3><div class="bars" id="dlgC"></div>
-  <h3 style="margin-top:18px">${t('dList')}</h3><div class="scroll"><table><thead><tr><th>${t('cAcc')}</th><th>${t('cLaunched')}</th><th class="r">${t('cImpS')}</th><th class="r">${t('cCost')}</th><th>${t('cLinks')}</th></tr></thead><tbody>${ads.sort((x,y)=>y.imp-x.imp).map(a=>`<tr data-ad="${esc(a.id)}"><td>@${esc(a.adv)}${a.status==='ACTIVE'?` · <b>${esc(t('liveW'))}</b>`:''}</td><td class="num">${dShort(a.start)}</td><td class="r num">${fmt(a.imp)}</td><td class="r num">${money(a.cost)}</td><td><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · <a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a></td></tr>`).join('')}</tbody></table></div></div></div>`;
+  <h3 style="margin-top:18px">${t('dList')}</h3><div class="scroll"><table><thead><tr><th>${t('cAcc')}</th><th>${t('cLaunched')}</th><th class="r">${t('cImpS')}</th><th class="r">${t('cCost')}</th><th>${t('cLinks')}</th></tr></thead><tbody>${ads.sort((x,y)=>y.imp-x.imp).map(a=>`<tr data-ad="${esc(a.id)}"><td>@${esc(a.adv)}${a.status==='ACTIVE'?` · <b>${esc(t('liveW'))}</b>`:''}</td><td class="num">${dShort(a.start)}</td><td class="r num">${fmt(a.imp)}</td><td class="r num">${money(a.cost)}</td><td><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · ${isSusp(a)?`<span class="mut">${t('postGone')}</span>`:`<a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a>`}</td></tr>`).join('')}</tbody></table></div></div></div>`;
   bars($('#dlgC'),ctry.map(([c,v])=>[c,v,cn(c),fmt(v)+' · '+pct(v/(g.imp||1))]),k=>{$('#dlg').close();setCountry(k);goto('creatives')});
   $('#dlgB').querySelectorAll('[data-fadv]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.adv=b.dataset.fadv;$('#fAdv').value=st.adv;render();goto('creatives')});
   if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;
@@ -580,7 +601,7 @@ function openAd(id){
   <h3 style="margin-top:16px">${esc(t('aCopy'))}</h3><p class="copy">${esc(a.text||'—')}</p>
   <h3 style="margin-top:16px">${esc(t('aTgt'))}</h3><div class="chips">${a.tgt.length?a.tgt.map(x=>`<button type="button" class="chip lnk" data-ftgt="${esc(x)}" style="text-decoration:none">${esc(TGn(x))}</button>`).join(''):esc(t('none'))}</div></div>
   <div><div class="mets" style="font-size:14px"><span>${t('cStatus')}</span><b>${esc(STn(a.status))} · ${esc(FMTn(a.fmt))}</b><span>${t('aImp')}</span><b class="num">${full(a.imp)}</b><span>${t('aReach')}</span><b class="num">${full(a.reach)}</b><span>${t('aFreq')}</span><b class="num">${a.reach?(a.imp/a.reach).toLocaleString(loc(),{maximumFractionDigits:2}):'—'}</b><span>${t('aCost')}</span><b class="num">${money(a.cost)} · CPM ${cpmTxt(a.imp?a.cost/a.imp*1000:0)}</b><span>${t('aDates')}</span><b class="num">${dShort(a.first)} – ${dLong(a.last)}</b><span>${t('aDays')}</span><b class="num">${days||'—'}</b><span>${t('aPerDay')}</span><b class="num">${days?fmt(a.imp/days):'—'}</b><span>${t('aSched')}</span><b class="num">${dShort(a.start)}${a.end?' – '+dShort(a.end):''}</b><span>${t('cAcc')}</span><b><button type="button" class="lnk" data-fadv="${esc(a.adv)}">@${esc(a.adv)}</button></b><span>${t('aPaid')}</span><b>${esc(a.payer||'—')}</b><span>${t('aBrand')}</span><b>${esc(a.brand||'—')}</b><span>${t('aLp')}</span><b>${a.lp?`<button type="button" class="lnk" data-flp="${esc(a.lp)}">${esc(a.lp)}</button>`:'—'}</b></div>
-  <p style="margin:12px 0 0"><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · <a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a></p>
+  <div class="dls" style="margin:14px 0 0">${fileOf(cr)?`<a class="btn dlx" href="${esc(fileOf(cr))}" download="${esc(dlName(cr,null))}">${esc(t('dl'))}</a>`:''}<a class="btn2" href="${repoUrl(esc(a.id))}" target="_blank" rel="noopener">${esc(t('repoL'))}</a>${isSusp(a)?`<span class="mut">${esc(t('postGone'))}</span>`:`<a class="btn2" href="${esc(postUrl(a))}" target="_blank" rel="noopener">${esc(t('postL'))}</a>`}</div>
   ${a.h.length>1?`<h3 style="margin-top:18px">${esc(t('aHist'))}</h3><div class="bars" id="dlgH"></div>`:''}
   <h3 style="margin-top:18px">${t('dByC')}</h3><div class="bars" id="dlgC"></div></div></div>`;
   bars($('#dlgC'),ctry.map(([c,i])=>[c,i,cn(c),fmt(i)+' · '+money(i*cpmOf(c)/1000)]),k=>{$('#dlg').close();setCountry(k);goto('creatives')});
@@ -661,6 +682,7 @@ $('#scope').addEventListener('click',e=>{const b=e.target.closest('[data-clear]'
   else{st[k]='';const m={c:'#fCountry',adv:'#fAdv',fmt:'#fFmt',status:'#fStatus',period:'#fPeriod',q:'#fQ'}[k];if(m)$(m).value=''}
   render()});
 applyStatic();$('#headline').textContent=t('loading');
+if(!ownSite)document.body.classList.add('nodl');
 if(ownSite&&!urlLang){try{history.replaceState(null,'','/'+LANG+location.search+location.hash)}catch(e){}}
 
 const bind=(id,k,ev='change')=>$(id).addEventListener(ev,e=>{st[k]=e.target.value;st.crN=24;st.adPage=0;render()});

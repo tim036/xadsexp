@@ -17,7 +17,7 @@ Bundle formats
   v2 (pipeline/collect_in_browser.js): {version:2, asOf, ads:[...], media:{key:{hash,fmt,video,card,data}}, adMedia:{adId:key}}
   v1 (first pull, Dec 2026):           {asOf, ads:[...], creatives:[{id,hash,fmt,video,card,data}], adCreative:{adId:id}}
 """
-import argparse, base64, json, os, re, sys
+import argparse, base64, csv, io, json, os, re, sys, zipfile
 from urllib.parse import urlparse
 
 HAMMING_MAX = 12
@@ -103,11 +103,24 @@ def main():
     ap.add_argument('--redact', default='', help='comma-separated creative ids to hide (photos of well-known people)')
     ap.add_argument('--rebuild', action='store_true', help='only rebuild data.json from the store')
     ap.add_argument('--images', help='JSON {creativeId: {data: dataURL, src}} of images recovered from posts on x.com')
+    ap.add_argument('--originals', help='JSON {creativeId: {data: dataURL, w, h, src, type}} of full-resolution originals')
     ap.add_argument('--suspended', default='', help='comma-separated @handles that X has suspended (checked on x.com)')
     a = ap.parse_args()
     R = a.repo
-    if a.images or a.suspended:
+    if a.images or a.suspended or a.originals:
         reg = load(os.path.join(R, 'data/registry.json'), None)
+        if a.originals:
+            orig = json.load(open(a.originals))
+            os.makedirs(os.path.join(R, 'creatives/full'), exist_ok=True)
+            for c in reg['creatives']:
+                o = orig.get(c['id'])
+                if o and not c.get('redacted'):
+                    ext = 'png' if 'png' in (o.get('type') or '') else 'jpg'
+                    rel = f"creatives/full/{c['id']}.{ext}"
+                    with open(os.path.join(R, rel), 'wb') as f:
+                        f.write(base64.b64decode(o['data'].split(',', 1)[1]))
+                    c.update({'full': rel, 'w': o.get('w'), 'h': o.get('h'), 'src': o.get('src')})
+            save(os.path.join(R, 'data/registry.json'), reg)
         acc = load(os.path.join(R, 'data/accounts.json'), {'suspended': []})
         if a.suspended:
             acc['suspended'] = sorted(set(acc['suspended']) | {x.strip().lstrip('@') for x in a.suspended.split(',') if x.strip()})
@@ -289,13 +302,17 @@ def build_site(R, reg, ads_store, history, pulls):
         img = None if c.get('redacted') else c.get('img')
         if img and not os.path.exists(os.path.join(R, img)):
             img = None
-        creatives.append({'id': cid, 'img': img, 'fmt': c['fmt'], 'video': c.get('video', False), 'card': c.get('card'),
+        full = None if c.get('redacted') else c.get('full')
+        if full and not os.path.exists(os.path.join(R, full)):
+            full = None
+        creatives.append({'id': cid, 'img': img, 'full': full, 'w': c.get('w') if full else None, 'h': c.get('h') if full else None, 'fmt': c['fmt'], 'video': c.get('video', False), 'card': c.get('card'),
                           'redacted': bool(c.get('redacted')), 'text': b['text'], 'hook': b['hook'], 'firstSeen': c.get('firstSeen')})
     # redacted images must not ship
     for c in reg['creatives']:
-        if c.get('redacted') and c.get('img') and os.path.exists(os.path.join(R, c['img'])):
-            os.remove(os.path.join(R, c['img']))
-            c['img'] = None
+        for k in ('img', 'full'):
+            if c.get('redacted') and c.get(k) and os.path.exists(os.path.join(R, c[k])):
+                os.remove(os.path.join(R, c[k]))
+                c[k] = None
     suspended = set(load(os.path.join(R, 'data/accounts.json'), {'suspended': []}).get('suspended', []))
     for c in creatives:
         if not c['img'] and not c['redacted'] and c['fmt'] in ('IMAGE', 'VIDEO'):
@@ -311,7 +328,81 @@ def build_site(R, reg, ads_store, history, pulls):
             'ads': out_ads}
     save(os.path.join(R, 'data.json'), data, compact=True)
     save(os.path.join(R, 'data/registry.json'), reg)
+    build_downloads(R, data)
     print('data.json:', len(out_ads), 'ads,', len(creatives), 'creatives, period', data['period'], 'impressions', sum(x['imp'] for x in out_ads))
+
+
+BASE_CPM = {'BR': .8}
+for _c in 'DE FR NL BE AT IE LU DK SE FI'.split(): BASE_CPM[_c] = 3.0
+for _c in 'ES IT PT GR CY MT'.split(): BASE_CPM[_c] = 1.8
+for _c in 'PL CZ SK HU RO BG HR SI EE LV LT'.split(): BASE_CPM[_c] = 1.2
+
+
+def spend(ad):
+    return sum(i * BASE_CPM.get(c, 3.0) / 1000 for c, i, r in ad['del'])
+
+
+def build_downloads(R, data):
+    """Ranked creatives ZIP plus CSV files in downloads/."""
+    os.makedirs(os.path.join(R, 'downloads'), exist_ok=True)
+    ads, CN = data['ads'], data['countries']
+    susp = set(data.get('suspended', []))
+    repo = lambda i: f'https://ads.x.com/ads-repository/ads/{i}'
+    post = lambda a: '' if a['adv'] in susp else f"https://x.com/{a['adv']}/status/{a['id']}"
+    by = {}
+    for a in ads:
+        by.setdefault(a['cr'], []).append(a)
+    rows = []
+    for c in data['creatives']:
+        L = sorted(by.get(c['id'], []), key=lambda a: -a['imp'])
+        if not L:
+            continue
+        imp = sum(a['imp'] for a in L)
+        ctry = {}
+        for a in L:
+            for cc, i, r in a['del']:
+                ctry[cc] = ctry.get(cc, 0) + i
+        firsts = [a['first'] for a in L if a['first']]
+        rows.append({'creative_id': c['id'], 'format': c['fmt'], 'impressions': imp, 'unique_users_summed': sum(a['reach'] for a in L),
+                     'est_spend_usd_base': round(sum(spend(a) for a in L), 2), 'ads': len(L), 'live_ads': sum(a['status'] == 'ACTIVE' for a in L),
+                     'impressions_per_ad': round(imp / len(L)), 'accounts': ' '.join(sorted({'@' + a['adv'] for a in L})),
+                     'first_impression': min(firsts) if firsts else '', 'last_impression': max(a['last'] or '' for a in L),
+                     'top_countries': '; '.join(f'{CN.get(k, k)} {v}' for k, v in sorted(ctry.items(), key=lambda x: -x[1])[:5]),
+                     'hook': c['hook'], 'copy': c['text'], 'image_file': '', 'top_ad_repository': repo(L[0]['id']), 'top_ad_post': post(L[0]),
+                     'all_ad_ids': ' '.join(a['id'] for a in L), '_img': c.get('full') or c.get('img'), 'note': 'image hidden (well-known person)' if c.get('redacted') else ('account suspended by X' if c.get('mediaNote') else '')})
+    rows.sort(key=lambda r: -r['impressions'])
+    zbuf = io.BytesIO()
+    with zipfile.ZipFile(zbuf, 'w', zipfile.ZIP_STORED) as z:
+        for rank, r in enumerate(rows, 1):
+            r['rank'] = rank
+            if r['_img']:
+                ext = os.path.splitext(r['_img'])[1]
+                name = f"{rank:03d}_{r['creative_id']}_{r['impressions']}impr{ext}"
+                r['image_file'] = name
+                z.write(os.path.join(R, r['_img']), name)
+        cols = ['rank', 'creative_id', 'format', 'impressions', 'unique_users_summed', 'est_spend_usd_base', 'ads', 'live_ads', 'impressions_per_ad',
+                'accounts', 'first_impression', 'last_impression', 'top_countries', 'hook', 'copy', 'image_file', 'top_ad_repository', 'top_ad_post', 'all_ad_ids', 'note']
+        cbuf = io.StringIO(); w = csv.DictWriter(cbuf, cols, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+        z.writestr('creatives_ranking.csv', '\ufeff' + cbuf.getvalue())
+        z.writestr('README.txt', f"Explee ads in the X Ads Repository, period {data['period']['from']} to {data['period']['to']}, pulled {data['asOf']}.\n"
+                   "Files are ranked by total impressions (EU + Brazil delivery). See creatives_ranking.csv for metrics and links.\n")
+    open(os.path.join(R, 'downloads/explee_creatives_ranked.zip'), 'wb').write(zbuf.getvalue())
+    with open(os.path.join(R, 'downloads/explee_creatives_ranking.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.DictWriter(f, cols, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+    acols = ['library_id', 'creative_id', 'creative_rank', 'account', 'paid_by', 'brand', 'format', 'status', 'scheduled_start', 'first_impression', 'last_impression',
+             'impressions', 'unique_users', 'est_spend_usd_base', 'countries', 'top_countries', 'hook', 'cta', 'landing_page', 'targeting', 'copy',
+             'repository_url', 'post_url', 'first_seen_pull', 'last_seen_pull']
+    rank = {r['creative_id']: r['rank'] for r in rows}
+    with open(os.path.join(R, 'downloads/explee_x_ads.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.DictWriter(f, acols); w.writeheader()
+        for a in sorted(ads, key=lambda a: -a['imp']):
+            w.writerow({'library_id': a['id'], 'creative_id': a['cr'], 'creative_rank': rank.get(a['cr'], ''), 'account': '@' + a['adv'], 'paid_by': a['payer'],
+                        'brand': a['brand'], 'format': a['fmt'], 'status': a['status'], 'scheduled_start': a['start'], 'first_impression': a['first'],
+                        'last_impression': a['last'], 'impressions': a['imp'], 'unique_users': a['reach'], 'est_spend_usd_base': round(spend(a), 2),
+                        'countries': len(a['del']), 'top_countries': '; '.join(f'{CN.get(c, c)} {i}' for c, i, r in sorted(a['del'], key=lambda x: -x[1])[:5]),
+                        'hook': a['hook'], 'cta': a['cta'], 'landing_page': a['lp'] or '', 'targeting': '; '.join(a['tgt']), 'copy': a['text'],
+                        'repository_url': repo(a['id']), 'post_url': post(a), 'first_seen_pull': a['fs'], 'last_seen_pull': a['ls']})
+    print('downloads: zip', round(len(zbuf.getvalue()) / 1e6, 1), 'MB,', sum(1 for r in rows if r['image_file']), 'images')
 
 
 if __name__ == '__main__':

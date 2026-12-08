@@ -9,7 +9,11 @@
    "card": null,
    "img": "creatives/c1.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c1.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HY26eSxWwAAL37B.jpg?name=large"
   },
   {
    "id": "c2",
@@ -19,7 +23,11 @@
    "card": null,
    "img": "creatives/c2.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c2.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HY2QFfOXUAAMAbz.jpg?name=large"
   },
   {
    "id": "c3",
@@ -29,7 +37,11 @@
    "card": null,
    "img": "creatives/c3.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c3.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HY2QsziWoAAAqvW.jpg?name=large"
   },
   {
    "id": "c4",
@@ -39,7 +51,11 @@
    "card": null,
    "img": "creatives/c4.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c4.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HY2PfNPWEAABm3p.jpg?name=large"
   },
   {
    "id": "c5",
@@ -49,7 +65,11 @@
    "card": null,
    "img": "creatives/c5.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c5.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HY2O57fXgAA2Mwc.jpg?name=large"
   },
   {
    "id": "c6",
@@ -59,7 +79,11 @@
    "card": null,
    "img": "creatives/c6.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c6.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYxU1rKXUAAJv2P.jpg?name=large"
   },
   {
    "id": "c7",
@@ -69,7 +93,11 @@
    "card": null,
    "img": "creatives/c7.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c7.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYxQZJXXAAAVnXA.jpg?name=large"
   },
   {
    "id": "c8",
@@ -79,7 +107,11 @@
    "card": null,
    "img": "creatives/c8.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c8.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYxOY5PXoAAOh21.jpg?name=large"
   },
   {
    "id": "c9",
@@ -89,7 +121,11 @@
    "card": null,
    "img": "creatives/c9.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c9.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYnvhcUXMAErIX3.png?name=large"
   },
   {
    "id": "c10",
@@ -99,7 +135,11 @@
    "card": null,
    "img": "creatives/c10.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c10.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYs6wiAW4AA-s7M.jpg?name=large"
   },
   {
    "id": "c11",
@@ -109,7 +149,11 @@
    "card": null,
    "img": "creatives/c11.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c11.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYxESfqXAAABHrZ.jpg?name=large"
   },
   {
    "id": "c12",
@@ -119,7 +163,11 @@
    "card": null,
    "img": "creatives/c12.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c12.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYEV4SxW4AAb_GE.jpg?name=large"
   },
   {
    "id": "c13",
@@ -129,7 +177,11 @@
    "card": null,
    "img": "creatives/c13.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c13.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYXwih5XAAEELcS.png?name=large"
   },
   {
    "id": "c14",
@@ -149,7 +201,11 @@
    "card": null,
    "img": "creatives/c15.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c15.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HX-Fw0GWcAAdCSo.jpg?name=large"
   },
   {
    "id": "c16",
@@ -169,7 +225,11 @@
    "card": null,
    "img": "creatives/c17.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c17.jpg",
+   "w": 696,
+   "h": 914,
+   "src": "https://pbs.twimg.com/media/HW6wHj4XQAAirik.jpg?name=large"
   },
   {
    "id": "c18",
@@ -179,7 +239,11 @@
    "card": null,
    "img": "creatives/c18.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c18.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYh_E5YXsAEklMR.jpg?name=large"
   },
   {
    "id": "c19",
@@ -189,7 +253,11 @@
    "card": null,
    "img": "creatives/c19.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c19.jpg",
+   "w": 824,
+   "h": 906,
+   "src": "https://pbs.twimg.com/media/HWmKxrKWoAAfj-u.jpg?name=large"
   },
   {
    "id": "c20",
@@ -199,7 +267,11 @@
    "card": null,
    "img": "creatives/c20.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c20.jpg",
+   "w": 720,
+   "h": 720,
+   "src": "https://pbs.twimg.com/amplify_video_thumb/2125149759354679296/img/C2p6f-TtJPRkOiwF.jpg?name=large"
   },
   {
    "id": "c21",
@@ -209,7 +281,11 @@
    "card": null,
    "img": "creatives/c21.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c21.jpg",
+   "w": 1176,
+   "h": 844,
+   "src": "https://pbs.twimg.com/media/HWXxEKAWAAECHcY.jpg?name=large"
   },
   {
    "id": "c22",
@@ -239,7 +315,11 @@
    "card": null,
    "img": "creatives/c24.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c24.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYh8Ep0W0AEc3EK.jpg?name=large"
   },
   {
    "id": "c25",
@@ -249,7 +329,11 @@
    "card": null,
    "img": "creatives/c25.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c25.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYd8_PiXgAAaHFk.jpg?name=large"
   },
   {
    "id": "c26",
@@ -259,7 +343,11 @@
    "card": null,
    "img": "creatives/c26.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c26.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYnJ0PiWkAAHVjO.jpg?name=large"
   },
   {
    "id": "c27",
@@ -269,7 +357,11 @@
    "card": null,
    "img": "creatives/c27.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c27.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYX0oNcXcAA9eq1.jpg?name=large"
   },
   {
    "id": "c28",
@@ -279,7 +371,11 @@
    "card": null,
    "img": "creatives/c28.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c28.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYoPgj9XoAAfzX1.jpg?name=large"
   },
   {
    "id": "c29",
@@ -289,7 +385,11 @@
    "card": null,
    "img": "creatives/c29.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c29.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYoNq0nXAAQ1ss0.jpg?name=large"
   },
   {
    "id": "c30",
@@ -299,7 +399,11 @@
    "card": null,
    "img": "creatives/c30.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c30.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYntsJ7WkAAQXno.png?name=large"
   },
   {
    "id": "c31",
@@ -309,7 +413,11 @@
    "card": null,
    "img": "creatives/c31.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c31.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/amplify_video_thumb/2124779744927399937/img/i84FfBGL8TchhTHu.jpg?name=large"
   },
   {
    "id": "c32",
@@ -359,7 +467,11 @@
    "card": null,
    "img": "creatives/c36.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c36.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYCwogqWUAAZ_nv.jpg?name=large"
   },
   {
    "id": "c37",
@@ -369,7 +481,11 @@
    "card": null,
    "img": "creatives/c37.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c37.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4_yIwWkAArd_z.jpg?name=large"
   },
   {
    "id": "c38",
@@ -379,7 +495,11 @@
    "card": null,
    "img": "creatives/c38.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c38.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4_qmEWwAAvlff.jpg?name=large"
   },
   {
    "id": "c39",
@@ -389,7 +509,11 @@
    "card": null,
    "img": "creatives/c39.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c39.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4_VdhWQAAriVJ.jpg?name=large"
   },
   {
    "id": "c40",
@@ -530,7 +654,11 @@
    "img": "creatives/c53.jpg",
    "redacted": false,
    "firstSeen": "2026-12-08",
-   "recoveredFrom": "https://pbs.twimg.com/media/HVpTdH5WkAAkkVH?format=jpg&name=small"
+   "recoveredFrom": "https://pbs.twimg.com/media/HVpTdH5WkAAkkVH?format=jpg&name=small",
+   "full": "creatives/full/c53.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HVpTdH5WkAAkkVH?format=jpg&name=large"
   },
   {
    "id": "c54",
@@ -550,7 +678,11 @@
    "card": null,
    "img": "creatives/c55.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c55.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HYHlPEBW8AAWB08.jpg?name=large"
   },
   {
    "id": "c56",
@@ -570,7 +702,11 @@
    "card": null,
    "img": "creatives/c57.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c57.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlSZKQWoAAenZf.png?name=large"
   },
   {
    "id": "c58",
@@ -590,7 +726,11 @@
    "card": null,
    "img": "creatives/c59.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c59.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYCkNsnXEAA3FXG.jpg?name=large"
   },
   {
    "id": "c60",
@@ -600,7 +740,11 @@
    "card": null,
    "img": "creatives/c60.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c60.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HYCfN5YWwAAyvc-.jpg?name=large"
   },
   {
    "id": "c61",
@@ -610,7 +754,11 @@
    "card": null,
    "img": "creatives/c61.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c61.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HX_ZTpTXwAAPs7x.jpg?name=large"
   },
   {
    "id": "c62",
@@ -620,7 +768,11 @@
    "card": null,
    "img": "creatives/c62.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c62.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX-Hj5TXIAAWdbj.jpg?name=large"
   },
   {
    "id": "c63",
@@ -640,7 +792,11 @@
    "card": null,
    "img": "creatives/c64.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c64.jpg",
+   "w": 960,
+   "h": 1200,
+   "src": "https://pbs.twimg.com/tweet_video_thumb/HXlaRLCW0AEgHqk.jpg?name=large"
   },
   {
    "id": "c65",
@@ -650,7 +806,11 @@
    "card": null,
    "img": "creatives/c65.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c65.jpg",
+   "w": 960,
+   "h": 1200,
+   "src": "https://pbs.twimg.com/tweet_video_thumb/HXlXphLWkAA69XK.jpg?name=large"
   },
   {
    "id": "c66",
@@ -680,7 +840,11 @@
    "card": null,
    "img": "creatives/c68.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c68.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HX_YOrpW8AAz5Jj.jpg?name=large"
   },
   {
    "id": "c69",
@@ -690,7 +854,11 @@
    "card": null,
    "img": "creatives/c69.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c69.jpg",
+   "w": 1536,
+   "h": 2048,
+   "src": "https://pbs.twimg.com/media/HX-MomLXwAA4GPN.jpg?name=large"
   },
   {
    "id": "c70",
@@ -700,7 +868,11 @@
    "card": null,
    "img": "creatives/c70.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c70.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX9__Q6W0AA5Z_g.jpg?name=large"
   },
   {
    "id": "c71",
@@ -770,7 +942,11 @@
    "card": null,
    "img": "creatives/c77.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c77.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlUrVHWMAA_v2k.png?name=large"
   },
   {
    "id": "c78",
@@ -780,7 +956,11 @@
    "card": null,
    "img": "creatives/c78.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c78.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlQH2BXAAAhh4U.png?name=large"
   },
   {
    "id": "c79",
@@ -790,7 +970,11 @@
    "card": null,
    "img": "creatives/c79.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c79.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlOjl0WEAAvidD.png?name=large"
   },
   {
    "id": "c80",
@@ -831,7 +1015,11 @@
    "img": "creatives/c83.jpg",
    "redacted": false,
    "firstSeen": "2026-12-08",
-   "recoveredFrom": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg"
+   "recoveredFrom": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg",
+   "full": "creatives/full/c83.jpg",
+   "w": 1200,
+   "h": 675,
+   "src": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg?name=large"
   },
   {
    "id": "c84",
@@ -841,7 +1029,11 @@
    "card": null,
    "img": "creatives/c84.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c84.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HX5WopgXoAAFtlo.png?name=large"
   },
   {
    "id": "c85",
@@ -851,7 +1043,11 @@
    "card": null,
    "img": "creatives/c85.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c85.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HX5VXZUX0AEkQtm.png?name=large"
   },
   {
    "id": "c86",
@@ -861,7 +1057,11 @@
    "card": null,
    "img": "creatives/c86.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c86.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX42FxUXEAAcN_o.png?name=large"
   },
   {
    "id": "c87",
@@ -871,7 +1071,11 @@
    "card": null,
    "img": "creatives/c87.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c87.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4wOVAW8AAvnPA.png?name=large"
   },
   {
    "id": "c88",
@@ -881,7 +1085,11 @@
    "card": null,
    "img": "creatives/c88.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c88.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4ur_2XcAEtt8o.png?name=large"
   },
   {
    "id": "c89",
@@ -891,7 +1099,11 @@
    "card": null,
    "img": "creatives/c89.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c89.jpg",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4sPhTW4AAG2Tm.jpg?name=large"
   },
   {
    "id": "c90",
@@ -901,7 +1113,11 @@
    "card": null,
    "img": "creatives/c90.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c90.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4qFBHXEAAADw8.png?name=large"
   },
   {
    "id": "c91",
@@ -911,7 +1127,11 @@
    "card": null,
    "img": "creatives/c91.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c91.png",
+   "w": 1080,
+   "h": 1350,
+   "src": "https://pbs.twimg.com/media/HX4oR4fXsAAPDD0.png?name=large"
   },
   {
    "id": "c92",
@@ -921,7 +1141,11 @@
    "card": null,
    "img": "creatives/c92.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c92.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlPhqoXEAAhaeZ.png?name=large"
   },
   {
    "id": "c93",
@@ -951,7 +1175,11 @@
    "card": null,
    "img": "creatives/c95.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c95.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlTqRuXYAAyDhm.png?name=large"
   },
   {
    "id": "c96",
@@ -961,7 +1189,11 @@
    "card": null,
    "img": "creatives/c96.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c96.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlO-IcWcAAeuex.png?name=large"
   },
   {
    "id": "c97",
@@ -991,7 +1223,11 @@
    "card": null,
    "img": "creatives/c99.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c99.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlc8BBWwAAxtpN.png?name=large"
   },
   {
    "id": "c100",
@@ -1001,7 +1237,11 @@
    "card": null,
    "img": "creatives/c100.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c100.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXldYWuWIAI3c9A.png?name=large"
   },
   {
    "id": "c101",
@@ -1051,7 +1291,11 @@
    "card": null,
    "img": "creatives/c105.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c105.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlZnx0XUAAXwaM.jpg?name=large"
   },
   {
    "id": "c106",
@@ -1061,7 +1305,11 @@
    "card": null,
    "img": "creatives/c106.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c106.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlU_ZdWQAA4iHq.jpg?name=large"
   },
   {
    "id": "c107",
@@ -1071,7 +1319,11 @@
    "card": null,
    "img": "creatives/c107.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c107.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlS57jXwAAfvq2.png?name=large"
   },
   {
    "id": "c108",
@@ -1081,7 +1333,11 @@
    "card": null,
    "img": "creatives/c108.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c108.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlNiAIWQAEWKTg.png?name=large"
   },
   {
    "id": "c109",
@@ -1091,7 +1347,11 @@
    "card": null,
    "img": "creatives/c109.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c109.png",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HXlNaxYX0AArM1z.png?name=large"
   },
   {
    "id": "c110",
@@ -1131,7 +1391,11 @@
    "card": null,
    "img": "creatives/c113.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/full/c113.jpg",
+   "w": 1000,
+   "h": 889,
+   "src": "https://pbs.twimg.com/media/HXfjre6XkAAunM8.jpg?name=large"
   },
   {
    "id": "c114",
@@ -1242,7 +1506,11 @@
    "img": "creatives/c124.jpg",
    "redacted": false,
    "firstSeen": "2026-12-08",
-   "recoveredFrom": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg"
+   "recoveredFrom": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg",
+   "full": "creatives/full/c124.jpg",
+   "w": 1200,
+   "h": 675,
+   "src": "https://pbs.twimg.com/amplify_video_thumb/2113275852074983424/img/2htHxq20cuaMMiET.jpg?name=large"
   },
   {
    "id": "c125",
@@ -1253,7 +1521,11 @@
    "img": "creatives/c125.jpg",
    "redacted": false,
    "firstSeen": "2026-12-08",
-   "recoveredFrom": "https://pbs.twimg.com/media/HVpcdbbWoAAnzKG?format=jpg&name=small"
+   "recoveredFrom": "https://pbs.twimg.com/media/HVpcdbbWoAAnzKG?format=jpg&name=small",
+   "full": "creatives/full/c125.jpg",
+   "w": 1080,
+   "h": 1080,
+   "src": "https://pbs.twimg.com/media/HVpcdbbWoAAnzKG?format=jpg&name=large"
   },
   {
    "id": "c126",
