@@ -292,20 +292,28 @@
    "tkey": "b2b saas founders doing $10-50k mrr with no salesperson: this one is for you. give explee your website link. it finds buyers, writes the emails, and helps you book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.org",
+   "img": "creatives/c22.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c22.png",
+   "w": 1080,
+   "h": 1246,
+   "mock": true
   },
   {
    "id": "c23",
    "tkey": "this ai scares you for real. you paste your website link. explee works out who needs the product. the replies and booked calls land on your calendar. it runs the entire process. i did not sign up for this scare. ok. testing it: $30 free",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c23.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c23.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c24",
@@ -424,30 +432,42 @@
    "tkey": "we spent $2m on gpus so you get this for free. explee uses that compute to read your website and work out who needs the product. i've been doing this by hand for a year. ok. testing it: $30 free",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c32.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c32.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c33",
    "tkey": "great product. zero customers. the problem was never the product — nobody was selling it. dropped my link: it showed my cost per lead ($24), then did the outreach itself. see your math — $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c33.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c33.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c34",
    "tkey": "talked to a founder who just raised a series a. he spilled the secret. you paste your website into explee. it works out who needs the product and emails the right people. i have been doing it manually forever. ok. testing it: $30 free",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c34.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c34.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c35",
@@ -530,10 +550,14 @@
    "tkey": "rich in gta 6. no clients. the game paid me but writing emails by hand left me with no clients. i give explee my website link and it finds the people who need my product and writes the emails. new users get $30 free credits.",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c41.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c41.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c42",
@@ -560,40 +584,56 @@
    "tkey": "no clients for 6 months. tried posting, tried dms, tried ads. nothing. then i just gave the ai my website link. it found the buyers and emailed them for me. the calls started landing the same week. try it free — $30 credits 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c44.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c44.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c45",
    "tkey": "i was about to hire a marketing team. $5k a month, ramp-up time, no guarantees. instead i gave explee my website link. it found buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c45.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c45.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c46",
    "tkey": "i had no sdr and no email setup. no domains, no lists. instead i pasted our site into explee. the ai coworker learned what we sell, found the buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "hire.explee.com/multik",
+   "img": "creatives/c46.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c46.png",
+   "w": 1080,
+   "h": 1344,
+   "mock": true
   },
   {
    "id": "c47",
    "tkey": "i was about to hire an sdr. $5k a month, ramp-up time, no guarantees. instead i gave explee my website link. it found buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "hire.explee.com/multik",
+   "img": "creatives/c47.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c47.png",
+   "w": 1080,
+   "h": 1344,
+   "mock": true
   },
   {
    "id": "c48",
@@ -601,9 +641,13 @@
    "fmt": "TEXT",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c48.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c48.png",
+   "w": 1080,
+   "h": 648,
+   "mock": true
   },
   {
    "id": "c49",
@@ -611,9 +655,13 @@
    "fmt": "TEXT",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c49.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c49.png",
+   "w": 1080,
+   "h": 698,
+   "mock": true
   },
   {
    "id": "c50",
@@ -621,9 +669,13 @@
    "fmt": "TEXT",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c50.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c50.png",
+   "w": 1080,
+   "h": 648,
+   "mock": true
   },
   {
    "id": "c51",
@@ -631,9 +683,13 @@
    "fmt": "TEXT",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c51.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c51.png",
+   "w": 1080,
+   "h": 648,
+   "mock": true
   },
   {
    "id": "c52",
@@ -641,9 +697,13 @@
    "fmt": "TEXT",
    "video": false,
    "card": null,
-   "img": null,
+   "img": "creatives/c52.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c52.png",
+   "w": 1080,
+   "h": 600,
+   "mock": true
   },
   {
    "id": "c53",
@@ -689,10 +749,14 @@
    "tkey": "founders who just launched and have zero customers. that was me. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c56.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c56.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c57",
@@ -817,20 +881,28 @@
    "tkey": "my ads cost too much for how little they brought in. so i tried this: i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c66.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c66.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c67",
    "tkey": "i was about to hire a marketing agency. $5k a month, ramp-up time, no guarantees. instead i gave explee my website link. it found buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c67.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c67.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c68",
@@ -981,30 +1053,42 @@
    "tkey": "if the ai bubble is popping how do you explain this you paste your website link into explee. it works out who needs the product and writes personal cold emails that get replies the calls are landing. not hype. ok. testing it: $30 free",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c80.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c80.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c81",
    "tkey": "my product works. people who try it like it. but nobody knows it exists. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c81.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c81.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c82",
    "tkey": "technical founders who hate selling. that was me. i gave explee my website. it found companies that need my product and the right people in them, wrote personal emails, then helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c82.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c82.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c83",
@@ -1152,10 +1236,14 @@
    "tkey": "no clients for 6 months. tried posting, tried dms, tried ads. nothing. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c93.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c93.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c94",
@@ -1200,10 +1288,14 @@
    "tkey": "claude asked for my website link. that's all it asked. then it just went: found buyers, wrote the emails, booked the calls. by itself. sales is officially not my job anymore. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c97.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c97.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c98",
@@ -1248,40 +1340,56 @@
    "tkey": "no hire. night shift. a sales desk that works: drop your link into explee, little agents find buyers and write the emails. $30 free credits",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c101.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c101.png",
+   "w": 1080,
+   "h": 1238,
+   "mock": true
   },
   {
    "id": "c102",
    "tkey": "your saas makes $800 mrr and you still have a day job. it's not the product — nobody knows it exists. one link in: buyers found, emails sent, calls booked. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c102.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c102.png",
+   "w": 1080,
+   "h": 1238,
+   "mock": true
   },
   {
    "id": "c103",
    "tkey": "🚨 can you also get us leads? you don't have an sdr. the answer is not a hire. paste the client's link: it finds their buyers, writes and sends from its own warmed mailboxes, replies to interested ones with your booking link. $30 free. $0.04 per email.",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c103.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c103.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c104",
    "tkey": "great product. zero customers. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c104.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c104.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c105",
@@ -1358,20 +1466,28 @@
    "tkey": "ai selling + i'm building = profit i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c110.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c110.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c111",
    "tkey": "i was doing 20 connection requests a day until the cap. most never accepted. i still called it selling. i drop my link. it finds the buyers in its own index, emails them from its mailboxes, replies to interested with my booking link. $30 free credits",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c111.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c111.png",
+   "w": 1080,
+   "h": 1384,
+   "mock": true
   },
   {
    "id": "c112",
@@ -1402,100 +1518,140 @@
    "tkey": "no clients? 6 months building, still $0 revenue. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c114.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c114.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c115",
    "tkey": "finished the product and still have an empty calendar? i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c115.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c115.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c116",
    "tkey": "built it, launched it, still zero customers. that was me. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c116.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c116.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c117",
    "tkey": "i fired my marketer after seeing this. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c117.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c117.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c118",
    "tkey": "is it normal to run b2b with no sales hire? that was me. i gave explee my website link and it found companies that need my product, wrote them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c118.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c118.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   },
   {
    "id": "c119",
    "tkey": "you can try cold email outreach for free. here's what it did for me: i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c119.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c119.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c120",
    "tkey": "we see founders about to hire an sdr. $5k a month, ramp-up time, no guarantees. they paste their website into explee instead. we find companies that need the product, write the emails, and help them book calls. nobody got hired $30 → $60 in credits 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c120.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c120.png",
+   "w": 1080,
+   "h": 1434,
+   "mock": true
   },
   {
    "id": "c121",
    "tkey": "we see founders about to hire an sdr. $5k a month, ramp-up time, no guarantees. they paste their website into explee instead. we find companies that need the product, write the emails, and help them book calls. nobody got hired. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c121.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c121.png",
+   "w": 1080,
+   "h": 1434,
+   "mock": true
   },
   {
    "id": "c122",
    "tkey": "this should take a sales team? it does not. paste one website into explee, a b2b ai sales agent. we pick companies that need you, write each a personal email, then reply to interested buyers using your booking link. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c122.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c122.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c123",
    "tkey": "shipped product. still no one selling. you are the list, the research, the cold emails. explee is an ai for b2b sales. give it your website; it finds people who need this and writes them a personal email. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c123.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c123.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c124",
@@ -1532,20 +1688,28 @@
    "tkey": "i'm sorry, claude can what? it can take your website link, find people who need your product, email them and book the calls? since when?? i've been doing this by hand for a year. ok. testing it: $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c126.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c126.png",
+   "w": 1080,
+   "h": 1336,
+   "mock": true
   },
   {
    "id": "c127",
    "tkey": "b2b saas founders doing $10-50k mrr with no salesperson: this one is for you. give claude your website link. it finds the companies that need your product, emails them, books the calls. $30 free 👇",
    "fmt": "TEXT",
    "video": false,
-   "card": null,
-   "img": null,
+   "card": "explee.com",
+   "img": "creatives/c127.jpg",
    "redacted": false,
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "full": "creatives/mock/c127.png",
+   "w": 1080,
+   "h": 1286,
+   "mock": true
   }
  ]
 }

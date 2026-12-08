@@ -306,7 +306,7 @@ def build_site(R, reg, ads_store, history, pulls):
         if full and not os.path.exists(os.path.join(R, full)):
             full = None
         creatives.append({'id': cid, 'img': img, 'full': full, 'w': c.get('w') if full else None, 'h': c.get('h') if full else None, 'fmt': c['fmt'], 'video': c.get('video', False), 'card': c.get('card'),
-                          'redacted': bool(c.get('redacted')), 'text': b['text'], 'hook': b['hook'], 'firstSeen': c.get('firstSeen')})
+                          'redacted': bool(c.get('redacted')), 'mock': bool(c.get('mock')), 'text': b['text'], 'hook': b['hook'], 'firstSeen': c.get('firstSeen')})
     # redacted images must not ship
     for c in reg['creatives']:
         for k in ('img', 'full'):

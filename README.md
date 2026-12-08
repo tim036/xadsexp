@@ -13,6 +13,7 @@ Live: https://xadsexp-production.up.railway.app/ru · https://xadsexp-production
 | `index.html` | The whole site (HTML, CSS, JS). Reads `data.json`. |
 | `data.json` | Built by `pipeline/merge.py`. The only data file the site loads. |
 | `creatives/*.jpg` | Creative previews (max 560 px), named by stable creative ID. |
+| `creatives/mock/*`, `creatives/cards/*` | Rendered post mockups for text ads, and the link card images they use. |
 | `creatives/full/*` | Full-resolution originals (downloadable from the site). |
 | `downloads/` | Ranked ZIP of all creatives with a CSV inside, creatives ranking CSV, all ads CSV. Rebuilt on every merge. |
 | `server.js` | Zero-dependency Node server for Railway (`npm start`). Serves `/`, `/ru`, `/en`, `data.json`, `creatives/`. |
@@ -42,12 +43,15 @@ only re-reads active and recent ads.
 8. Full-resolution originals for new creatives: `python3 -I pipeline/originals_map.py`, pass its output to
    `await XR.originals(<map>)` in the same ads.x.com tab, then `python3 -I pipeline/merge.py --originals ~/Downloads/explee-creative-originals-YYYY-MM-DD.json`.
    Every merge also rebuilds `downloads/` (ranked ZIP of creatives, rankings CSV, all-ads CSV).
-9. Missing images: for image or video creatives without a picture, open one of their posts on x.com in the browser.
+9. Text-only ads: `python3 -I pipeline/mockups.py` renders a downloadable post mockup (copy + link card) for every new
+   text creative. Link card images come from live posts on x.com (the repository's card URLs expire); if a new landing
+   page appears, grab its card image URL from one live post and pass `--cards <json>` (see the script's docstring).
+10. Missing images: for image or video creatives without a picture, open one of their posts on x.com in the browser.
    If the account is suspended, record it: `python3 -I pipeline/merge.py --suspended handle1,handle2`.
    If the post is live, grab the post's media URL, save `{creativeId: {data: <jpeg data URL>, src}}` to a JSON file
    from an ads.x.com tab (x.com blocks downloads), then `python3 -I pipeline/merge.py --images that.json`.
-10. Check locally: `PORT=4568 node server.js` and open http://localhost:4568/ru
-11. Commit and push to `main`, then in Railway run **Deploy latest commit** (Cmd+K) on the `xadsexp` service.
+11. Check locally: `PORT=4568 node server.js` and open http://localhost:4568/ru
+12. Commit and push to `main`, then in Railway run **Deploy latest commit** (Cmd+K) on the `xadsexp` service.
    Railway's GitHub app has no access to this repo, so pushes do not deploy by themselves.
 
 Merging never deletes anything: ads that vanish from search keep their last record, and the site shows

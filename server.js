@@ -34,7 +34,7 @@ http.createServer((req, res) => {
   }
 
   // only the site's own files are public: data.json and creatives/*.jpg
-  const ok = p === '/data.json' || /^\/creatives\/(full\/)?[\w-]+\.(jpg|png)$/.test(p) || /^\/downloads\/[\w-]+\.(zip|csv)$/.test(p);
+  const ok = p === '/data.json' || /^\/creatives\/(full\/|mock\/|cards\/)?[\w-]+\.(jpg|png)$/.test(p) || /^\/downloads\/[\w-]+\.(zip|csv)$/.test(p);
   const file = path.normalize(path.join(ROOT, p));
   if (!ok || !file.startsWith(ROOT + path.sep)) { res.writeHead(404); return res.end('Not found'); }
   fs.readFile(file, (err, buf) => {

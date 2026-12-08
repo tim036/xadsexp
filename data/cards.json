@@ -1,0 +1,20 @@
+{
+ "explee.com": {
+  "file": "creatives/cards/explee-com.jpg",
+  "w": 1200,
+  "h": 630,
+  "src": "https://pbs.twimg.com/card_img/2128383052288065536/V6BM2WsW?format=jpg&name=medium"
+ },
+ "explee.org": {
+  "file": "creatives/cards/explee-org.jpg",
+  "w": 1200,
+  "h": 630,
+  "src": "https://pbs.twimg.com/card_img/2127536754555289600/82uewoVs?format=jpg&name=medium"
+ },
+ "hire.explee.com/multik": {
+  "file": "creatives/cards/hire-explee-com-multik.jpg",
+  "w": 1200,
+  "h": 630,
+  "src": "https://pbs.twimg.com/card_img/2127049533410467841/nmRSOmJ3?format=jpg&name=medium"
+ }
+}
