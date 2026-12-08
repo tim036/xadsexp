@@ -1,0 +1,1275 @@
+{
+ "next": 128,
+ "creatives": [
+  {
+   "id": "c1",
+   "hash": "0000011100000010000000110000000000100011000100000000011010100000001110001100000000111100010000011101001011011000010100001001011001011000101110000110110010101000111001101100100110101010010101001101101110010100111010110010001011000011100000000000001100000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c1.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c2",
+   "hash": "0010111110101101000110110001101000110111110011101100011011001011100111001010101110010000110001011000011011001100100001001100110010011100110010101001110010101010100111000010101001011101001100110010001001111011011010001101000101111001010001010111110011000101",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c2.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c3",
+   "hash": "0000110000000110001100000101110010100100011001100011001001101011001010011010101100000100001001010001011010100111010101011011101100110111001111110010110110110111000010011001011101001010001110110101000110100011011001100100101101100110010011101101011000101010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c3.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c4",
+   "hash": "0011011001100001010011100110011000100110010010110001111001000101000111000100111100101101011011110011100101000110000010011100010000111101110010000010010110001100001001000000010111010100011001101001010101100101110111110000101101111110100101110100011010011001",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c4.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c5",
+   "hash": "0001001010111000001101101011100000000000000000001100001100100000110101011010000111000100101000011100011101011001110001110100000111001010011100011100101001110001110000100110000111010000011000011110100001001100111101000110011011010011011011101101001101101010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c5.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c6",
+   "hash": "0000000000000000000000000000000001100000011010001001010011010010110111001100100010011100110110001100110010011011000100111101010011011001001001101110110101101110100011111100110010001110001110001001101010001100101111001100100111111100110010110111100011001001",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c6.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c7",
+   "hash": "0000110111111111000001111111101100100101111111110011111001011111000111111101111100111111111101110010111111111111000111101111010100100100111111110001110011000111000111001100001100000100110010110010110010000111011110111101101110101001110011111011100111001111",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c7.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c8",
+   "hash": "0000000101011001100000110101101110000011001110110010000011000100011000101100110011100110000001111110000110001110111000110000011011011011100001111010101110111001001000111001000011101011101011101000001110101100010000111010111110000011100111111000011100110111",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c8.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c9",
+   "hash": "1100101000000000110000100000000001100000000000000000001100000000000000010000000000000001000000000000000100001000000000010000100011000001000011000000000100001100000000010001110000000001000010000001100100001000000000110010000000000011000000000000001010000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c9.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c10",
+   "hash": "1010001110011010111100110001001011100101001100111110101101010100111100100010010011110101010110001101001100110010110010010010100011001100000011101110011100101010110010110000101011000111010010101011010101001010110011010100100011100011010011101100111101000110",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c10.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c11",
+   "hash": "0001111110000000000101101010000011011011011001000111100001101001111110101100100011010010010010111010101101010011110110110001100000111011010101101001101001010110100101100001100110010111000110101001001110011100001000101100001001100010110000100000001111000001",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c11.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c12",
+   "hash": "1101001001011000010110101110110100101100111011101100110011001111110011101000101111001010010010110010111010111011100110111110000100101010001011010111001110100100010001011010001010010101111001100000010111001010111011011011001010100110001110111101001100111011",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c12.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c13",
+   "hash": "1000001010110000110000101011010011000000000001001100010000100000110100100011000001100100101000001101101001001010110100001100001011011010110000100110110101010000011011010101000011010000000000001101000000000000011001010100000010000000100110101000000010011010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c13.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c14",
+   "hash": "0011010011110111110000100101111011000101100111111110001110101101111000011010101101111011101010111110100010101010110101101011010010101000110011100001100011001010101011011110111101100101101010111010010110111111011010001011011111111100011100101111110001001100",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": true,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c15",
+   "hash": "1110100000001100010010111100110000111100001111111111001010110101110111101011010101100100100001101001100010101111100001011010111101000110100001110110001000010101110011000000101100011110010011100001110001000111001111000101100001110011110010000011001110001000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c15.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c16",
+   "hash": "0110010111100000010111000001100001010000011100011000000011010100110011111001011101011011000111111101101101010111100101010111001110110001111010011011000101110011001100011010101010100000110011110010011100101011011011000011111101111001000111100111100001101110",
+   "fmt": "VIDEO",
+   "video": true,
+   "card": null,
+   "img": null,
+   "redacted": true,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c17",
+   "hash": "0000000000000000010111000000000001111100000000000110000000000000011000000000000000000110000000000000000000100000000010011000000001010010010101110000010011010001000001001101100000011001101001100001010110100100000000000000000100010011010010010001001000101010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c17.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c18",
+   "hash": "0000000000000000000000000000000000000000000000000000000001000000000000000100000000000000000000000100101010000000010010100000000000000000100000000000000010000000000000001000000000000000100000000000000100000000000000010000000000000001000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c18.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c19",
+   "hash": "1101010000000000100100000000001010011000000000001000110010100000000101100010000000010100001000000000010010000000000000000000000010000001000000001000010100000000100100101001000011001101011000001000101101100010100011011000000010000000000100001001000000110010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c19.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c20",
+   "hash": "1001011000101011101100110110101000111000111110000110001000111001100101110011100111000011111010101010101101001010010110110101101001101011100010100111101110001111001110110000111000001000101011000100100101001101100101010101010000100011001111001000110010010001",
+   "fmt": "VIDEO",
+   "video": true,
+   "card": null,
+   "img": "creatives/c20.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c21",
+   "hash": "1000000000000000000000000000000010000101011010000010000111010000000001011000100000110101001010000010010101001000011001101101011010100011110101000010000101010010001000010101101000110000010101001000000001101010100000000010001000000000001101100000000000010010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c21.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c22",
+   "tkey": "b2b saas founders doing $10-50k mrr with no salesperson: this one is for you. give explee your website link. it finds buyers, writes the emails, and helps you book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c23",
+   "tkey": "this ai scares you for real. you paste your website link. explee works out who needs the product. the replies and booked calls land on your calendar. it runs the entire process. i did not sign up for this scare. ok. testing it: $30 free",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c24",
+   "hash": "0110100000111000000100000111110111000001011011000110001001101010011000100110011001100010001001110111101100001110001110100110100100101011010010011100111101001001011110100110010000101010010001001001001101000100000100100011110100000100011110110010000001101011",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c24.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c25",
+   "hash": "1010000010001111001100001001001000101101110101100010110111010110010011001101000001101000101010000101000010100011011111001100010100110110101010100101001010101100011001101001100000001110110101011000101011110100000011110011001000000011110111000000010111111100",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c25.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c26",
+   "hash": "0011101111101001011010111101110101101010110010110101111101101111110100010110010111011010111000111101111011100111101111101110011110100111111011101100110010011100111100001010100111110101111111111010010100111101011010100101101111101001111111111111101101010110",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c26.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c27",
+   "hash": "1000110011111110100011111111011010001101011111001001101110010010010011011101110000101101101100101001011100011100000111101000111110101011100010111001001101000110100110101101001010000110110011101000001010001110111000101010101010010010100110100010110101011110",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c27.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c28",
+   "hash": "0000011100101110000001010101001000000111111010001010010001100011011001000111001100000111011000100000011101010100000001111010010100000110011101000000011010110011000001011100100100100110000011100010010110001110000001011001010100000111111100110000011011111011",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c28.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c29",
+   "hash": "0000011101001000000001011001100000000111011001111110010011100110011001011010011100000110101010100000011010001110000001000011010100000101000101100000011000011101000001100001011111100100010101101111010001100110000001000110000100000110010110110000011010011111",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c29.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c30",
+   "hash": "1100101000000000110100100000000011010000000000000000000100000000000000010000000000000001000000000000000100001000000000010000100010000001000011100000000100001100000000010001110000000001000101000001000100001100000000110010000000000011000000000000000110000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c30.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c31",
+   "hash": "1011001000011000011011110101100100101000111110000110001100111000101010110011100011000010011110101100101001101011010010100010101001001011000010100110000100011110001100010101111000001101010111000001001100011100100100110001110010010001100111100000111011010001",
+   "fmt": "VIDEO",
+   "video": true,
+   "card": null,
+   "img": "creatives/c31.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c32",
+   "tkey": "we spent $2m on gpus so you get this for free. explee uses that compute to read your website and work out who needs the product. i've been doing this by hand for a year. ok. testing it: $30 free",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c33",
+   "tkey": "great product. zero customers. the problem was never the product — nobody was selling it. dropped my link: it showed my cost per lead ($24), then did the outreach itself. see your math — $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c34",
+   "tkey": "talked to a founder who just raised a series a. he spilled the secret. you paste your website into explee. it works out who needs the product and emails the right people. i have been doing it manually forever. ok. testing it: $30 free",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c35",
+   "tkey": "b2b saas founders doing $10-50k mrr with no salesperson: this one is for you. give explee your website link. it finds the companies that need your product, emails them, books the calls. $30 free 👇",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c36",
+   "hash": "0000000000000000010110010110100000011011001010100000000100000000011000010000000011010011011001011000100101100101100110110010100110111001000101001000000100000000000000010000000000011001000101001101010101101000010111010011100000010101001110000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c36.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c37",
+   "hash": "0000000000000000010000000001110010001110001111001100100101011100110010010101110011000001010001000100001100100100100000101011010010000011110101001000101011010100110100100001010010101000101111000000110110011100101011000100100001000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c37.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c38",
+   "hash": "0000000000000000010000000001110010001110001111001100100101011100110010010101110011000011010001000100101110100100100010100111010010100011000101001000001101010100110100100001010010010110101011000001001010101100101011000100100001000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c38.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c39",
+   "hash": "0000000000000000010000000001110010001110001111001100100101011100110010010101110011000001110001000000101110100100100010101011010010001010100101001000101100010100100100100000010000001011001100000000101100110000101011000100100001000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c39.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c40",
+   "tkey": "we gave our marketer a month to play gta 6. let the ai cook. we paste our link in explee and it finds the people who need our product and writes the emails. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c41",
+   "tkey": "rich in gta 6. no clients. the game paid me but writing emails by hand left me with no clients. i give explee my website link and it finds the people who need my product and writes the emails. new users get $30 free credits.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c42",
+   "tkey": "no clients? 6 months building, still $0 revenue. the problem was never the product — it was sales. drop your link: this ai finds your buyers, writes the emails, books the calls. $30 free credits 👇",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c43",
+   "tkey": "posted this a month ago at $2m arr. haven't hired a single sales rep since. we're at $4m. the tool we used is the one you can use: your link in, buyers found, emails sent, and it helped us book calls. $30 free 👇",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c44",
+   "tkey": "no clients for 6 months. tried posting, tried dms, tried ads. nothing. then i just gave the ai my website link. it found the buyers and emailed them for me. the calls started landing the same week. try it free — $30 credits 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c45",
+   "tkey": "i was about to hire a marketing team. $5k a month, ramp-up time, no guarantees. instead i gave explee my website link. it found buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c46",
+   "tkey": "i had no sdr and no email setup. no domains, no lists. instead i pasted our site into explee. the ai coworker learned what we sell, found the buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c47",
+   "tkey": "i was about to hire an sdr. $5k a month, ramp-up time, no guarantees. instead i gave explee my website link. it found buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c48",
+   "tkey": "a form silently stopped. you weren't going to hire a person to watch it. explee notices, finds the day it broke, proposes the fix. asks for the access it needs. not just an ai tool. a real hire.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c49",
+   "tkey": "i was doing monday client reports myself. hiring a person for that felt insane. now: explee, every monday post each client's ad review in their channel. it schedules it and does it itself. no babysitting. live in 2 minutes.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c50",
+   "tkey": "i hired into slack, not into another app a lead writes at 5:30 am. explee qualifies and answers before the team is in. starts with slack only. asks for the next access one at a time, with a reason.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c51",
+   "tkey": "you chase overdue invoices yourself. or you don't. or you hire a person. not just an ai tool. a real hire. explee, who owes us money? it lists what is past due and drafts the reminder emails. no babysitting.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c52",
+   "tkey": "still digging 500 emails for 2-4 real deals yourself? that's what you don't hire a person for. so it never gets done. explee, find the real deals in this inbox. it sorts the mail and drafts the replies.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c53",
+   "tkey": "i'm sorry, explee can what? it can take your website link, find people who need your product, email them and book the calls? since when?? i've been doing this by hand for a year. ok. testing it: $30 free 👇",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c54",
+   "tkey": "free. not gta 6. explee is priced that way. it finds the people who need your product, writes the emails, helps you book calls. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c55",
+   "hash": "1011011101010010101101010101001001000100110111000100010101000101010001001001110101001100101111011010110110111010001001101011110100100101010010110000111111001111010011111110110101101000111010010110111010101001011010101010100101101000101010010110100011101001",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c55.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c56",
+   "tkey": "founders who just launched and have zero customers. that was me. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c57",
+   "hash": "0000000000000000000000000000001100000101001000110000011101010111000000000000001100000010000000001010100100011010001010010001101000011011011100000000101101110000000001100000000000011011010101000010000100000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c57.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c58",
+   "hash": "1000100100101001100011000010100100001101001010110011001100100100110111010011001010111001010011110001001010100011111001101000011111010111011010110111011101100001110101110011100100010010001100111101101001110110010110100110011011001010001010110110101010000011",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": true,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c59",
+   "hash": "1100110101111101110100111000010111111011110001011101001100000101111110001111001111111000110110111110101011011001111101101100100111101110101110011110111010100101111000101101100111101011010010011110101101101101101010100001000111101111011100011111011101110101",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c59.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c60",
+   "hash": "0000000000000000001110010110100000110011001010000000000100001000000000010000000011010001010101001001001101011001101101010110110110111011001001011000001100000000000000010000000000010101000010000010100100101000001110110011000000110001001100000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c60.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c61",
+   "hash": "0110110001000101001110101011010100100100110101000101101011100001010110101010110011010101000101101001101001100110010110101100011110011001010100111101001100010010110000110011001011001011101001011101101111000101111000110011100010110101001110100101010001111000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c61.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c62",
+   "hash": "0000000000000000001110010110100000110011001010000000000100001000000000010000000011010001010101001001000101011001101101010110110110111011001001011000001100000000000000010000000000101001000100000011100101001010011000010010100001101011001000100000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c62.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c63",
+   "tkey": "$$9. not gta 6. median cost per lead is $9. explee finds the people who need your product, writes the emails and helps you book calls. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c64",
+   "hash": "0000000000000000001101011001100000000000000000000110110011010110000110000001010101010001011001101000010001101110010101000001011000101010110011100001000010101110101100100001011000000010110011100110010000111110111001000001111000000010110111100101000100100110",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c64.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c65",
+   "hash": "0000000000000000001101010001100011001010100010101100101010001010010101001010101011010011011011001010010000111010011100111111100010101011110101011001000001100000111001010111100010110111110111000110010000101010010001000010101110101011110101010101010000101010",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c65.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c66",
+   "tkey": "my ads cost too much for how little they brought in. so i tried this: i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c67",
+   "tkey": "i was about to hire a marketing agency. $5k a month, ramp-up time, no guarantees. instead i gave explee my website link. it found buyers, wrote the emails, and helped me book calls. nobody got hired. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c68",
+   "hash": "1001010001001101001001111010110100010010001011011001000110000111100110011000111010011010101001101001101000100111100110011110011110100111110001010001101110101001100110011010010011010011101010111101001110101001111110111011111011111011110010101101101111001110",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c68.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c69",
+   "hash": "1100010001000111001000011111001100010110111100111001110011010011000101011001001100001111100011111000010000110111000010110010111110001010011000111100011001000101110100100001101100010001111001011001101001101010100101101110000010010100111100000010111001111100",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c69.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c70",
+   "hash": "0000000000000000001110010110100000110011001010000000000100001000000000010000000011010001010101001001001101011001101101010110110110111011001001011000001100000000000000010000000000101001011000000100100100101010001100110001000000101011001100000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c70.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c71",
+   "tkey": "we let our marketer go play gta 6 for a month. no stress. explee's ai agent finds the people who need our product, writes the emails and helps us book calls. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c72",
+   "tkey": "run ads. get scolded. explee finds who needs you, writes the emails, and sends them. $30 free credits",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c73",
+   "tkey": "forty people for one sale? that math never worked: paste your site into explee, its ai agent writes the emails and helps you book calls. $30 free credits",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c74",
+   "tkey": "40 hours in gta 6. zero clients. 6 months building, still $0 revenue. i send my website link to explee and it finds the people who need my product and writes the emails. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c75",
+   "tkey": "$$500 taxi. $400 club. gta 6. my leads cost a lot too. explee finds the people who need your product, writes personal emails from $0.04 each and helps you book calls. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c76",
+   "tkey": "still waiting for gta 6? explee skips the 13 years. it finds the people who need your product, writes the emails, helps you book calls. new users get $30 free credits.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c77",
+   "hash": "0000000000000000000000000000001100000110100011110000000100000011000001101100001100000000000000110000000000000000000111001100111000100100100101100001010110010110000100010000000000010101100110010010110110110101001010000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c77.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c78",
+   "hash": "0000000000000000000110000000000000011010000010000001100001000000000110000000000000000000000000000000000000000000101010000101010011100010010110001110001001101000000000000110000001100010000000000000000000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c78.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c79",
+   "hash": "0000000000000000000110000000000000011000110000000001101100000000000110000000000000100000000010000010001000011000110100110101000011100000110010001110001111001000000000110000000001001110000000000000000000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c79.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c80",
+   "tkey": "if the ai bubble is popping how do you explain this you paste your website link into explee. it works out who needs the product and writes personal cold emails that get replies the calls are landing. not hype. ok. testing it: $30 free",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c81",
+   "tkey": "my product works. people who try it like it. but nobody knows it exists. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c82",
+   "tkey": "technical founders who hate selling. that was me. i gave explee my website. it found companies that need my product and the right people in them, wrote personal emails, then helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c83",
+   "tkey": "breaking: this is the first ai sales tool that does the whole job. period. not just data. not just enrichment. not just templates. research, verification, and a personalized cold email in under 2 minutes. explee is what the others pretend to be.",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c84",
+   "hash": "0000000000000000000000000000000000000000000000000110100011001000011010001100100000000000000000000000000100100110001110011010001000100000000000000101100000000000000100000000000000000011000000000000001110000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c84.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c85",
+   "hash": "0000000000000000000000000000000000000000000000000000111000011000000011000000000010101001001001001010101100100100100110101011010000000000000000000000000000000000001000100000000001100000000000000110000000000000011000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c85.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c86",
+   "hash": "0000000100000000000000010000000000000000000000001001001110100000110000010000000000000011111010100000011101101110000001010110111011000000000000001000000001000000000000000100001000001000100101100000101101101110110000000000000010000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c86.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c87",
+   "hash": "0000000000000000000000000000000000000000000000000001110011000000110100101001010010000000100001001001000010000100000000000000000000000000000000001101100010010100110110001001010010011110101011000000001010000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c87.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c88",
+   "hash": "0000000000000000000000000000000000000000000000001000000010000000101000001000000011000000000000001110010000000000101001000000000010000000000000000001000000000010000100101010100000010101011100000001010000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c88.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c89",
+   "hash": "0000000000000000101000000000000010100000000000001100010100000000110001010000000010100010000000001010011000000000100010100000000000000000000000001011001000000000100100100000000010110101010000001001010101000000101010000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c89.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c90",
+   "hash": "0000000000000000011000010101000001100001010100000000000000000000101100000000010000000000000001000000000000000100000000000000000000100000000000000000100000000000110010010000000010001010100000001000101010000000110010110000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c90.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c91",
+   "hash": "0000000000000000000000000000000000000000000000000000000000000000000000000000000011011000000000000000000000000000000000000000000011001000000000000000000000000000100010100000000010011100110000000000010000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c91.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c92",
+   "hash": "0000000000000000000110000000000000011010001000000001100000000000000110000000000000000100000000000000010100100000110110110100100001011100010000000100110001000000010000000001000001110101110000000000000000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c92.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c93",
+   "tkey": "no clients for 6 months. tried posting, tried dms, tried ads. nothing. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c94",
+   "tkey": "ai in feed. zero clients. i hate the ai posts filling my feed while clients stay at zero. tried explee anyway: gave it my link, it found the people who need my product and wrote the emails. $30 free credits",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c95",
+   "hash": "0000000000000000000110000000000000011011001010000001100000000000000110000000000000000000000000000000101000000000101001100010100011101010010010101110101001001010000000000010100010010011010010000000000000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c95.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c96",
+   "hash": "0000000000000000000000000000001100000100110101110000000000001011000000000000111100000000000000000010101010101011001010101110101100010010101001110001001010100111001001101100101000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c96.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c97",
+   "tkey": "claude asked for my website link. that's all it asked. then it just went: found buyers, wrote the emails, booked the calls. by itself. sales is officially not my job anymore. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c98",
+   "tkey": "deleted:",
+   "fmt": "DELETED",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c99",
+   "hash": "0000000000000000000000000000000000011010010100000000000000000110011000000000011001100010110000000110011011001000011001101100000001100110110000000110011011000000011001101100000001110100100010000101010010101000000000011010101000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c99.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c100",
+   "hash": "0000000000000000000000000000000000000000000000000000011000000000000001100000000000000110000000000000011000000000111001100000000000100110000000000010011000000000000000000000000000000000000000000101111011000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c100.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c101",
+   "tkey": "no hire. night shift. a sales desk that works: drop your link into explee, little agents find buyers and write the emails. $30 free credits",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c102",
+   "tkey": "your saas makes $800 mrr and you still have a day job. it's not the product — nobody knows it exists. one link in: buyers found, emails sent, calls booked. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c103",
+   "tkey": "🚨 can you also get us leads? you don't have an sdr. the answer is not a hire. paste the client's link: it finds their buyers, writes and sends from its own warmed mailboxes, replies to interested ones with your booking link. $30 free. $0.04 per email.",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c104",
+   "tkey": "great product. zero customers. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c105",
+   "hash": "0000000000000000110100100110100010000010010010000000000000000000100000011010000010000001100000101000001100000000100011100000000011010001010101001000000100010100110101010010011011111010101000001000000010000000000000001100010000000000010101000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c105.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c106",
+   "hash": "0011000000000000101100000000000000000000000000001000000000000000000000011100000010000110000001101100000100000110100000100000010011010000000010001101110001001000100110100100000010000011001000001000001101000000100000011100000000011010100000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c106.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c107",
+   "hash": "0101001100000000010101010000000000000101100000000000000000000000000000000000011000000000100000000000011010001000000001100001000000000000010000000000000101000000111000000110000011000001100001100000000000001110010001000000100000001000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c107.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c108",
+   "hash": "0000000000000000000000000000001100000100011011110000011001001011000001100100101100000110110000110000000000000011000000000000000000000000110000000000000011001000000000000000000001100101000011100101001100000010000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c108.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c109",
+   "hash": "0000000000000000000110000000000000011100010100000001110001110000000111000111000000000000000000000000000000000000111001110010010011101000100100001110100010010000111000101010000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c109.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c110",
+   "tkey": "ai selling + i'm building = profit i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c111",
+   "tkey": "i was doing 20 connection requests a day until the cap. most never accepted. i still called it selling. i drop my link. it finds the buyers in its own index, emails them from its mailboxes, replies to interested with my booking link. $30 free credits",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c112",
+   "hash": "0000100110011011110010111000111100001001111101101000110100110101101101100101010110011110101100110001010101010011000001001110000100110100111010001011110011101010111110001110010110111001011010101011110011101010000111010010011100110011011100110110001001011011",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": true,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c113",
+   "hash": "0011000111011110001100011101101100110101000110110001001100111101000011001001111100010010010111110001001110001111000001110100011100100110010011110011011001011011000100101001111100010100001110110110010010010010011001001001101000000100100100010000010010010000",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": "creatives/c113.jpg",
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c114",
+   "tkey": "no clients? 6 months building, still $0 revenue. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c115",
+   "tkey": "finished the product and still have an empty calendar? i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c116",
+   "tkey": "built it, launched it, still zero customers. that was me. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c117",
+   "tkey": "i fired my marketer after seeing this. i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c118",
+   "tkey": "is it normal to run b2b with no sales hire? that was me. i gave explee my website link and it found companies that need my product, wrote them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c119",
+   "tkey": "you can try cold email outreach for free. here's what it did for me: i gave explee my website link. it found companies that need my product, wrote each of them a personal email, and helped me book calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c120",
+   "tkey": "we see founders about to hire an sdr. $5k a month, ramp-up time, no guarantees. they paste their website into explee instead. we find companies that need the product, write the emails, and help them book calls. nobody got hired $30 → $60 in credits 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c121",
+   "tkey": "we see founders about to hire an sdr. $5k a month, ramp-up time, no guarantees. they paste their website into explee instead. we find companies that need the product, write the emails, and help them book calls. nobody got hired. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c122",
+   "tkey": "this should take a sales team? it does not. paste one website into explee, a b2b ai sales agent. we pick companies that need you, write each a personal email, then reply to interested buyers using your booking link. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c123",
+   "tkey": "shipped product. still no one selling. you are the list, the research, the cold emails. explee is an ai for b2b sales. give it your website; it finds people who need this and writes them a personal email. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c124",
+   "tkey": "no clients for 6 months. tried posting, tried dms, tried ads. nothing. then i just gave the explee ai my website link. it found the buyers and emailed them for me. the calls started landing the same week. try it free — $30 credits 👇",
+   "fmt": "VIDEO",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c125",
+   "tkey": "i'm sorry, explee can what? it can take your website link, find people who need your product, email them and book the calls? since when?? i've been doing this by hand for a year. ok. testing it: $30 → $60 in credits 👇",
+   "fmt": "IMAGE",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c126",
+   "tkey": "i'm sorry, claude can what? it can take your website link, find people who need your product, email them and book the calls? since when?? i've been doing this by hand for a year. ok. testing it: $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  },
+  {
+   "id": "c127",
+   "tkey": "b2b saas founders doing $10-50k mrr with no salesperson: this one is for you. give claude your website link. it finds the companies that need your product, emails them, books the calls. $30 free 👇",
+   "fmt": "TEXT",
+   "video": false,
+   "card": null,
+   "img": null,
+   "redacted": false,
+   "firstSeen": "2026-12-08"
+  }
+ ]
+}

@@ -48,12 +48,19 @@ button,select,input{font:inherit;color:inherit}
 .kpi b{display:block;font:700 clamp(22px,2.3vw,30px)/1.15 "Inter Tight",Inter,sans-serif;color:var(--lime);white-space:nowrap}
 .kpi span{display:block;font-size:13px;line-height:1.35;color:#bcd6ce;margin-top:4px}
 .hero a{color:var(--lime)}
+.period{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.period span{background:#ffffff14;border:1px solid #ffffff2a;border-radius:999px;padding:4px 12px;font-size:13px;color:#e3f0eb;white-space:nowrap}
+.period b{color:var(--lime);font-weight:600}
+.kpi{cursor:pointer;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;color:inherit;font:inherit;border-radius:0}
+.kpi:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--lime);margin-top:3px}
 </style>
 <header class="hero band"><div class="wrap">
   <div class="hgrid"><div>
   <div class="eyebrow" id="eyebrow">X Ads Repository · explee</div>
   <h1 id="headline">Загружаю рекламу Explee…</h1>
-  <p id="lede"></p></div>
+  <p id="lede"></p>
+  <div class="period" id="period"></div></div>
   <button class="hpic" type="button" id="hpic" hidden></button></div>
   <div class="kpis" id="kpis"></div>
 </div></header>
@@ -75,6 +82,12 @@ button,select,input{font:inherit;color:inherit}
 .filters button{min-height:44px;border:1px solid var(--line);background:none;border-radius:8px;padding:8px 14px;cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.scope{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin:-10px 0 22px}
+.fchip{display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 2px 0 10px;color:var(--ink);font-size:13px}
+.fchip button{border:0;background:none;cursor:pointer;min-width:32px;min-height:32px;border-radius:999px;color:var(--mut);font-size:16px;line-height:1}
+.fchip button:hover{color:var(--coral)}
+.lnk{border:0;background:none;padding:0;color:var(--g2);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:2px}
+.leg{border:0;background:none;padding:2px 0;margin-right:12px;cursor:pointer;color:inherit;font:inherit;white-space:nowrap}
 section[data-view]{display:none}section[data-view].on{display:block}
 h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
 h3{font-size:18px;margin-bottom:10px}
@@ -98,7 +111,7 @@ h3{font-size:18px;margin-bottom:10px}
     <label><span data-i="fSearch"></span><input id="fQ" type="search"></label>
     <button id="reset" type="button" data-i="reset"></button>
   </div>
-  <p class="note" id="scope" style="margin:-10px 0 22px"></p>
+  <div class="scope" id="scope"></div>
 
 <style>
 .bars{display:grid;gap:6px;grid-template-columns:minmax(0,10em) minmax(48px,1fr) max-content}
@@ -264,7 +277,7 @@ const I18N={
 en:{docTitle:'Explee X Ads Portal',tOverview:'Overview',tCreatives:'Creatives',tCountries:'Countries',tTop:'Top creative per country',tMessaging:'Messaging',tAccounts:'Accounts',tAds:'All ads',
 fCountry:'Country',fAccount:'Account',fFormat:'Format',fStatus:'Status',fLaunched:'Launched',fSearch:'Search copy',ph:'e.g. $30 free',reset:'Reset',
 allC:'All countries',allA:'All accounts',allF:'All formats',all:'All',stActive:'Active now',stEnded:'Ended',stDeleted:'Deleted',anyTime:'Any time',lastN:'Last {n} days',
-eyebrow:'X Ads Repository · search "explee" · data pulled {d}',loading:"Loading Explee's ads…",
+eyebrow:'X Ads Repository · search "explee"',loading:"Loading Explee's ads…",
 headline:'Explee bought {imp} X impressions with {n} ads, and {p} of them landed in {c}',
 lede:'{k} distinct creatives ran from {a} to {b}, across {acc} accounts. The best performer alone drew {top} impressions over {tn} ads. After {c}, the next markets were {next}.',
 hpicImp:'{imp} impressions',hpicSub:'Top creative · {n} ads · {a} accounts',
@@ -275,6 +288,8 @@ ovCtyT:'Where the impressions went',ovCtyN:'Share of reported impressions by cou
 ovTopT:'Top 8 creatives',ovTopN:'Ranked by impressions under the current filters. Open a card for its copy, countries and every ad that used it.',
 tCost:'Cost model',kCost:'est. spend, avg CPM {cpm}',ledeCost:'At assumed CPMs that is {cost} in spend, an average CPM of {cpm}.',mCost:'Est. spend',sCost:'Est. spend',cCost:'Est. spend',dCost:'Est. spend',cTier:'Market group',cShareCost:'Share of spend',
 costT:'How spend is estimated',costIntro:"X does not publish spend in the Ads Repository, so every dollar figure in this portal is an estimate: each country's impressions multiplied by an assumed CPM (cost per 1,000 impressions). Change the CPMs below or pick a scenario, and every number in the portal updates.",costWhy:"Why these defaults: public 2025–2026 benchmarks put X's median CPM near $2 and broad-audience averages at $5–9, mostly from US campaigns. Explee's delivery looks like cheap, reach-optimized buying: 41% of impressions in Brazil, English-language targeting, very high volume per ad. So the base case sits below US benchmarks, with Brazil cheapest and Western and Nordic Europe most expensive.",costTotal:'Estimated total: {cost} at an average CPM of {cpm}',scenario:'Scenario',pLow:'Low',pBase:'Base',pHigh:'High',srcT:'Benchmarks used',tier_br:'Brazil',tier_west:'Western & Nordic EU',tier_south:'Southern EU',tier_east:'Central & Eastern EU',
+perT:'Impressions period',pulledT:'Data pulled',daysN:'{n} days',pullsN:'Updates',sinceT:'+{v} since {d}',newSince:'New since last update',scopeLbl:'Filters',showingAll:'All {t} ads, period {p}',showingF:'{n} of {t} ads, period {p}',fDay:'launched {d}',fTgt:'targeting: {x}',fLp:'landing: {x}',clearAll:'Clear all',remove:'Remove',allInCountry:'All creatives in {c}',
+adT:'Ad {id}',aImp:'Impressions',aReach:'Unique users',aFreq:'Frequency',aCost:'Est. spend',aDates:'Impressions from / to',aSched:'Scheduled',aDays:'Days with impressions',aPerDay:'Impressions per day',aTgt:'Targeting',aCopy:'Copy',aHist:'Impressions at each update',aCreative:'Creative',openCr:'Open creative',aPaid:'Paid for by',aBrand:'Brand',aLp:'Landing page',none:'none',
 ovFmtT:'Format mix',ovTgtT:'Targeting used',nAds:'{n} ads',impAds:'{imp} · {n} ads',other:'Other',noMatch:'No ads match these filters.',
 crT:'Creative leaderboard',crN:'A creative is one image or video (or one text-only post). Many ads reuse the same creative across accounts and copy variants, so its numbers add up all of them.',
 sortBy:'Sort by',sImp:'Impressions',sReach:'Unique users',sPer:'Impressions per ad',sPerday:'Impressions per day',sN:'Ads using it',sNew:'Newest',more:'Show more',showing:'Showing {a} of {b} creatives',
@@ -291,13 +306,13 @@ adsT:'All ads',adsN:'Every ad record. Click a column to sort, click a row for de
 prev:'Previous',next:'Next',page:'Page {a} of {b} · {n} ads',
 dlgT:'{f} creative · {imp} impressions · {n} ads',video:'Video ad; the image is its poster frame.',card:'Link card',variants:'Copy variants ({n})',varLine:'{n} ads · {imp} impressions',
 dImp:'Impressions',dReach:'Unique users (summed)',dAds:'Ads',dAdsV:'{n} ({a} live)',dAcc:'Accounts',dRan:'Ran',dDay:'Per day',dByC:'Impressions by country',dList:'Ads using this creative',cImpS:'Impr.',cLinks:'Links',repo:'Repository',post:'Post',liveW:'live',close:'Close',
-foot:'Source: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, search "explee"</a>, all {n} results, each ad\'s detail record read on {d}. Impressions and unique users come from the repository\'s delivery tables, which cover EU countries and Brazil only. Unique users is X\'s per-ad estimate; adding it across ads double-counts people who saw several ads. Creatives are grouped by identical image or video; text-only posts are grouped by identical copy. Spend figures are estimates from assumed CPMs (see Cost model).',
+foot:'Period: {p}. Source: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, search "explee"</a>, all {n} results, each ad\'s detail record read on {d}. Impressions and unique users come from the repository\'s delivery tables, which cover EU countries and Brazil only. Unique users is X\'s per-ad estimate; adding it across ads double-counts people who saw several ads. Creatives are grouped by identical image or video; text-only posts are grouped by identical copy. Spend figures are estimates from assumed CPMs (see Cost model).',
 err:'Could not load the ad data',
 FMT:{IMAGE:'Image',VIDEO:'Video',TEXT:'Text post',GIF:'GIF',DELETED:'Deleted ad'},STAT:{ACTIVE:'Live',INACTIVE:'Ended',AD_DELETED:'Deleted'},TGT:{}},
 ru:{docTitle:'Реклама Explee в X: аналитика',tOverview:'Обзор',tCreatives:'Креативы',tCountries:'Страны',tTop:'Лучший креатив по странам',tMessaging:'Тексты',tAccounts:'Аккаунты',tAds:'Все объявления',
 fCountry:'Страна',fAccount:'Аккаунт',fFormat:'Формат',fStatus:'Статус',fLaunched:'Запуск',fSearch:'Поиск по тексту',ph:'например, $30 free',reset:'Сбросить',
 allC:'Все страны',allA:'Все аккаунты',allF:'Все форматы',all:'Все',stActive:'Активные',stEnded:'Завершённые',stDeleted:'Удалённые',anyTime:'За всё время',lastN:'За {n} дн.',
-eyebrow:'X Ads Repository · поиск «explee» · данные на {d}',loading:'Загружаю рекламу Explee…',
+eyebrow:'X Ads Repository · поиск «explee»',loading:'Загружаю рекламу Explee…',
 headline:'Explee получил {imp} показов в X с {n} объявлений. Главный рынок: {c}, {p} всех показов',
 lede:'Уникальных креативов: {k}, аккаунтов: {acc}, период с {a} по {b}. Лучший креатив в одиночку собрал {top} показов (объявлений: {tn}). Следующие рынки: {next}.',
 hpicImp:'{imp} показов',hpicSub:'Лучший креатив · объявлений: {n} · аккаунтов: {a}',
@@ -308,6 +323,8 @@ ovCtyT:'Куда ушли показы',ovCtyN:'Доля показов по с�
 ovTopT:'Топ-8 креативов',ovTopN:'Рейтинг по показам с учётом фильтров. Откройте карточку, чтобы увидеть тексты, страны и все объявления с этим креативом.',
 tCost:'Стоимость',kCost:'оценка затрат, CPM {cpm}',ledeCost:'По предполагаемым CPM это {cost} затрат, средний CPM {cpm}.',mCost:'Затраты',sCost:'Затраты',cCost:'Затраты',dCost:'Затраты',cTier:'Группа рынков',cShareCost:'Доля затрат',
 costT:'Как считается стоимость',costIntro:'X не раскрывает расходы в репозитории, поэтому все суммы в портале оценочные: показы в каждой стране умножаются на предполагаемый CPM (цена 1000 показов). Измените CPM ниже или выберите сценарий, и все цифры в портале пересчитаются.',costWhy:'Почему такие значения: публичные бенчмарки 2025–2026 дают медианный CPM в X около $2 и $5–9 для широких аудиторий, в основном по кампаниям в США. Доставка Explee похожа на дешёвую закупку на охват: 41% показов в Бразилии, таргетинг по английскому языку, очень большой объём на объявление. Поэтому базовый сценарий ниже американских бенчмарков: дешевле всего Бразилия, дороже всего Западная и Северная Европа.',costTotal:'Итого оценочно: {cost} при среднем CPM {cpm}',scenario:'Сценарий',pLow:'Низкий',pBase:'Базовый',pHigh:'Высокий',srcT:'Использованные бенчмарки',tier_br:'Бразилия',tier_west:'Западная и Северная Европа',tier_south:'Южная Европа',tier_east:'Центральная и Восточная Европа',
+perT:'Период показов',pulledT:'Данные собраны',daysN:'{n} дн.',pullsN:'Обновлений',sinceT:'+{v} с {d}',newSince:'Новые с прошлого обновления',scopeLbl:'Фильтры',showingAll:'Все объявления: {t}, период {p}',showingF:'Объявлений: {n} из {t}, период {p}',fDay:'запуск {d}',fTgt:'таргетинг: {x}',fLp:'страница: {x}',clearAll:'Сбросить всё',remove:'Убрать',allInCountry:'Все креативы: {c}',
+adT:'Объявление {id}',aImp:'Показы',aReach:'Уник. пользователи',aFreq:'Частота',aCost:'Затраты',aDates:'Показы с / по',aSched:'Запланировано',aDays:'Дней с показами',aPerDay:'Показов в день',aTgt:'Таргетинг',aCopy:'Текст',aHist:'Показы на каждом обновлении',aCreative:'Креатив',openCr:'Открыть креатив',aPaid:'Оплачено',aBrand:'Бренд',aLp:'Страница',none:'нет',
 ovFmtT:'Форматы',ovTgtT:'Таргетинг',nAds:'объявлений: {n}',impAds:'{imp} · объявлений: {n}',other:'Другие',noMatch:'Под эти фильтры объявлений нет.',
 crT:'Рейтинг креативов',crN:'Креатив: одно изображение или видео (или один текстовый пост). Многие объявления используют один креатив в разных аккаунтах и с разными текстами, поэтому его цифры суммируют их все.',
 sortBy:'Сортировка',sImp:'Показы',sReach:'Уник. пользователи',sPer:'Показы на объявление',sPerday:'Показы в день',sN:'Число объявлений',sNew:'Новые',more:'Показать ещё',showing:'Показано {a} из {b}',
@@ -324,7 +341,7 @@ adsT:'Все объявления',adsN:'Все записи. Нажмите н�
 prev:'Назад',next:'Далее',page:'Стр. {a} из {b} · объявлений: {n}',
 dlgT:'{f} · показов: {imp} · объявлений: {n}',video:'Видео; показан кадр-обложка.',card:'Карточка ссылки',variants:'Варианты текста ({n})',varLine:'объявлений: {n} · показов: {imp}',
 dImp:'Показы',dReach:'Уник. пользователи (сумма)',dAds:'Объявления',dAdsV:'{n} (активно: {a})',dAcc:'Аккаунты',dRan:'Период',dDay:'В день',dByC:'Показы по странам',dList:'Объявления с этим креативом',cImpS:'Показы',cLinks:'Ссылки',repo:'Репозиторий',post:'Пост',liveW:'активно',close:'Закрыть',
-foot:'Источник: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, поиск «explee»</a>, все результаты ({n}); карточка каждого объявления прочитана {d}. Показы и уникальные пользователи взяты из таблиц доставки репозитория, которые охватывают только страны ЕС и Бразилию. Уникальные пользователи: оценка X по каждому объявлению; при сложении по объявлениям люди, видевшие несколько объявлений, считаются повторно. Креативы сгруппированы по одинаковому изображению или видео, текстовые посты по одинаковому тексту. Суммы затрат оценочные, по предполагаемым CPM (см. вкладку «Стоимость»).',
+foot:'Период: {p}. Источник: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, поиск «explee»</a>, все результаты ({n}); карточка каждого объявления прочитана {d}. Показы и уникальные пользователи взяты из таблиц доставки репозитория, которые охватывают только страны ЕС и Бразилию. Уникальные пользователи: оценка X по каждому объявлению; при сложении по объявлениям люди, видевшие несколько объявлений, считаются повторно. Креативы сгруппированы по одинаковому изображению или видео, текстовые посты по одинаковому тексту. Суммы затрат оценочные, по предполагаемым CPM (см. вкладку «Стоимость»).',
 err:'Не удалось загрузить данные',
 FMT:{IMAGE:'Изображение',VIDEO:'Видео',TEXT:'Текстовый пост',GIF:'GIF',DELETED:'Удалённое объявление'},STAT:{ACTIVE:'Активно',INACTIVE:'Завершено',AD_DELETED:'Удалено'},
 TGT:{'Language: English':'Язык: английский','Excludes a custom audience':'Исключена своя аудитория','Uses a custom audience':'Своя аудитория','Operating system: Desktop':'ОС: десктоп','Location list':'Список стран','Follower-based audience':'Аудитория по подписчикам','Keywords':'Ключевые слова'}}
@@ -355,14 +372,15 @@ const recost=()=>{if(ADS)ADS.forEach(a=>a.cost=a.del.reduce((x,[c,i])=>x+i*cpmOf
 const cn=c=>{try{return (DN&&DN.of(c))||CN[c]||c}catch(e){return CN[c]||c}};
 
 let D,CN={},ADS,CRS,TODAY;
-const st={c:'',adv:'',fmt:'',status:'',period:'',q:'',sort:'imp',crN:24,adSort:'imp',adDir:-1,adPage:0};
+const st={c:'',adv:'',fmt:'',status:'',period:'',q:'',day:'',tgt:'',lp:'',sort:'imp',crN:24,adSort:'imp',adDir:-1,adPage:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem('explee-portal')||'{}'),{crN:24,adPage:0})}catch(e){}
 const save=()=>{try{const {c,adv,fmt,status,period,q,sort}=st;localStorage.setItem('explee-portal',JSON.stringify({c,adv,fmt,status,period,q,sort}))}catch(e){}};
 
 function filtered(ignoreCountry){
   const q=st.q.trim().toLowerCase();
   return ADS.filter(a=>(!st.adv||a.adv===st.adv)&&(!st.fmt||a.fmt===st.fmt)&&(!st.status||a.status===st.status)
-    &&(!st.period||(TODAY-new Date(a.start+'T00:00:00'))/864e5<=+st.period)
+    &&(!st.period||(st.period==='new'?a.fs===D.asOf&&D.pulls.length>1:(TODAY-new Date(a.start+'T00:00:00'))/864e5<=+st.period))
+    &&(!st.day||a.start===st.day)&&(!st.tgt||a.tgt.includes(st.tgt))&&(!st.lp||a.lp===st.lp)
     &&(!q||a.text.toLowerCase().includes(q))
     &&(ignoreCountry||!st.c||a.dm[st.c]));
 }
@@ -396,11 +414,22 @@ function card(g,i,c){
   <div class="hook">${esc(cr.hook)}</div></div></button>`;
 }
 
+const dLong=s=>s?new Date(s+'T00:00:00').toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):'—';
+const spanOf=ads=>{let f='9',l='';ads.forEach(a=>{if(a.start&&a.start<f)f=a.start;if(a.last&&a.last>l)l=a.last});return f==='9'?'—':`${dShort(f)} – ${dLong(l)}`};
+const prevPull=()=>D.pulls.length>1?D.pulls[D.pulls.length-2].date:null;
+const prevImp=a=>{const pp=prevPull();if(!pp)return null;let v=0;for(const [d,i] of a.h)if(d<=pp)v=i;return v};
+function periodBar(){
+  const f=D.period.from,l=D.period.to,days=Math.round((new Date(l)-new Date(f))/864e5)+1;
+  $('#period').innerHTML=`<span>${esc(t('perT'))}: <b>${esc(dShort(f))} – ${esc(dLong(l))}</b> (${esc(t('daysN',{n:days}))})</span><span>${esc(t('pulledT'))}: <b>${esc(dLong(D.asOf))}</b></span>`+(D.pulls.length>1?`<span>${esc(t('pullsN'))}: <b>${D.pulls.length}</b> (${D.pulls.map(p=>esc(dShort(p.date))).join(', ')})</span>`:'');
+}
+function goto(h){if(location.hash==='#'+h)renderView();else location.hash=h}
 function kpis(ads){
   const imp=ads.reduce((s,a)=>s+impIn(a,st.c),0),reach=ads.reduce((s,a)=>s+reachIn(a,st.c),0),cost=ads.reduce((s,a)=>s+costIn(a,st.c),0);
   const crs=new Set(ads.map(a=>a.cr)).size,advs=new Set(ads.map(a=>a.adv)).size,act=ads.filter(a=>a.status==='ACTIVE').length;
-  $('#kpis').innerHTML=[[full(ads.length),t('kAds')],[crs,t('kCr')],[fmt(imp),st.c?t('kImpC',{c:cn(st.c)}):t('kImp')],[usd(cost),t('kCost',{cpm:cpmTxt(imp?cost/imp*1000:0)})],[fmt(reach),t('kReach')],[act,t('kLive')],[advs,t('kAcc')]]
-    .map(([b,s])=>`<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const pp=prevPull();let dImp='',dAds='';
+  if(pp){const di=ads.reduce((x,a)=>x+(st.c?0:impIn(a,'')-(prevImp(a)||0)),0);const na=ads.filter(a=>a.fs===D.asOf).length;if(!st.c&&di>0)dImp=t('sinceT',{v:fmt(di),d:dShort(pp)});if(na)dAds=t('sinceT',{v:na,d:dShort(pp)})}
+  const K=[[full(ads.length),t('kAds'),'ads',dAds],[crs,t('kCr'),'creatives'],[fmt(imp),st.c?t('kImpC',{c:cn(st.c)}):t('kImp'),'countries',dImp],[usd(cost),t('kCost',{cpm:cpmTxt(imp?cost/imp*1000:0)}),'cost'],[fmt(reach),t('kReach'),'reach'],[act,t('kLive'),'live'],[advs,t('kAcc'),'accounts']];
+  $('#kpis').innerHTML=K.map(([b,s,k,d])=>`<button type="button" class="kpi" data-kpi="${k}"><b class="num">${esc(b)}</b><span>${esc(s)}</span>${d?`<em>${esc(d)}</em>`:''}</button>`).join('');
 }
 
 function headline(){
@@ -414,7 +443,7 @@ function headline(){
   const hp=$('#hpic');hp.hidden=false;hp.dataset.cr=g[0].cr.id;
   hp.innerHTML=`${g[0].cr.img?`<img src="${esc(g[0].cr.img)}" alt="">`:''}<div><b class="num">${esc(t('hpicImp',{imp:fmt(g[0].imp)}))}</b>${esc(t('hpicSub',{n:g[0].n,a:g[0].advs.size}))}</div>`;
   $('#lede').textContent=t('lede',{k:g.length,a:dShort(first),b:dShort(last)+' '+new Date(last).getFullYear(),acc:new Set(all.map(a=>a.adv)).size,top:fmt(g[0].imp),tn:g[0].n,c:cn(top[0][0]),next:top.slice(1,4).map(x=>cn(x[0])).join(', ')})+' '+t('ledeCost',{cost:money(all.reduce((x,a)=>x+a.cost,0)),cpm:cpmTxt(all.reduce((x,a)=>x+a.cost,0)/imp*1000)});
-  $('#foot').innerHTML=t('foot',{n:ADS.length,d:esc(D.asOf)});
+  $('#foot').innerHTML=t('foot',{n:ADS.length,d:esc(D.asOf),p:esc(dShort(D.period.from)+' – '+dLong(D.period.to))});
 }
 
 function bars(el,rows,onClick){
@@ -443,9 +472,10 @@ function dayChart(ads){
       if(i%Math.ceil(all.length/(W<520?4:8))===0)h+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${dShort(d)}</text>`;
       h+=`<rect data-d="${d}" x="${pl+i*bw}" y="0" width="${bw}" height="${H-pb}" fill="transparent"/>`});
     s.innerHTML=h;
-    s.querySelectorAll('[data-d]').forEach(r=>{r.onmousemove=e=>{const d=r.dataset.d,v=days[d]||{};const tot=Object.values(v).reduce((x,y)=>x+y,0);tip.innerHTML=`<b>${dShort(d)}</b> · ${fmt(tot)}<br>`+order.filter(k=>v[k]).map(k=>`${esc(lab(k))} ${fmt(v[k])}`).join('<br>');tip.style.display='block';const bx=s.getBoundingClientRect();let x=e.clientX-bx.left+12;if(x>W-160)x-=180;tip.style.left=x+'px';tip.style.top='8px'};r.onmouseleave=()=>tip.style.display='none'})};
+    s.querySelectorAll('[data-d]').forEach(r=>{r.style.cursor='pointer';r.onclick=()=>{st.day=r.dataset.d;render();goto('ads')};r.onmousemove=e=>{const d=r.dataset.d,v=days[d]||{};const tot=Object.values(v).reduce((x,y)=>x+y,0);tip.innerHTML=`<b>${dShort(d)}</b> · ${fmt(tot)}<br>`+order.filter(k=>v[k]).map(k=>`${esc(lab(k))} ${fmt(v[k])}`).join('<br>');tip.style.display='block';const bx=s.getBoundingClientRect();let x=e.clientX-bx.left+12;if(x>W-160)x-=180;tip.style.left=x+'px';tip.style.top='8px'};r.onmouseleave=()=>tip.style.display='none'})};
   if(window._dayRO)window._dayRO.disconnect();window._dayRO=new ResizeObserver(draw);window._dayRO.observe(s);draw();
-  $('#dayLegend').innerHTML=order.map(k=>`<span style="white-space:nowrap;margin-right:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${advColor[k]||'#9aa8a2'};margin-right:5px"></i>${esc(lab(k))}</span>`).join('');
+  $('#dayLegend').innerHTML=order.map(k=>`<button type="button" class="leg" ${k==='Other'?'disabled':`data-adv="${esc(k)}"`}><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${advColor[k]||'#9aa8a2'};margin-right:5px"></i>${esc(lab(k))}</button>`).join('');
+  $('#dayLegend').querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{st.adv=b.dataset.adv;$('#fAdv').value=st.adv;render()});
 }
 
 function setCountry(c){st.c=c;$('#fCountry').value=c;render()}
@@ -458,9 +488,9 @@ function overview(ads){
   const g=aggCreatives(ads,st.c).sort(sorters.imp).slice(0,8);
   $('#ovTop').innerHTML=g.map((x,i)=>card(x,i,st.c)).join('')||`<p class="mut">${esc(t('noMatch'))}</p>`;
   const f={};ads.forEach(a=>{f[a.fmt]=f[a.fmt]||[0,0];f[a.fmt][0]++;f[a.fmt][1]+=impIn(a,st.c)});
-  bars($('#ovFmt'),Object.entries(f).sort((x,y)=>y[1][1]-x[1][1]).map(([k,v])=>[k,v[1],FMTn(k),t('impAds',{imp:fmt(v[1]),n:v[0]})]));
+  bars($('#ovFmt'),Object.entries(f).sort((x,y)=>y[1][1]-x[1][1]).map(([k,v])=>[k,v[1],FMTn(k),t('impAds',{imp:fmt(v[1]),n:v[0]})]),k=>{st.fmt=k;$('#fFmt').value=k;render();goto('creatives')});
   const tg={};ads.forEach(a=>a.tgt.forEach(x=>tg[x]=(tg[x]||0)+1));
-  bars($('#ovTgt'),Object.entries(tg).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([k,v])=>[k,v,TGn(k),t('nAds',{n:v})]));
+  bars($('#ovTgt'),Object.entries(tg).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([k,v])=>[k,v,TGn(k),t('nAds',{n:v})]),k=>{st.tgt=k;render();goto('creatives')});
 }
 
 function creatives(ads){
@@ -479,8 +509,8 @@ function countries(){
   $('#ctNote').textContent=t('ctNote',{n:rows.length});
   $('#ctTable').innerHTML=`<thead><tr><th>${t('cCountry')}</th><th class="r">${t('cImp')}</th><th class="r">${t('cShare')}</th><th class="r">CPM</th><th class="r">${t('cCost')}</th><th class="r">${t('cReach')}</th><th class="r">${t('cAds')}</th><th class="r">${t('cCr')}</th><th>${t('cTop')}</th></tr></thead><tbody>`+rows.map(([c,o])=>{
     const best=aggCreatives(ads.filter(a=>a.dm[c]),c).sort(sorters.imp)[0];
-    return `<tr data-c="${esc(c)}"><td><b>${esc(cn(c))}</b></td><td class="r num"><span class="mini" style="width:${(o.imp/max*60).toFixed(0)}px"></span>${full(o.imp)}</td><td class="r num">${pct(o.imp/tot)}</td><td class="r num">${cpmTxt(cpmOf(c))}</td><td class="r num">${money(o.imp*cpmOf(c)/1000)}</td><td class="r num">${fmt(o.reach)}</td><td class="r num">${o.n}</td><td class="r num">${o.crs.size}</td><td><span style="display:flex;gap:8px;align-items:center">${thumbSm(best.cr)}<span class="hk">${esc(best.cr.hook.slice(0,60))}</span><span class="num">${fmt(best.imp)}</span></span></td></tr>`}).join('')+'</tbody>';
-  $('#ctTable').querySelectorAll('tr[data-c]').forEach(r=>r.onclick=()=>{setCountry(r.dataset.c);location.hash='creatives'});
+    return `<tr data-c="${esc(c)}"><td><b>${esc(cn(c))}</b></td><td class="r num"><span class="mini" style="width:${(o.imp/max*60).toFixed(0)}px"></span>${full(o.imp)}</td><td class="r num">${pct(o.imp/tot)}</td><td class="r num">${cpmTxt(cpmOf(c))}</td><td class="r num">${money(o.imp*cpmOf(c)/1000)}</td><td class="r num">${fmt(o.reach)}</td><td class="r num">${o.n}</td><td class="r num">${o.crs.size}</td><td><span style="display:flex;gap:8px;align-items:center" data-cr="${esc(best.cr.id)}">${thumbSm(best.cr)}<span class="hk">${esc(best.cr.hook.slice(0,60))}</span><span class="num">${fmt(best.imp)}</span></span></td></tr>`}).join('')+'</tbody>';
+  $('#ctTable').querySelectorAll('tr[data-c]').forEach(r=>r.onclick=e=>{if(e.target.closest('[data-cr]'))return;setCountry(r.dataset.c);goto('creatives')});
 }
 
 function topByCountry(){
@@ -492,7 +522,8 @@ function topByCountry(){
     const idx=gs.filter(x=>x.imp>=Math.max(20000,tt*0.01)).map(x=>({x,r:(x.imp/tt)/((overall[x.cr.id]||1)/totAll)})).sort((a,b)=>b.r-a.r)[0];
     return `<div class="cc tbc"><button class="im" type="button" data-cr="${esc(g.cr.id)}">${vis(g.cr)}<span class="rk top">${esc(cn(c))}</span></button><div class="bd"><div class="big num">${fmt(g.imp)} <small>${esc(t('ofT',{t:fmt(tt),p:pct(g.imp/tt)}))} · ${money(g.cost)}</small></div><div class="hook">${esc(g.cr.hook)}</div>
     <div class="sub">${esc(t('runners'))}</div>${gs.slice(1,3).map(x=>mini(x,tt)).join('')}
-    ${idx&&idx.r>1.15?`<div class="sub">${esc(t('overIdx',{r:idx.r.toLocaleString(loc(),{maximumFractionDigits:1})}))}</div>${mini(idx.x,tt)}`:''}</div></div>`}).join('');
+    ${idx&&idx.r>1.15?`<div class="sub">${esc(t('overIdx',{r:idx.r.toLocaleString(loc(),{maximumFractionDigits:1})}))}</div>${mini(idx.x,tt)}`:''}<button type="button" class="lnk" data-country="${esc(c)}" style="margin-top:6px;text-align:left">${esc(t('allInCountry',{c:cn(c)}))} →</button></div></div>`}).join('');
+  $('#tbcGrid').querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{setCountry(b.dataset.country);goto('creatives')});
 }
 
 function groupTable(el,ads,keyFn,label){
@@ -504,13 +535,14 @@ function messaging(ads){
   groupTable($('#hookTable'),ads,a=>a.hook,t('cHook'));
   groupTable($('#ctaTable'),ads,a=>a.cta,t('cCta'));
   groupTable($('#lpTable'),ads,a=>a.lp,t('cLp'));
-  ['#hookTable','#ctaTable'].forEach(s=>$(s).querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{st.q=r.dataset.q.slice(0,60);$('#fQ').value=st.q;location.hash='creatives';render()}));
+  ['#hookTable','#ctaTable'].forEach(s=>$(s).querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{st.q=r.dataset.q.slice(0,60);$('#fQ').value=st.q;render();goto('creatives')}));
+  $('#lpTable').querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{st.lp=r.dataset.q;render();goto('creatives')});
 }
 
 function accounts(ads){
   const m={};ads.forEach(a=>{const o=m[a.adv]=m[a.adv]||{name:a.advName,payers:new Set(),imp:0,cost:0,n:0,act:0,crs:new Set(),first:'9',last:''};o.payers.add(a.payer);o.imp+=impIn(a,st.c);o.cost+=costIn(a,st.c);o.n++;if(a.status==='ACTIVE')o.act++;o.crs.add(a.cr);if(a.start<o.first)o.first=a.start;if(a.last>o.last)o.last=a.last});
   $('#advTable').innerHTML=`<thead><tr><th>${t('cAcc')}</th><th>${t('cPaid')}</th><th class="r">${t('cAds')}</th><th class="r">${t('cLive')}</th><th class="r">${t('cCr')}</th><th class="r">${t('cImp')}</th><th class="r">${t('cCost')}</th><th class="r">${t('cPer')}</th><th>${t('cActive')}</th></tr></thead><tbody>`+Object.entries(m).sort((x,y)=>y[1].imp-x[1].imp).map(([k,o])=>`<tr data-a="${esc(k)}"><td><b>${esc(o.name)}</b> <span class="mut">@${esc(k)}</span></td><td>${esc([...o.payers].join(', '))}</td><td class="r num">${o.n}</td><td class="r num">${o.act}</td><td class="r num">${o.crs.size}</td><td class="r num">${fmt(o.imp)}</td><td class="r num">${money(o.cost)}</td><td class="r num">${fmt(o.imp/o.n)}</td><td class="num">${dShort(o.first)} – ${dShort(o.last)}</td></tr>`).join('')+'</tbody>';
-  $('#advTable').querySelectorAll('tr[data-a]').forEach(r=>r.onclick=()=>{st.adv=r.dataset.a;$('#fAdv').value=st.adv;location.hash='creatives';render()});
+  $('#advTable').querySelectorAll('tr[data-a]').forEach(r=>r.onclick=()=>{st.adv=r.dataset.a;$('#fAdv').value=st.adv;render();goto('creatives')});
 }
 
 const AC=[['cr','cCreative',a=>0],['adv','cAcc',a=>a.adv],['start','cLaunched',a=>a.start],['last','cLast',a=>a.last],['status','cStatus',a=>a.status],['fmt','cFmt',a=>a.fmt],['imp','cImp',a=>impIn(a,st.c)],['cost','cCost',a=>costIn(a,st.c)],['reach','cReach',a=>reachIn(a,st.c)],['nc','cCountries',a=>Object.keys(a.dm).length],['hook','cCopy',a=>a.hook]];
@@ -519,7 +551,7 @@ function adsTable(ads){
   const rows=[...ads].sort((x,y)=>{const a=k(x),b=k(y);return (a>b?1:a<b?-1:0)*st.adDir});
   const per=50,pages=Math.max(1,Math.ceil(rows.length/per));st.adPage=Math.min(st.adPage,pages-1);
   $('#adTable').innerHTML=`<thead><tr>${AC.map(c=>`<th data-k="${c[0]}" class="${['imp','cost','reach','nc'].includes(c[0])?'r':''}">${t(c[1])}${st.adSort===c[0]?(st.adDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>`+
-  rows.slice(st.adPage*per,(st.adPage+1)*per).map(a=>{const cr=CRS[a.cr];return `<tr data-cr="${esc(a.cr)}"><td>${thumbSm(cr)}</td><td>@${esc(a.adv)}</td><td class="num">${dShort(a.start)}</td><td class="num">${dShort(a.last)}</td><td>${a.status==='ACTIVE'?`<b>${esc(STn(a.status))}</b>`:esc(STn(a.status))}</td><td>${esc(FMTn(a.fmt))}</td><td class="r num">${full(impIn(a,st.c))}</td><td class="r num">${money(costIn(a,st.c))}</td><td class="r num">${full(reachIn(a,st.c))}</td><td class="r num">${Object.keys(a.dm).length}</td><td style="min-width:260px;max-width:420px">${esc(a.hook)}</td></tr>`}).join('')+'</tbody>';
+  rows.slice(st.adPage*per,(st.adPage+1)*per).map(a=>{const cr=CRS[a.cr];return `<tr data-ad="${esc(a.id)}"><td>${thumbSm(cr)}</td><td>@${esc(a.adv)}</td><td class="num">${dShort(a.start)}</td><td class="num">${dShort(a.last)}</td><td>${a.status==='ACTIVE'?`<b>${esc(STn(a.status))}</b>`:esc(STn(a.status))}</td><td>${esc(FMTn(a.fmt))}</td><td class="r num">${full(impIn(a,st.c))}</td><td class="r num">${money(costIn(a,st.c))}</td><td class="r num">${full(reachIn(a,st.c))}</td><td class="r num">${Object.keys(a.dm).length}</td><td style="min-width:260px;max-width:420px">${esc(a.hook)}</td></tr>`}).join('')+'</tbody>';
   $('#adPage').textContent=t('page',{a:st.adPage+1,b:pages,n:rows.length});
   $('#adTable').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{if(st.adSort===th.dataset.k)st.adDir*=-1;else{st.adSort=th.dataset.k;st.adDir=['imp','cost','reach','nc','start','last'].includes(th.dataset.k)?-1:1}renderView()});
 }
@@ -531,13 +563,33 @@ function openCreative(id){
   $('#dlgT').textContent=t('dlgT',{f:FMTn(cr.fmt),imp:fmt(g.imp),n:g.n});
   $('#dlgB').innerHTML=`<div class="dl"><div>${cr.img?`<img src="${esc(cr.img)}" alt="">`:`<div class="cc" style="cursor:default"><div class="im">${vis(cr,600)}</div></div>`}${cr.video?`<p class="note">${esc(t('video'))}</p>`:''}${cr.card?`<p class="note">${esc(t('card'))}: <b>${esc(cr.card)}</b></p>`:''}
   <h3 style="margin-top:16px">${esc(t('variants',{n:Object.keys(variants).length}))}</h3>${Object.entries(variants).sort((x,y)=>y[1].imp-x[1].imp).map(([tx,v])=>`<p class="copy">${esc(tx)}</p><p class="note" style="margin:-4px 0 12px">${esc(t('varLine',{n:v.n,imp:fmt(v.imp)}))}</p>`).join('')}</div>
-  <div><div class="mets" style="font-size:14px"><span>${t('dImp')}</span><b class="num">${full(g.imp)}</b><span>${t('dCost')}</span><b class="num">${money(g.cost)} · CPM ${cpmTxt(g.cpm)}</b><span>${t('dReach')}</span><b class="num">${full(g.reach)}</b><span>${t('dAds')}</span><b class="num">${esc(t('dAdsV',{n:g.n,a:g.active}))}</b><span>${t('dAcc')}</span><b>${esc([...g.advs].map(x=>'@'+x).join(', '))}</b><span>${t('dRan')}</span><b class="num">${dShort(g.first)} – ${dShort(g.last)}</b><span>${t('dDay')}</span><b class="num">${fmt(g.perday)}</b></div>
+  <div><div class="mets" style="font-size:14px"><span>${t('dImp')}</span><b class="num">${full(g.imp)}</b><span>${t('dCost')}</span><b class="num">${money(g.cost)} · CPM ${cpmTxt(g.cpm)}</b><span>${t('dReach')}</span><b class="num">${full(g.reach)}</b><span>${t('dAds')}</span><b class="num">${esc(t('dAdsV',{n:g.n,a:g.active}))}</b><span>${t('dAcc')}</span><b>${[...g.advs].map(x=>`<button type="button" class="lnk" data-fadv="${esc(x)}">@${esc(x)}</button>`).join(', ')}</b><span>${t('dRan')}</span><b class="num">${dShort(g.first)} – ${dShort(g.last)}</b><span>${t('dDay')}</span><b class="num">${fmt(g.perday)}</b></div>
   <h3 style="margin-top:18px">${t('dByC')}</h3><div class="bars" id="dlgC"></div>
-  <h3 style="margin-top:18px">${t('dList')}</h3><div class="scroll"><table><thead><tr><th>${t('cAcc')}</th><th>${t('cLaunched')}</th><th class="r">${t('cImpS')}</th><th class="r">${t('cCost')}</th><th>${t('cLinks')}</th></tr></thead><tbody>${ads.sort((x,y)=>y.imp-x.imp).map(a=>`<tr style="cursor:default"><td>@${esc(a.adv)}${a.status==='ACTIVE'?` · <b>${esc(t('liveW'))}</b>`:''}</td><td class="num">${dShort(a.start)}</td><td class="r num">${fmt(a.imp)}</td><td class="r num">${money(a.cost)}</td><td><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · <a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a></td></tr>`).join('')}</tbody></table></div></div></div>`;
-  bars($('#dlgC'),ctry.map(([c,v])=>[c,v,cn(c),fmt(v)+' · '+pct(v/(g.imp||1))]));
-  $('#dlg').showModal();
+  <h3 style="margin-top:18px">${t('dList')}</h3><div class="scroll"><table><thead><tr><th>${t('cAcc')}</th><th>${t('cLaunched')}</th><th class="r">${t('cImpS')}</th><th class="r">${t('cCost')}</th><th>${t('cLinks')}</th></tr></thead><tbody>${ads.sort((x,y)=>y.imp-x.imp).map(a=>`<tr data-ad="${esc(a.id)}"><td>@${esc(a.adv)}${a.status==='ACTIVE'?` · <b>${esc(t('liveW'))}</b>`:''}</td><td class="num">${dShort(a.start)}</td><td class="r num">${fmt(a.imp)}</td><td class="r num">${money(a.cost)}</td><td><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · <a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a></td></tr>`).join('')}</tbody></table></div></div></div>`;
+  bars($('#dlgC'),ctry.map(([c,v])=>[c,v,cn(c),fmt(v)+' · '+pct(v/(g.imp||1))]),k=>{$('#dlg').close();setCountry(k);goto('creatives')});
+  $('#dlgB').querySelectorAll('[data-fadv]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.adv=b.dataset.fadv;$('#fAdv').value=st.adv;render();goto('creatives')});
+  if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cr]');if(b&&!e.target.closest('a'))openCreative(b.dataset.cr)});
+function openAd(id){
+  const a=ADS.find(x=>x.id===id);if(!a)return;const cr=CRS[a.cr];
+  const days=a.first&&a.last?Math.round((new Date(a.last)-new Date(a.first))/864e5)+1:0;
+  const ctry=[...a.del].sort((x,y)=>y[1]-x[1]);
+  $('#dlgT').textContent=t('adT',{id:a.id})+' · @'+a.adv;
+  $('#dlgB').innerHTML=`<div class="dl"><div><button type="button" class="cc" data-cr="${esc(a.cr)}" style="width:100%"><div class="im">${vis(cr,600)}</div><div class="bd"><span class="lnk">${esc(t('openCr'))} →</span></div></button>
+  <h3 style="margin-top:16px">${esc(t('aCopy'))}</h3><p class="copy">${esc(a.text||'—')}</p>
+  <h3 style="margin-top:16px">${esc(t('aTgt'))}</h3><div class="chips">${a.tgt.length?a.tgt.map(x=>`<button type="button" class="chip lnk" data-ftgt="${esc(x)}" style="text-decoration:none">${esc(TGn(x))}</button>`).join(''):esc(t('none'))}</div></div>
+  <div><div class="mets" style="font-size:14px"><span>${t('cStatus')}</span><b>${esc(STn(a.status))} · ${esc(FMTn(a.fmt))}</b><span>${t('aImp')}</span><b class="num">${full(a.imp)}</b><span>${t('aReach')}</span><b class="num">${full(a.reach)}</b><span>${t('aFreq')}</span><b class="num">${a.reach?(a.imp/a.reach).toLocaleString(loc(),{maximumFractionDigits:2}):'—'}</b><span>${t('aCost')}</span><b class="num">${money(a.cost)} · CPM ${cpmTxt(a.imp?a.cost/a.imp*1000:0)}</b><span>${t('aDates')}</span><b class="num">${dShort(a.first)} – ${dLong(a.last)}</b><span>${t('aDays')}</span><b class="num">${days||'—'}</b><span>${t('aPerDay')}</span><b class="num">${days?fmt(a.imp/days):'—'}</b><span>${t('aSched')}</span><b class="num">${dShort(a.start)}${a.end?' – '+dShort(a.end):''}</b><span>${t('cAcc')}</span><b><button type="button" class="lnk" data-fadv="${esc(a.adv)}">@${esc(a.adv)}</button></b><span>${t('aPaid')}</span><b>${esc(a.payer||'—')}</b><span>${t('aBrand')}</span><b>${esc(a.brand||'—')}</b><span>${t('aLp')}</span><b>${a.lp?`<button type="button" class="lnk" data-flp="${esc(a.lp)}">${esc(a.lp)}</button>`:'—'}</b></div>
+  <p style="margin:12px 0 0"><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · <a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a></p>
+  ${a.h.length>1?`<h3 style="margin-top:18px">${esc(t('aHist'))}</h3><div class="bars" id="dlgH"></div>`:''}
+  <h3 style="margin-top:18px">${t('dByC')}</h3><div class="bars" id="dlgC"></div></div></div>`;
+  bars($('#dlgC'),ctry.map(([c,i])=>[c,i,cn(c),fmt(i)+' · '+money(i*cpmOf(c)/1000)]),k=>{$('#dlg').close();setCountry(k);goto('creatives')});
+  if(a.h.length>1)bars($('#dlgH'),a.h.map(([d,i])=>[d,i,dLong(d),fmt(i)]));
+  $('#dlgB').querySelectorAll('[data-fadv]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.adv=b.dataset.fadv;$('#fAdv').value=st.adv;render();goto('creatives')});
+  $('#dlgB').querySelectorAll('[data-ftgt]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.tgt=b.dataset.ftgt;render();goto('creatives')});
+  $('#dlgB').querySelectorAll('[data-flp]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.lp=b.dataset.flp;render();goto('creatives')});
+  if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;
+}
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;const ad=e.target.closest('[data-ad]');if(ad){openAd(ad.dataset.ad);return}const b=e.target.closest('[data-cr]');if(b)openCreative(b.dataset.cr)});
 $('#dlgX').onclick=()=>$('#dlg').close();$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 
 function costView(){
@@ -547,7 +599,8 @@ function costView(){
   $('#costTotal').textContent=t('costTotal',{cost:money(tot),cpm:cpmTxt(imp?tot/imp*1000:0)});
   const pk=Object.keys(PRESETS).find(k=>TIERS.every(x=>PRESETS[k][x]===CPM[x]));
   document.querySelectorAll('#presets [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
-  $('#costTable').innerHTML=`<thead><tr><th>${t('cTier')}</th><th>${t('cCountries')}</th><th class="r">CPM ($)</th><th class="r">${t('cImp')}</th><th class="r">${t('cCost')}</th><th class="r">${t('cShareCost')}</th></tr></thead><tbody>`+TIERS.map(k=>{const c=by[k].imp*CPM[k]/1000;return `<tr style="cursor:default"><td><b>${esc(t('tier_'+k))}</b></td><td style="max-width:360px">${esc([...by[k].cs].map(cn).join(', '))}</td><td class="r"><input class="cpmin" type="number" min="0" step="0.1" inputmode="decimal" data-t="${k}" value="${CPM[k]}" aria-label="CPM ${esc(t('tier_'+k))}"></td><td class="r num">${fmt(by[k].imp)}</td><td class="r num">${money(c)}</td><td class="r num">${pct(tot?c/tot:0)}</td></tr>`}).join('')+'</tbody>';
+  $('#costTable').innerHTML=`<thead><tr><th>${t('cTier')}</th><th>${t('cCountries')}</th><th class="r">CPM ($)</th><th class="r">${t('cImp')}</th><th class="r">${t('cCost')}</th><th class="r">${t('cShareCost')}</th></tr></thead><tbody>`+TIERS.map(k=>{const c=by[k].imp*CPM[k]/1000;return `<tr style="cursor:default"><td><b>${esc(t('tier_'+k))}</b></td><td style="max-width:360px">${[...by[k].cs].map(c=>`<button type="button" class="lnk" data-country="${esc(c)}">${esc(cn(c))}</button>`).join(', ')}</td><td class="r"><input class="cpmin" type="number" min="0" step="0.1" inputmode="decimal" data-t="${k}" value="${CPM[k]}" aria-label="CPM ${esc(t('tier_'+k))}"></td><td class="r num">${fmt(by[k].imp)}</td><td class="r num">${money(c)}</td><td class="r num">${pct(tot?c/tot:0)}</td></tr>`}).join('')+'</tbody>';
+  $('#costTable').querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{setCountry(b.dataset.country);goto('countries')});
   $('#costTable').querySelectorAll('input[data-t]').forEach(inp=>inp.addEventListener('change',()=>{const v=parseFloat(String(inp.value).replace(',','.'));if(isFinite(v)&&v>=0){CPM[inp.dataset.t]=v;applyCpm()}else inp.value=CPM[inp.dataset.t]}));
 }
 function applyCpm(){try{localStorage.setItem('explee-cpm',JSON.stringify(CPM))}catch(e){}recost();headline();render()}
@@ -561,8 +614,9 @@ function renderView(){
 function render(){
   save();const ads=filtered(false);kpis(ads);
   const sp={ACTIVE:t('pLive'),INACTIVE:t('pEnded'),AD_DELETED:t('pDeleted')};
-  const parts=[st.c&&cn(st.c),st.adv&&'@'+st.adv,st.fmt&&FMTn(st.fmt),st.status&&sp[st.status],st.period&&t('pLast',{n:st.period}),st.q&&t('pQ',{q:st.q})].filter(Boolean);
-  $('#scope').textContent=parts.length?t('scopeF',{p:parts.join(' · '),n:ads.length,t:ADS.length}):t('scopeAll',{t:ADS.length});
+  const parts=[['c',st.c&&cn(st.c)],['adv',st.adv&&'@'+st.adv],['fmt',st.fmt&&FMTn(st.fmt)],['status',st.status&&sp[st.status]],['period',st.period&&(st.period==='new'?t('newSince'):t('pLast',{n:st.period}))],['q',st.q&&t('pQ',{q:st.q})],['day',st.day&&t('fDay',{d:dShort(st.day)})],['tgt',st.tgt&&t('fTgt',{x:TGn(st.tgt)})],['lp',st.lp&&t('fLp',{x:st.lp})]].filter(x=>x[1]);
+  const span=spanOf(ads);
+  $('#scope').innerHTML=parts.length?`<span>${esc(t('showingF',{n:ads.length,t:ADS.length,p:span}))}</span>`+parts.map(([k,l])=>`<span class="fchip">${esc(l)}<button type="button" data-clear="${k}" aria-label="${esc(t('remove'))}">×</button></span>`).join('')+(parts.length>1?`<button type="button" class="lnk" data-clear="*">${esc(t('clearAll'))}</button>`:''):`<span>${esc(t('showingAll',{t:ADS.length,p:span}))}</span>`;
   renderView();
 }
 function route(){view=(location.hash||'#overview').slice(1);if(!document.querySelector(`section[data-view="${view}"]`))view='overview';
@@ -579,7 +633,7 @@ function fillSelects(){
   $('#fAdv').innerHTML=opt('',t('allA'))+Object.entries(advs).sort((x,y)=>y[1]-x[1]).map(([k,n])=>opt(k,`@${k} (${n})`)).join('');
   $('#fFmt').innerHTML=opt('',t('allF'))+[...new Set(ADS.map(a=>a.fmt))].map(f=>opt(f,FMTn(f))).join('');
   $('#fStatus').innerHTML=opt('',t('all'))+opt('ACTIVE',t('stActive'))+opt('INACTIVE',t('stEnded'))+opt('AD_DELETED',t('stDeleted'));
-  $('#fPeriod').innerHTML=opt('',t('anyTime'))+[7,14,30].map(n=>opt(n,t('lastN',{n}))).join('');
+  $('#fPeriod').innerHTML=opt('',t('anyTime'))+[7,14,30].map(n=>opt(n,t('lastN',{n}))).join('')+(D.pulls.length>1?opt('new',t('newSince')):'');
   [['#fCountry','c'],['#fAdv','adv'],['#fFmt','fmt'],['#fStatus','status'],['#fPeriod','period'],['#fQ','q']].forEach(([s,k])=>{$(s).value=st[k];if($(s).value!==String(st[k]))st[k]=''});
 }
 function applyStatic(){
@@ -592,15 +646,25 @@ function setLang(l){
   LANG=l;try{localStorage.setItem('explee-lang',l)}catch(e){}
   if(ownSite){try{history.replaceState(null,'','/'+l+location.hash)}catch(e){}}
   setFormatters();applyStatic();
-  if(ADS){fillSelects();headline();render();if($('#dlg').open)$('#dlg').close()}
+  if(ADS){fillSelects();periodBar();headline();render();if($('#dlg').open)$('#dlg').close()}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$('#kpis').addEventListener('click',e=>{const b=e.target.closest('[data-kpi]');if(!b)return;const k=b.dataset.kpi;
+  if(k==='reach'){st.adSort='reach';st.adDir=-1;goto('ads')}
+  else if(k==='live'){st.status='ACTIVE';$('#fStatus').value='ACTIVE';render();goto('ads')}
+  else if(k==='ads'){st.adSort='imp';st.adDir=-1;goto('ads')}
+  else goto(k);
+  document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})});
+$('#scope').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;
+  if(k==='*'){Object.assign(st,{c:'',adv:'',fmt:'',status:'',period:'',q:'',day:'',tgt:'',lp:''});['#fCountry','#fAdv','#fFmt','#fStatus','#fPeriod','#fQ'].forEach(x=>$(x).value='')}
+  else{st[k]='';const m={c:'#fCountry',adv:'#fAdv',fmt:'#fFmt',status:'#fStatus',period:'#fPeriod',q:'#fQ'}[k];if(m)$(m).value=''}
+  render()});
 applyStatic();$('#headline').textContent=t('loading');
 if(ownSite&&!urlLang){try{history.replaceState(null,'','/'+LANG+location.search+location.hash)}catch(e){}}
 
 const bind=(id,k,ev='change')=>$(id).addEventListener(ev,e=>{st[k]=e.target.value;st.crN=24;st.adPage=0;render()});
 bind('#fCountry','c');bind('#fAdv','adv');bind('#fFmt','fmt');bind('#fStatus','status');bind('#fPeriod','period');bind('#fQ','q','input');
-$('#reset').onclick=()=>{Object.assign(st,{c:'',adv:'',fmt:'',status:'',period:'',q:''});['#fCountry','#fAdv','#fFmt','#fStatus','#fPeriod','#fQ'].forEach(s=>$(s).value='');render()};
+$('#reset').onclick=()=>{Object.assign(st,{c:'',adv:'',fmt:'',status:'',period:'',q:'',day:'',tgt:'',lp:''});['#fCountry','#fAdv','#fFmt','#fStatus','#fPeriod','#fQ'].forEach(s=>$(s).value='');render()};
 $('#crSort').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sort=b.dataset.s;$('#crSort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));creatives(filtered(false));save()});
 $('#crMore').onclick=()=>{st.crN+=24;creatives(filtered(false))};
 $('#adPrev').onclick=()=>{st.adPage=Math.max(0,st.adPage-1);renderView()};$('#adNext').onclick=()=>{st.adPage++;renderView()};
@@ -611,7 +675,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   TODAY=new Date(d.asOf+'T00:00:00');
   fillSelects();
   $('#crSort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.sort));
-  headline();route();render();
+  periodBar();headline();route();render();
 }).catch(e=>{$('#headline').textContent=t('err');$('#lede').textContent=String(e)});
 }
 </script>
