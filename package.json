@@ -1,0 +1,13 @@
+{
+  "name": "explee-x-ads-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Analytics portal for Explee ads in the X Ads Repository",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

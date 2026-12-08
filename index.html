@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explee X Ads Portal</title>
+<meta name="claude:search" content="An analytics portal for every Explee ad found in the X Ads Repository, in Russian or English with a language switch. It ranks creatives by impressions and reach, breaks delivery down by country, shows the top creative in each country, and lists every ad with its copy, dates and targeting. Dark green header, creative gallery cards and sortable tables, like an ad library or competitor ad tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk reporting on a competitor's ad spend: findings first, exact numbers, no props.
+   IDEA: a transit authority's ridership board: lines become creatives, stations become countries.
+   PICTURE: the live creative leaderboard with real ad images, plus a country share chart.
+   COLOUR and TYPE: deep green #00463c header band, lime-white #e6f5c8 figures, coral #ff6f59 for the top pick; Inter Tight + Inter.
+   LAYOUT: finding across the top, KPI rail, tabs to Overview, Creatives, Countries, Messaging, All ads; RU/EN switch in the tab bar. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1614);--ink:light-dark(#101816,#e8efe9);--mut:light-dark(#5b6763,#9aa8a2);--line:light-dark(#e3e8e5,#26322e);--card:light-dark(#f6f8f6,#16201d);--g:#00463c;--g2:light-dark(#0b6b5b,#3fb39b);--lime:#e6f5c8;--coral:#ff6f59;--bar:light-dark(#0b6b5b,#46b7a0);--bar2:light-dark(#b9d8cf,#2d5a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mut{color:var(--mut)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--g);color:#fff}
+.hero .eyebrow{color:var(--lime);font-weight:600;font-size:14px;margin-bottom:10px}
+.hero h1{font-size:clamp(26px,3.4vw,42px);max-width:26ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hpic{max-width:320px}}
+.hpic{background:#ffffff12;border:1px solid #ffffff2a;border-radius:14px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:#fff}
+.hpic img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.hpic div{padding:10px 14px 12px;font-size:13px;color:#cfe3dc}.hpic b{display:block;color:var(--lime);font:700 20px "Inter Tight",Inter,sans-serif}
+.hero p{max-width:68ch;color:#cfe3dc;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:28px;border-top:1px solid #ffffff33}
+.kpi{padding:14px 16px 4px 0;border-right:1px solid #ffffff22}.kpi:last-child{border-right:0}
+.kpi b{display:block;font:700 clamp(22px,2.6vw,32px)/1.1 "Inter Tight",Inter,sans-serif;color:var(--lime)}
+.kpi span{font-size:13px;color:#bcd6ce}
+.hero a{color:var(--lime)}
+</style>
+<header class="hero band"><div class="wrap">
+  <div class="hgrid"><div>
+  <div class="eyebrow" id="eyebrow">X Ads Repository · explee</div>
+  <h1 id="headline">Загружаю рекламу Explee…</h1>
+  <p id="lede"></p></div>
+  <button class="hpic" type="button" id="hpic" hidden></button></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px)}
+.tabs nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.tabs nav a{flex:none;padding:14px 14px 12px;text-decoration:none;color:var(--mut);font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+.tabs nav a[aria-current=page]{color:var(--ink);border-color:var(--coral)}
+.lang{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-left:8px}
+.lang button{border:0;background:none;border-radius:999px;min-height:36px;min-width:44px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--g);color:var(--lime)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 22px}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.filters select,.filters input{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;min-width:150px}
+.filters input{min-width:200px}
+@media(max-width:600px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters select,.filters input{min-width:0;width:100%}.filters label:has(input){grid-column:1/-1}}
+.filters button{min-height:44px;border:1px solid var(--line);background:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+section[data-view]{display:none}section[data-view].on{display:block}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+h3{font-size:18px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="tabs"><div class="wrap">
+  <nav id="tabs" aria-label="Sections">
+    <a href="#overview" data-i="tOverview"></a><a href="#creatives" data-i="tCreatives"></a><a href="#countries" data-i="tCountries"></a><a href="#top-by-country" data-i="tTop"></a><a href="#messaging" data-i="tMessaging"></a><a href="#accounts" data-i="tAccounts"></a><a href="#ads" data-i="tAds"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+</div></div>
+
+<main class="band"><div class="wrap">
+  <div class="filters" id="filters">
+    <label><span data-i="fCountry"></span><select id="fCountry"></select></label>
+    <label><span data-i="fAccount"></span><select id="fAdv"></select></label>
+    <label><span data-i="fFormat"></span><select id="fFmt"></select></label>
+    <label><span data-i="fStatus"></span><select id="fStatus"></select></label>
+    <label><span data-i="fLaunched"></span><select id="fPeriod"></select></label>
+    <label><span data-i="fSearch"></span><input id="fQ" type="search"></label>
+    <button id="reset" type="button" data-i="reset"></button>
+  </div>
+  <p class="note" id="scope" style="margin:-10px 0 22px"></p>
+
+<style>
+.bars{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;cursor:pointer;border-radius:6px;padding:2px 4px}
+.brow:hover{background:var(--card)}
+.brow .t{height:14px;background:var(--bar2);border-radius:0 4px 4px 0;overflow:hidden}.brow .t i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.brow .v{text-align:right}
+.fig{position:relative;height:260px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:3}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+</style>
+<section data-view="overview">
+  <div class="grid2">
+    <div>
+      <h2 data-i="ovDayT"></h2>
+      <p class="note" data-i="ovDayN"></p>
+      <div class="fig" id="dayFig"><svg id="daySvg" role="img"></svg><div class="tip" id="dayTip"></div></div>
+      <div id="dayLegend" class="note"></div>
+    </div>
+    <div>
+      <h2 data-i="ovCtyT"></h2>
+      <p class="note" data-i="ovCtyN"></p>
+      <div class="bars" id="ovCountries" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <h2 style="margin-top:40px" data-i="ovTopT"></h2>
+  <p class="note" data-i="ovTopN"></p>
+  <div class="strip" id="ovTop" style="margin-top:14px"></div>
+  <div class="grid2" style="margin-top:40px">
+    <div><h2 data-i="ovFmtT"></h2><div class="bars" id="ovFmt" style="margin-top:12px"></div></div>
+    <div><h2 data-i="ovTgtT"></h2><div class="bars" id="ovTgt" style="margin-top:12px"></div></div>
+  </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
+.cc:hover{border-color:var(--g2)}
+.cc .im{position:relative;aspect-ratio:1/1;background:var(--line);overflow:hidden}
+.cc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.cc .im .txt{padding:44px 14px 14px;font-size:14px;line-height:1.4;height:100%;overflow:hidden;white-space:pre-line}
+.cc .im .ph{display:flex;flex-direction:column;gap:8px;justify-content:center;white-space:normal}.ph span{color:var(--mut);font-size:13px}.ph em{font-style:normal;font-size:13px}
+.rk{position:absolute;top:8px;left:8px;background:var(--g);color:var(--lime);font:700 14px "Inter Tight",Inter,sans-serif;padding:3px 9px;border-radius:999px}
+.rk.top{background:var(--coral);color:#fff}
+.badge{position:absolute;top:8px;right:8px;background:#000a;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.cc .bd{padding:12px 14px 14px;display:grid;gap:8px}
+.cc .big{font:700 22px "Inter Tight",Inter,sans-serif}.cc .big small{font:500 13px Inter,sans-serif;color:var(--mut)}
+.mets{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:13px}.mets span{color:var(--mut);white-space:nowrap}.mets b{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:12px;background:var(--bg);border:1px solid var(--line);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.hook{font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pager{display:flex;gap:10px;align-items:center;margin-top:18px}
+.pager button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px;font-size:14px}
+.sortrow button{min-height:40px;border:1px solid var(--line);border-radius:999px;background:none;padding:0 14px;cursor:pointer}
+.sortrow button[aria-pressed=true]{background:var(--g);color:var(--lime);border-color:var(--g)}
+.gone{display:block;font-size:12px;color:var(--mut);margin:-4px 0 8px}
+</style>
+<section data-view="creatives">
+  <h2 id="crTitle"></h2>
+  <p class="note" data-i="crN"></p>
+  <div class="sortrow" id="crSort"><span data-i="sortBy"></span>
+    <button data-s="imp" data-i="sImp"></button><button data-s="reach" data-i="sReach"></button><button data-s="per" data-i="sPer"></button><button data-s="perday" data-i="sPerday"></button><button data-s="n" data-i="sN"></button><button data-s="new" data-i="sNew"></button>
+  </div>
+  <div class="cgrid" id="crGrid"></div>
+  <div class="pager"><button id="crMore" type="button" data-i="more"></button><span class="note" id="crCount"></span></div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600;cursor:pointer;white-space:nowrap;user-select:none}
+td.r,th.r{text-align:right}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+.th{width:44px;height:44px;border-radius:6px;object-fit:cover;background:var(--line);display:block;flex:none}
+.th.tt{display:grid;place-items:center;font-size:10px;color:var(--mut);text-align:center;line-height:1.1}.hk{font-size:12px;color:var(--mut);max-width:200px}
+.tbc{cursor:default}.tbc>.im{border:0;padding:0;cursor:pointer;width:100%;display:block;text-align:left;color:inherit;font:inherit}
+.tb{display:flex;gap:10px;align-items:center;border:0;background:none;padding:4px 0;cursor:pointer;text-align:left;font-size:13px;width:100%;color:inherit}.tb:hover{background:var(--bg)}
+.sub{font-size:12px;font-weight:600;color:var(--mut);margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.mini{display:inline-block;height:8px;background:var(--bar);border-radius:0 3px 3px 0;vertical-align:middle;margin-right:6px}
+</style>
+<section data-view="countries">
+  <h2 data-i="ctT"></h2>
+  <p class="note" id="ctNote"></p>
+  <div class="scroll"><table class="stack" id="ctTable"></table></div>
+</section>
+
+<section data-view="top-by-country">
+  <h2 data-i="tbcT"></h2>
+  <p class="note" data-i="tbcN"></p>
+  <div class="cgrid" id="tbcGrid" style="margin-top:16px"></div>
+</section>
+
+<section data-view="messaging">
+  <h2 data-i="msgT"></h2>
+  <p class="note" data-i="msgN"></p>
+  <div class="grid2" style="margin-top:16px">
+    <div><h3 data-i="msgHooks"></h3><div class="scroll"><table class="stack" id="hookTable"></table></div></div>
+    <div><h3 data-i="msgCta"></h3><div class="scroll"><table class="stack" id="ctaTable"></table></div>
+      <h3 style="margin-top:28px" data-i="msgLp"></h3><div class="scroll"><table class="stack" id="lpTable"></table></div></div>
+  </div>
+</section>
+
+<section data-view="accounts">
+  <h2 data-i="accT"></h2>
+  <p class="note" data-i="accN"></p>
+  <div class="scroll" style="margin-top:12px"><table class="stack" id="advTable"></table></div>
+</section>
+
+<section data-view="ads">
+  <h2 data-i="adsT"></h2>
+  <p class="note" data-i="adsN"></p>
+  <div class="scroll" style="margin-top:12px"><table id="adTable"></table></div>
+  <div class="pager"><button id="adPrev" type="button" data-i="prev"></button><span class="note" id="adPage"></span><button id="adNext" type="button" data-i="next"></button></div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font-size:13px;color:var(--mut)}
+.foot a{color:var(--g2)}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(980px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#000a}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:22px}
+@media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}}
+.dl img{width:100%;border-radius:10px;display:block}
+.dx{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--bg);z-index:2}
+.dx button{min-height:44px;min-width:44px;border:1px solid var(--line);background:none;border-radius:8px;cursor:pointer}
+.copy{white-space:pre-wrap;background:var(--card);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 8px}
+.dl a{color:var(--g2)}
+</style>
+  <div class="foot" id="foot"></div>
+</div></main>
+
+<dialog id="dlg"><div class="dx"><strong id="dlgT"></strong><button type="button" id="dlgX">✕</button></div><div id="dlgB"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const I18N={
+en:{tOverview:'Overview',tCreatives:'Creatives',tCountries:'Countries',tTop:'Top creative per country',tMessaging:'Messaging',tAccounts:'Accounts',tAds:'All ads',
+fCountry:'Country',fAccount:'Account',fFormat:'Format',fStatus:'Status',fLaunched:'Launched',fSearch:'Search copy',ph:'e.g. $30 free',reset:'Reset',
+allC:'All countries',allA:'All accounts',allF:'All formats',all:'All',stActive:'Active now',stEnded:'Ended',stDeleted:'Deleted',anyTime:'Any time',lastN:'Last {n} days',
+eyebrow:'X Ads Repository · search "explee" · data pulled {d}',loading:"Loading Explee's ads…",
+headline:'Explee bought {imp} X impressions with {n} ads, and {p} of them landed in {c}',
+lede:'{k} distinct creatives ran from {a} to {b}, across {acc} accounts. The best performer alone drew {top} impressions over {tn} ads. After {c}, the next markets were {next}.',
+hpicImp:'{imp} impressions',hpicSub:'Top creative · {n} ads · {a} accounts',
+kAds:'ads',kCr:'unique creatives',kImp:'impressions',kImpC:'impressions in {c}',kReach:'unique users (summed per ad)',kLive:'ads live now',kAcc:'accounts running them',
+scopeAll:'Showing all {t} ads.',scopeF:'Filtered to {p}: {n} of {t} ads.',pLive:'live ads',pEnded:'ended ads',pDeleted:'deleted ads',pLast:'launched in last {n} days',pQ:'copy contains "{q}"',
+ovDayT:'Impressions by launch day',ovDayN:"Each ad's lifetime impressions, placed on the day it launched. Bars split by account.",
+ovCtyT:'Where the impressions went',ovCtyN:'Share of reported impressions by country. Click a country to filter the whole portal.',
+ovTopT:'Top 8 creatives',ovTopN:'Ranked by impressions under the current filters. Open a card for its copy, countries and every ad that used it.',
+ovFmtT:'Format mix',ovTgtT:'Targeting used',nAds:'{n} ads',impAds:'{imp} · {n} ads',other:'Other',noMatch:'No ads match these filters.',
+crT:'Creative leaderboard',crN:'A creative is one image or video (or one text-only post). Many ads reuse the same creative across accounts and copy variants, so its numbers add up all of them.',
+sortBy:'Sort by',sImp:'Impressions',sReach:'Unique users',sPer:'Impressions per ad',sPerday:'Impressions per day',sN:'Ads using it',sNew:'Newest',more:'Show more',showing:'Showing {a} of {b} creatives',
+impWord:'impressions',impIn:'impressions in {c}',mReach:'Unique users',mAds:'Ads using it',mPer:'Per ad',mRan:'Ran',live:'{n} live',
+hidT:'Image not shown',hidD:'Meme built on a photo of a well-known person. Open the post on X to see it.',delT:'Deleted ad',delD:'The advertiser deleted these posts, so their copy and media are gone from the repository. Delivery numbers remain.',gone:'Media no longer served by X',
+ctT:'Countries',ctNote:'{n} countries with reported delivery. The repository reports delivery only for EU countries and Brazil, so markets in the targeting list such as the US, UK, Canada and Australia carry no impression counts here. Click a row to filter the portal to that country.',
+cCountry:'Country',cImp:'Impressions',cShare:'Share',cReach:'Unique users',cAds:'Ads',cCr:'Creatives',cTop:'Top creative',
+tbcT:'Top creative in each country',tbcN:"For each country: the creative with the most impressions there, the next two, and the creative that does unusually well in that country compared with its share across all countries (at least 1% of the country's impressions). The country filter is ignored here; the others apply.",
+ofT:'of {t} ({p})',runners:'Runners-up',overIdx:'Over-indexes here: {r}× its overall share',
+msgT:'Messaging: which hooks and offers got delivery',msgN:'Copy grouped by its opening line (the hook) and by its call to action. Same filters apply.',msgHooks:'Opening lines',msgCta:'Calls to action',msgLp:'Landing pages',cHook:'Opening line',cCta:'Call to action',cLp:'Landing page',cPer:'Per ad',
+accT:'Accounts running the ads',accN:"Explee runs ads both from @explee and from team members' and creators' personal accounts. \"Paid for by\" shows who funded each one.",
+cAcc:'Account',cPaid:'Paid for by',cLive:'Live',cActive:'Active',
+adsT:'All ads',adsN:'Every ad record. Click a column to sort, click a row for details.',cCreative:'Creative',cLaunched:'Launched',cLast:'Last seen',cStatus:'Status',cFmt:'Format',cCountries:'Countries',cCopy:'Copy',
+prev:'Previous',next:'Next',page:'Page {a} of {b} · {n} ads',
+dlgT:'{f} creative · {imp} impressions · {n} ads',video:'Video ad; the image is its poster frame.',card:'Link card',variants:'Copy variants ({n})',varLine:'{n} ads · {imp} impressions',
+dImp:'Impressions',dReach:'Unique users (summed)',dAds:'Ads',dAdsV:'{n} ({a} live)',dAcc:'Accounts',dRan:'Ran',dDay:'Per day',dByC:'Impressions by country',dList:'Ads using this creative',cImpS:'Impr.',cLinks:'Links',repo:'Repository',post:'Post',liveW:'live',close:'Close',
+foot:'Source: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, search "explee"</a>, all {n} results, each ad\'s detail record read on {d}. Impressions and unique users come from the repository\'s delivery tables, which cover EU countries and Brazil only. Unique users is X\'s per-ad estimate; adding it across ads double-counts people who saw several ads. Creatives are grouped by identical image or video; text-only posts are grouped by identical copy.',
+err:'Could not load the ad data',
+FMT:{IMAGE:'Image',VIDEO:'Video',TEXT:'Text post',GIF:'GIF',DELETED:'Deleted ad'},STAT:{ACTIVE:'Live',INACTIVE:'Ended',AD_DELETED:'Deleted'},TGT:{}},
+ru:{tOverview:'Обзор',tCreatives:'Креативы',tCountries:'Страны',tTop:'Лучший креатив по странам',tMessaging:'Тексты',tAccounts:'Аккаунты',tAds:'Все объявления',
+fCountry:'Страна',fAccount:'Аккаунт',fFormat:'Формат',fStatus:'Статус',fLaunched:'Запуск',fSearch:'Поиск по тексту',ph:'например, $30 free',reset:'Сбросить',
+allC:'Все страны',allA:'Все аккаунты',allF:'Все форматы',all:'Все',stActive:'Активные',stEnded:'Завершённые',stDeleted:'Удалённые',anyTime:'За всё время',lastN:'За {n} дн.',
+eyebrow:'X Ads Repository · поиск «explee» · данные на {d}',loading:'Загружаю рекламу Explee…',
+headline:'Explee получил {imp} показов в X с {n} объявлений. Главный рынок: {c}, {p} всех показов',
+lede:'Уникальных креативов: {k}, аккаунтов: {acc}, период с {a} по {b}. Лучший креатив в одиночку собрал {top} показов (объявлений: {tn}). Следующие рынки: {next}.',
+hpicImp:'{imp} показов',hpicSub:'Лучший креатив · объявлений: {n} · аккаунтов: {a}',
+kAds:'объявления',kCr:'уникальные креативы',kImp:'показы',kImpC:'показы, {c}',kReach:'уник. пользователи (сумма по объявлениям)',kLive:'активны сейчас',kAcc:'аккаунты',
+scopeAll:'Показаны все объявления: {t}.',scopeF:'Фильтр: {p}. Объявлений: {n} из {t}.',pLive:'активные',pEnded:'завершённые',pDeleted:'удалённые',pLast:'запущены за {n} дн.',pQ:'текст содержит «{q}»',
+ovDayT:'Показы по дню запуска',ovDayN:'Все показы объявления отнесены ко дню его запуска. Столбцы разбиты по аккаунтам.',
+ovCtyT:'Куда ушли показы',ovCtyN:'Доля показов по странам. Нажмите на страну, чтобы отфильтровать весь портал.',
+ovTopT:'Топ-8 креативов',ovTopN:'Рейтинг по показам с учётом фильтров. Откройте карточку, чтобы увидеть тексты, страны и все объявления с этим креативом.',
+ovFmtT:'Форматы',ovTgtT:'Таргетинг',nAds:'объявлений: {n}',impAds:'{imp} · объявлений: {n}',other:'Другие',noMatch:'Под эти фильтры объявлений нет.',
+crT:'Рейтинг креативов',crN:'Креатив: одно изображение или видео (или один текстовый пост). Многие объявления используют один креатив в разных аккаунтах и с разными текстами, поэтому его цифры суммируют их все.',
+sortBy:'Сортировка',sImp:'Показы',sReach:'Уник. пользователи',sPer:'Показы на объявление',sPerday:'Показы в день',sN:'Число объявлений',sNew:'Новые',more:'Показать ещё',showing:'Показано {a} из {b}',
+impWord:'показов',impIn:'показов, {c}',mReach:'Уник. пользователи',mAds:'Объявлений',mPer:'На объявление',mRan:'Период',live:'активно: {n}',
+hidT:'Изображение скрыто',hidD:'Мем на основе фото известного человека. Откройте пост в X, чтобы посмотреть.',delT:'Удалённое объявление',delD:'Рекламодатель удалил эти посты, поэтому текста и медиа в репозитории нет. Цифры показов сохранились.',gone:'Медиа больше недоступно в X',
+ctT:'Страны',ctNote:'Стран с данными о показах: {n}. Репозиторий раскрывает показы только по странам ЕС и Бразилии, поэтому рынки из таргетинга вроде США, Великобритании, Канады и Австралии здесь без цифр. Нажмите на строку, чтобы отфильтровать портал по стране.',
+cCountry:'Страна',cImp:'Показы',cShare:'Доля',cReach:'Уник. пользователи',cAds:'Объявления',cCr:'Креативы',cTop:'Лучший креатив',
+tbcT:'Лучший креатив в каждой стране',tbcN:'Для каждой страны: креатив с наибольшими показами, два следующих и креатив, который в этой стране работает заметно лучше своей общей доли (минимум 1% показов страны). Фильтр по стране здесь не действует, остальные действуют.',
+ofT:'из {t} ({p})',runners:'Следующие',overIdx:'Выше среднего здесь: доля в {r} раза больше общей',
+msgT:'Тексты: какие хуки и офферы получили показы',msgN:'Тексты сгруппированы по первой строке (хуку) и по призыву к действию. Фильтры действуют.',msgHooks:'Первые строки',msgCta:'Призывы к действию',msgLp:'Посадочные страницы',cHook:'Первая строка',cCta:'Призыв',cLp:'Страница',cPer:'На объявление',
+accT:'Аккаунты, с которых идёт реклама',accN:'Explee запускает рекламу и с @explee, и с личных аккаунтов команды и авторов. «Оплачено» показывает, кто платил за каждое объявление.',
+cAcc:'Аккаунт',cPaid:'Оплачено',cLive:'Активно',cActive:'Период',
+adsT:'Все объявления',adsN:'Все записи. Нажмите на заголовок столбца для сортировки, на строку для подробностей.',cCreative:'Креатив',cLaunched:'Запуск',cLast:'Последний показ',cStatus:'Статус',cFmt:'Формат',cCountries:'Страны',cCopy:'Текст',
+prev:'Назад',next:'Далее',page:'Стр. {a} из {b} · объявлений: {n}',
+dlgT:'{f} · показов: {imp} · объявлений: {n}',video:'Видео; показан кадр-обложка.',card:'Карточка ссылки',variants:'Варианты текста ({n})',varLine:'объявлений: {n} · показов: {imp}',
+dImp:'Показы',dReach:'Уник. пользователи (сумма)',dAds:'Объявления',dAdsV:'{n} (активно: {a})',dAcc:'Аккаунты',dRan:'Период',dDay:'В день',dByC:'Показы по странам',dList:'Объявления с этим креативом',cImpS:'Показы',cLinks:'Ссылки',repo:'Репозиторий',post:'Пост',liveW:'активно',close:'Закрыть',
+foot:'Источник: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, поиск «explee»</a>, все результаты ({n}); карточка каждого объявления прочитана {d}. Показы и уникальные пользователи взяты из таблиц доставки репозитория, которые охватывают только страны ЕС и Бразилию. Уникальные пользователи: оценка X по каждому объявлению; при сложении по объявлениям люди, видевшие несколько объявлений, считаются повторно. Креативы сгруппированы по одинаковому изображению или видео, текстовые посты по одинаковому тексту.',
+err:'Не удалось загрузить данные',
+FMT:{IMAGE:'Изображение',VIDEO:'Видео',TEXT:'Текстовый пост',GIF:'GIF',DELETED:'Удалённое объявление'},STAT:{ACTIVE:'Активно',INACTIVE:'Завершено',AD_DELETED:'Удалено'},
+TGT:{'Language: English':'Язык: английский','Excludes a custom audience':'Исключена своя аудитория','Uses a custom audience':'Своя аудитория','Operating system: Desktop':'ОС: десктоп','Location list':'Список стран','Follower-based audience':'Аудитория по подписчикам','Keywords':'Ключевые слова'}}
+};
+let LANG='ru';
+try{const s=localStorage.getItem('explee-lang');LANG=s||((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en')}catch(e){}
+if(!I18N[LANG])LANG='ru';
+const t=(k,v)=>{let s=I18N[LANG][k]??I18N.en[k]??k;if(v)for(const [a,b] of Object.entries(v))s=s.split('{'+a+'}').join(b);return s};
+const loc=()=>LANG==='ru'?'ru-RU':'en-US';
+let NF,DN;
+const setFormatters=()=>{NF=new Intl.NumberFormat(loc(),{notation:'compact',maximumSignificantDigits:3});try{DN=new Intl.DisplayNames([LANG],{type:'region'})}catch(e){DN=null}};
+setFormatters();
+const fmt=n=>NF.format(Math.round(n));
+const full=n=>Math.round(n).toLocaleString(loc());
+const pct=x=>(x*100).toLocaleString(loc(),{maximumFractionDigits:x<0.1?1:0})+'%';
+const dShort=s=>s?new Date(s+'T00:00:00').toLocaleDateString(loc(),{month:'short',day:'numeric'}):'—';
+const FMTn=f=>t('FMT')[f]||f, STn=s=>t('STAT')[s]||s, TGn=x=>I18N[LANG].TGT[x]||x;
+const cn=c=>{try{return (DN&&DN.of(c))||CN[c]||c}catch(e){return CN[c]||c}};
+
+let D,CN={},ADS,CRS,TODAY;
+const st={c:'',adv:'',fmt:'',status:'',period:'',q:'',sort:'imp',crN:24,adSort:'imp',adDir:-1,adPage:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem('explee-portal')||'{}'),{crN:24,adPage:0})}catch(e){}
+const save=()=>{try{const {c,adv,fmt,status,period,q,sort}=st;localStorage.setItem('explee-portal',JSON.stringify({c,adv,fmt,status,period,q,sort}))}catch(e){}};
+
+function filtered(ignoreCountry){
+  const q=st.q.trim().toLowerCase();
+  return ADS.filter(a=>(!st.adv||a.adv===st.adv)&&(!st.fmt||a.fmt===st.fmt)&&(!st.status||a.status===st.status)
+    &&(!st.period||(TODAY-new Date(a.start+'T00:00:00'))/864e5<=+st.period)
+    &&(!q||a.text.toLowerCase().includes(q))
+    &&(ignoreCountry||!st.c||a.dm[st.c]));
+}
+const impIn=(a,c)=>c?(a.dm[c]?.[0]||0):a.imp;
+const reachIn=(a,c)=>c?(a.dm[c]?.[1]||0):a.reach;
+
+function aggCreatives(ads,c){
+  const m=new Map();
+  for(const a of ads){let g=m.get(a.cr);if(!g){g={cr:CRS[a.cr],ads:[],imp:0,reach:0,advs:new Set(),ctry:{},first:'9',last:'',active:0};m.set(a.cr,g)}
+    g.ads.push(a);g.imp+=impIn(a,c);g.reach+=reachIn(a,c);g.advs.add(a.adv);if(a.status==='ACTIVE')g.active++;
+    if(a.first&&a.first<g.first)g.first=a.first;if(a.last>g.last)g.last=a.last;
+    for(const [cc,v] of Object.entries(a.dm))g.ctry[cc]=(g.ctry[cc]||0)+v[0];}
+  for(const g of m.values()){g.n=g.ads.length;g.per=g.imp/g.n;g.days=Math.max(1,(new Date(g.last)-new Date(g.first))/864e5+1);g.perday=g.imp/g.days;g.topC=Object.entries(g.ctry).sort((x,y)=>y[1]-x[1]).slice(0,3)}
+  return [...m.values()];
+}
+const sorters={imp:(x,y)=>y.imp-x.imp,reach:(x,y)=>y.reach-x.reach,per:(x,y)=>y.per-x.per,perday:(x,y)=>y.perday-x.perday,n:(x,y)=>y.n-x.n,new:(x,y)=>y.first.localeCompare(x.first)||y.imp-x.imp};
+
+function vis(cr,n){
+  if(cr.img)return `<img src="${esc(cr.img)}" alt="" loading="lazy">`;
+  if(cr.redacted)return `<div class="txt ph"><b>${esc(t('hidT'))}</b><span>${esc(t('hidD'))}</span><em>${esc(cr.hook)}</em></div>`;
+  if(cr.fmt==='DELETED')return `<div class="txt ph"><b>${esc(t('delT'))}</b><span>${esc(t('delD'))}</span></div>`;
+  return `<div class="txt">${['IMAGE','VIDEO'].includes(cr.fmt)?`<span class="gone">${esc(t('gone'))}</span>`:''}${esc(cr.text.slice(0,n||240))}</div>`;
+}
+const thumbSm=cr=>cr.img?`<img class="th" src="${esc(cr.img)}" alt="" loading="lazy">`:`<span class="th tt">${esc(FMTn(cr.fmt))}</span>`;
+function card(g,i,c){
+  const cr=g.cr;
+  return `<button class="cc" type="button" data-cr="${esc(cr.id)}"><div class="im">${vis(cr)}<span class="rk ${i===0?'top':''}">#${i+1}</span><span class="badge">${esc(FMTn(cr.fmt))}${g.active?' · '+esc(t('live',{n:g.active})):''}</span></div>
+  <div class="bd"><div class="big num">${fmt(g.imp)} <small>${esc(c?t('impIn',{c:cn(c)}):t('impWord'))}</small></div>
+  <div class="mets"><span>${esc(t('mReach'))}</span><b class="num">${fmt(g.reach)}</b><span>${esc(t('mAds'))}</span><b class="num">${g.n}</b><span>${esc(t('mPer'))}</span><b class="num">${fmt(g.per)}</b><span>${esc(t('mRan'))}</span><b class="num">${dShort(g.first)} – ${dShort(g.last)}</b></div>
+  <div class="chips">${g.topC.map(([cc,v])=>`<span class="chip">${esc(cn(cc))} ${fmt(v)}</span>`).join('')}</div>
+  <div class="hook">${esc(cr.hook)}</div></div></button>`;
+}
+
+function kpis(ads){
+  const imp=ads.reduce((s,a)=>s+impIn(a,st.c),0),reach=ads.reduce((s,a)=>s+reachIn(a,st.c),0);
+  const crs=new Set(ads.map(a=>a.cr)).size,advs=new Set(ads.map(a=>a.adv)).size,act=ads.filter(a=>a.status==='ACTIVE').length;
+  $('#kpis').innerHTML=[[full(ads.length),t('kAds')],[crs,t('kCr')],[fmt(imp),st.c?t('kImpC',{c:cn(st.c)}):t('kImp')],[fmt(reach),t('kReach')],[act,t('kLive')],[advs,t('kAcc')]]
+    .map(([b,s])=>`<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+function headline(){
+  const all=ADS, imp=all.reduce((s,a)=>s+a.imp,0);
+  const byC={};all.forEach(a=>{for(const [c,v] of Object.entries(a.dm))byC[c]=(byC[c]||0)+v[0]});
+  const top=Object.entries(byC).sort((x,y)=>y[1]-x[1]);
+  const g=aggCreatives(all,'').sort(sorters.imp);
+  const first=all.reduce((m,a)=>a.start<m?a.start:m,'9'),last=all.reduce((m,a)=>a.last>m?a.last:m,'');
+  $('#eyebrow').textContent=t('eyebrow',{d:new Date(D.asOf+'T00:00:00').toLocaleDateString(loc(),{month:'short',day:'numeric',year:'numeric'})});
+  $('#headline').textContent=t('headline',{imp:fmt(imp),n:all.length,p:pct(top[0][1]/imp),c:cn(top[0][0])});
+  const hp=$('#hpic');hp.hidden=false;hp.dataset.cr=g[0].cr.id;
+  hp.innerHTML=`${g[0].cr.img?`<img src="${esc(g[0].cr.img)}" alt="">`:''}<div><b class="num">${esc(t('hpicImp',{imp:fmt(g[0].imp)}))}</b>${esc(t('hpicSub',{n:g[0].n,a:g[0].advs.size}))}</div>`;
+  $('#lede').textContent=t('lede',{k:g.length,a:dShort(first),b:dShort(last)+' '+new Date(last).getFullYear(),acc:new Set(all.map(a=>a.adv)).size,top:fmt(g[0].imp),tn:g[0].n,c:cn(top[0][0]),next:top.slice(1,4).map(x=>cn(x[0])).join(', ')});
+  $('#foot').innerHTML=t('foot',{n:ADS.length,d:esc(D.asOf)});
+}
+
+function bars(el,rows,onClick){
+  const max=Math.max(...rows.map(r=>r[1]),1);
+  el.innerHTML=rows.map(r=>`<div class="brow" ${onClick?`data-k="${esc(r[0])}" role="button" tabindex="0"`:''}><span>${esc(r[2]||r[0])}</span><span class="t"><i style="width:${(r[1]/max*100).toFixed(1)}%"></i></span><span class="v num">${esc(r[3]||fmt(r[1]))}</span></div>`).join('');
+  if(onClick)el.querySelectorAll('[data-k]').forEach(b=>{b.onclick=()=>onClick(b.dataset.k);b.onkeydown=e=>{if(e.key==='Enter')onClick(b.dataset.k)}});
+}
+
+const SER=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'];
+let advColor={};
+function dayChart(ads){
+  const s=$('#daySvg'),tip=$('#dayTip');s.setAttribute('aria-label',t('ovDayT'));
+  const advs=[...new Set(ADS.map(a=>a.adv))].map(v=>[v,ADS.filter(a=>a.adv===v).reduce((x,a)=>x+a.imp,0)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+  const keep=advs.slice(0,7);advColor={};keep.forEach((v,i)=>advColor[v]=SER[i]);
+  const key=a=>keep.includes(a.adv)?a.adv:'Other';
+  const days={};for(const a of ads){const d=a.start;days[d]=days[d]||{};const k=key(a);days[d][k]=(days[d][k]||0)+impIn(a,st.c)}
+  const ds=Object.keys(days).sort();
+  if(!ds.length){s.innerHTML='';$('#dayLegend').innerHTML='';return}
+  const all=[];for(let d=new Date(ds[0]+'T00:00:00');d<=new Date(ds.at(-1)+'T00:00:00');d.setDate(d.getDate()+1)){all.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)}
+  const order=[...keep,'Other'];const lab=k=>k==='Other'?t('other'):'@'+k;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pl=48,pb=24,pt=8;if(W<60||H<60)return;
+    const max=Math.max(...all.map(d=>Object.values(days[d]||{}).reduce((x,y)=>x+y,0)),1);
+    const bw=(W-pl)/all.length;let h='';
+    for(let i=0;i<=4;i++){const y=pt+(H-pb-pt)*(1-i/4);h+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${fmt(max*i/4)}</text>`}
+    all.forEach((d,i)=>{let y0=H-pb;for(const k of order){const v=(days[d]||{})[k];if(!v)continue;const hh=v/max*(H-pb-pt);h+=`<rect x="${pl+i*bw+1}" y="${y0-hh}" width="${Math.max(1,bw-2)}" height="${Math.max(0,hh-1)}" fill="${advColor[k]||'#9aa8a2'}" rx="1"/>`;y0-=hh}
+      if(i%Math.ceil(all.length/(W<520?4:8))===0)h+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${dShort(d)}</text>`;
+      h+=`<rect data-d="${d}" x="${pl+i*bw}" y="0" width="${bw}" height="${H-pb}" fill="transparent"/>`});
+    s.innerHTML=h;
+    s.querySelectorAll('[data-d]').forEach(r=>{r.onmousemove=e=>{const d=r.dataset.d,v=days[d]||{};const tot=Object.values(v).reduce((x,y)=>x+y,0);tip.innerHTML=`<b>${dShort(d)}</b> · ${fmt(tot)}<br>`+order.filter(k=>v[k]).map(k=>`${esc(lab(k))} ${fmt(v[k])}`).join('<br>');tip.style.display='block';const bx=s.getBoundingClientRect();let x=e.clientX-bx.left+12;if(x>W-160)x-=180;tip.style.left=x+'px';tip.style.top='8px'};r.onmouseleave=()=>tip.style.display='none'})};
+  if(window._dayRO)window._dayRO.disconnect();window._dayRO=new ResizeObserver(draw);window._dayRO.observe(s);draw();
+  $('#dayLegend').innerHTML=order.map(k=>`<span style="white-space:nowrap;margin-right:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${advColor[k]||'#9aa8a2'};margin-right:5px"></i>${esc(lab(k))}</span>`).join('');
+}
+
+function setCountry(c){st.c=c;$('#fCountry').value=c;render()}
+
+function overview(ads){
+  dayChart(ads);
+  const byC={};ads.forEach(a=>{for(const [c,v] of Object.entries(a.dm))byC[c]=(byC[c]||0)+v[0]});
+  const tot=Object.values(byC).reduce((x,y)=>x+y,0)||1;
+  bars($('#ovCountries'),Object.entries(byC).sort((x,y)=>y[1]-x[1]).slice(0,15).map(([c,v])=>[c,v,cn(c),fmt(v)+' · '+pct(v/tot)]),k=>setCountry(k));
+  const g=aggCreatives(ads,st.c).sort(sorters.imp).slice(0,8);
+  $('#ovTop').innerHTML=g.map((x,i)=>card(x,i,st.c)).join('')||`<p class="mut">${esc(t('noMatch'))}</p>`;
+  const f={};ads.forEach(a=>{f[a.fmt]=f[a.fmt]||[0,0];f[a.fmt][0]++;f[a.fmt][1]+=impIn(a,st.c)});
+  bars($('#ovFmt'),Object.entries(f).sort((x,y)=>y[1][1]-x[1][1]).map(([k,v])=>[k,v[1],FMTn(k),t('impAds',{imp:fmt(v[1]),n:v[0]})]));
+  const tg={};ads.forEach(a=>a.tgt.forEach(x=>tg[x]=(tg[x]||0)+1));
+  bars($('#ovTgt'),Object.entries(tg).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([k,v])=>[k,v,TGn(k),t('nAds',{n:v})]));
+}
+
+function creatives(ads){
+  const g=aggCreatives(ads,st.c).sort(sorters[st.sort]);
+  $('#crTitle').textContent=t('crT')+(st.c?' · '+cn(st.c):'');
+  $('#crGrid').innerHTML=g.slice(0,st.crN).map((x,i)=>card(x,i,st.c)).join('')||`<p class="mut">${esc(t('noMatch'))}</p>`;
+  $('#crCount').textContent=t('showing',{a:Math.min(st.crN,g.length),b:g.length});
+  $('#crMore').style.display=st.crN<g.length?'':'none';
+}
+
+function countries(){
+  const ads=filtered(true);const by={};
+  ads.forEach(a=>{for(const [c,v] of Object.entries(a.dm)){const o=by[c]=by[c]||{imp:0,reach:0,n:0,crs:new Set()};o.imp+=v[0];o.reach+=v[1];o.n++;o.crs.add(a.cr)}});
+  const tot=Object.values(by).reduce((s,o)=>s+o.imp,0)||1;const rows=Object.entries(by).sort((x,y)=>y[1].imp-x[1].imp);
+  const max=rows[0]?.[1].imp||1;
+  $('#ctNote').textContent=t('ctNote',{n:rows.length});
+  $('#ctTable').innerHTML=`<thead><tr><th>${t('cCountry')}</th><th class="r">${t('cImp')}</th><th class="r">${t('cShare')}</th><th class="r">${t('cReach')}</th><th class="r">${t('cAds')}</th><th class="r">${t('cCr')}</th><th>${t('cTop')}</th></tr></thead><tbody>`+rows.map(([c,o])=>{
+    const best=aggCreatives(ads.filter(a=>a.dm[c]),c).sort(sorters.imp)[0];
+    return `<tr data-c="${esc(c)}"><td><b>${esc(cn(c))}</b></td><td class="r num"><span class="mini" style="width:${(o.imp/max*60).toFixed(0)}px"></span>${full(o.imp)}</td><td class="r num">${pct(o.imp/tot)}</td><td class="r num">${fmt(o.reach)}</td><td class="r num">${o.n}</td><td class="r num">${o.crs.size}</td><td><span style="display:flex;gap:8px;align-items:center">${thumbSm(best.cr)}<span class="hk">${esc(best.cr.hook.slice(0,60))}</span><span class="num">${fmt(best.imp)}</span></span></td></tr>`}).join('')+'</tbody>';
+  $('#ctTable').querySelectorAll('tr[data-c]').forEach(r=>r.onclick=()=>{setCountry(r.dataset.c);location.hash='creatives'});
+}
+
+function topByCountry(){
+  const ads=filtered(true);const cs={};ads.forEach(a=>Object.keys(a.dm).forEach(c=>cs[c]=(cs[c]||0)+a.dm[c][0]));
+  const totAll=Object.values(cs).reduce((x,y)=>x+y,0)||1;
+  const overall={};aggCreatives(ads,'').forEach(g=>overall[g.cr.id]=Object.values(g.ctry).reduce((x,y)=>x+y,0));
+  const mini=(g,tt)=>`<button class="tb" type="button" data-cr="${esc(g.cr.id)}">${thumbSm(g.cr)}<span><b class="num">${fmt(g.imp)}</b> <span class="mut">${pct(g.imp/tt)}</span><br><span class="hk">${esc(g.cr.hook.slice(0,48))}</span></span></button>`;
+  $('#tbcGrid').innerHTML=Object.entries(cs).sort((x,y)=>y[1]-x[1]).map(([c,tt])=>{const gs=aggCreatives(ads.filter(a=>a.dm[c]),c).sort(sorters.imp);const g=gs[0];
+    const idx=gs.filter(x=>x.imp>=Math.max(20000,tt*0.01)).map(x=>({x,r:(x.imp/tt)/((overall[x.cr.id]||1)/totAll)})).sort((a,b)=>b.r-a.r)[0];
+    return `<div class="cc tbc"><button class="im" type="button" data-cr="${esc(g.cr.id)}">${vis(g.cr)}<span class="rk top">${esc(cn(c))}</span></button><div class="bd"><div class="big num">${fmt(g.imp)} <small>${esc(t('ofT',{t:fmt(tt),p:pct(g.imp/tt)}))}</small></div><div class="hook">${esc(g.cr.hook)}</div>
+    <div class="sub">${esc(t('runners'))}</div>${gs.slice(1,3).map(x=>mini(x,tt)).join('')}
+    ${idx&&idx.r>1.15?`<div class="sub">${esc(t('overIdx',{r:idx.r.toLocaleString(loc(),{maximumFractionDigits:1})}))}</div>${mini(idx.x,tt)}`:''}</div></div>`}).join('');
+}
+
+function groupTable(el,ads,keyFn,label){
+  const m={};ads.forEach(a=>{const k=keyFn(a);if(!k)return;const o=m[k]=m[k]||{imp:0,n:0};o.imp+=impIn(a,st.c);o.n++});
+  const rows=Object.entries(m).sort((x,y)=>y[1].imp-x[1].imp).slice(0,25);
+  el.innerHTML=`<thead><tr><th>${esc(label)}</th><th class="r">${t('cImp')}</th><th class="r">${t('cAds')}</th><th class="r">${t('cPer')}</th></tr></thead><tbody>`+rows.map(([k,o])=>`<tr data-q="${esc(k)}"><td>${esc(k)}</td><td class="r num">${fmt(o.imp)}</td><td class="r num">${o.n}</td><td class="r num">${fmt(o.imp/o.n)}</td></tr>`).join('')+'</tbody>';
+}
+function messaging(ads){
+  groupTable($('#hookTable'),ads,a=>a.hook,t('cHook'));
+  groupTable($('#ctaTable'),ads,a=>a.cta,t('cCta'));
+  groupTable($('#lpTable'),ads,a=>a.lp,t('cLp'));
+  ['#hookTable','#ctaTable'].forEach(s=>$(s).querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{st.q=r.dataset.q.slice(0,60);$('#fQ').value=st.q;location.hash='creatives';render()}));
+}
+
+function accounts(ads){
+  const m={};ads.forEach(a=>{const o=m[a.adv]=m[a.adv]||{name:a.advName,payers:new Set(),imp:0,n:0,act:0,crs:new Set(),first:'9',last:''};o.payers.add(a.payer);o.imp+=impIn(a,st.c);o.n++;if(a.status==='ACTIVE')o.act++;o.crs.add(a.cr);if(a.start<o.first)o.first=a.start;if(a.last>o.last)o.last=a.last});
+  $('#advTable').innerHTML=`<thead><tr><th>${t('cAcc')}</th><th>${t('cPaid')}</th><th class="r">${t('cAds')}</th><th class="r">${t('cLive')}</th><th class="r">${t('cCr')}</th><th class="r">${t('cImp')}</th><th class="r">${t('cPer')}</th><th>${t('cActive')}</th></tr></thead><tbody>`+Object.entries(m).sort((x,y)=>y[1].imp-x[1].imp).map(([k,o])=>`<tr data-a="${esc(k)}"><td><b>${esc(o.name)}</b> <span class="mut">@${esc(k)}</span></td><td>${esc([...o.payers].join(', '))}</td><td class="r num">${o.n}</td><td class="r num">${o.act}</td><td class="r num">${o.crs.size}</td><td class="r num">${fmt(o.imp)}</td><td class="r num">${fmt(o.imp/o.n)}</td><td class="num">${dShort(o.first)} – ${dShort(o.last)}</td></tr>`).join('')+'</tbody>';
+  $('#advTable').querySelectorAll('tr[data-a]').forEach(r=>r.onclick=()=>{st.adv=r.dataset.a;$('#fAdv').value=st.adv;location.hash='creatives';render()});
+}
+
+const AC=[['cr','cCreative',a=>0],['adv','cAcc',a=>a.adv],['start','cLaunched',a=>a.start],['last','cLast',a=>a.last],['status','cStatus',a=>a.status],['fmt','cFmt',a=>a.fmt],['imp','cImp',a=>impIn(a,st.c)],['reach','cReach',a=>reachIn(a,st.c)],['nc','cCountries',a=>Object.keys(a.dm).length],['hook','cCopy',a=>a.hook]];
+function adsTable(ads){
+  const col=AC.find(c=>c[0]===st.adSort)||AC[6];const k=col[2];
+  const rows=[...ads].sort((x,y)=>{const a=k(x),b=k(y);return (a>b?1:a<b?-1:0)*st.adDir});
+  const per=50,pages=Math.max(1,Math.ceil(rows.length/per));st.adPage=Math.min(st.adPage,pages-1);
+  $('#adTable').innerHTML=`<thead><tr>${AC.map(c=>`<th data-k="${c[0]}" class="${['imp','reach','nc'].includes(c[0])?'r':''}">${t(c[1])}${st.adSort===c[0]?(st.adDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>`+
+  rows.slice(st.adPage*per,(st.adPage+1)*per).map(a=>{const cr=CRS[a.cr];return `<tr data-cr="${esc(a.cr)}"><td>${thumbSm(cr)}</td><td>@${esc(a.adv)}</td><td class="num">${dShort(a.start)}</td><td class="num">${dShort(a.last)}</td><td>${a.status==='ACTIVE'?`<b>${esc(STn(a.status))}</b>`:esc(STn(a.status))}</td><td>${esc(FMTn(a.fmt))}</td><td class="r num">${full(impIn(a,st.c))}</td><td class="r num">${full(reachIn(a,st.c))}</td><td class="r num">${Object.keys(a.dm).length}</td><td style="min-width:260px;max-width:420px">${esc(a.hook)}</td></tr>`}).join('')+'</tbody>';
+  $('#adPage').textContent=t('page',{a:st.adPage+1,b:pages,n:rows.length});
+  $('#adTable').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{if(st.adSort===th.dataset.k)st.adDir*=-1;else{st.adSort=th.dataset.k;st.adDir=['imp','reach','nc','start','last'].includes(th.dataset.k)?-1:1}renderView()});
+}
+
+function openCreative(id){
+  const cr=CRS[id];const ads=ADS.filter(a=>a.cr===id);const g=aggCreatives(ads,'')[0];
+  const variants={};ads.forEach(a=>{variants[a.text]=variants[a.text]||{n:0,imp:0};variants[a.text].n++;variants[a.text].imp+=a.imp});
+  const ctry=Object.entries(g.ctry).sort((x,y)=>y[1]-x[1]);
+  $('#dlgT').textContent=t('dlgT',{f:FMTn(cr.fmt),imp:fmt(g.imp),n:g.n});
+  $('#dlgB').innerHTML=`<div class="dl"><div>${cr.img?`<img src="${esc(cr.img)}" alt="">`:`<div class="cc" style="cursor:default"><div class="im">${vis(cr,600)}</div></div>`}${cr.video?`<p class="note">${esc(t('video'))}</p>`:''}${cr.card?`<p class="note">${esc(t('card'))}: <b>${esc(cr.card)}</b></p>`:''}
+  <h3 style="margin-top:16px">${esc(t('variants',{n:Object.keys(variants).length}))}</h3>${Object.entries(variants).sort((x,y)=>y[1].imp-x[1].imp).map(([tx,v])=>`<p class="copy">${esc(tx)}</p><p class="note" style="margin:-4px 0 12px">${esc(t('varLine',{n:v.n,imp:fmt(v.imp)}))}</p>`).join('')}</div>
+  <div><div class="mets" style="font-size:14px"><span>${t('dImp')}</span><b class="num">${full(g.imp)}</b><span>${t('dReach')}</span><b class="num">${full(g.reach)}</b><span>${t('dAds')}</span><b class="num">${esc(t('dAdsV',{n:g.n,a:g.active}))}</b><span>${t('dAcc')}</span><b>${esc([...g.advs].map(x=>'@'+x).join(', '))}</b><span>${t('dRan')}</span><b class="num">${dShort(g.first)} – ${dShort(g.last)}</b><span>${t('dDay')}</span><b class="num">${fmt(g.perday)}</b></div>
+  <h3 style="margin-top:18px">${t('dByC')}</h3><div class="bars" id="dlgC"></div>
+  <h3 style="margin-top:18px">${t('dList')}</h3><div class="scroll"><table><thead><tr><th>${t('cAcc')}</th><th>${t('cLaunched')}</th><th class="r">${t('cImpS')}</th><th>${t('cLinks')}</th></tr></thead><tbody>${ads.sort((x,y)=>y.imp-x.imp).map(a=>`<tr style="cursor:default"><td>@${esc(a.adv)}${a.status==='ACTIVE'?` · <b>${esc(t('liveW'))}</b>`:''}</td><td class="num">${dShort(a.start)}</td><td class="r num">${fmt(a.imp)}</td><td><a href="https://ads.x.com/ads-repository/ads/${esc(a.id)}" target="_blank" rel="noopener">${t('repo')}</a> · <a href="https://x.com/${esc(a.adv)}/status/${esc(a.id)}" target="_blank" rel="noopener">${t('post')}</a></td></tr>`).join('')}</tbody></table></div></div></div>`;
+  bars($('#dlgC'),ctry.map(([c,v])=>[c,v,cn(c),fmt(v)+' · '+pct(v/(g.imp||1))]));
+  $('#dlg').showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cr]');if(b&&!e.target.closest('a'))openCreative(b.dataset.cr)});
+$('#dlgX').onclick=()=>$('#dlg').close();$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+
+let view='overview';
+function renderView(){
+  const ads=filtered(false);
+  ({overview,creatives,countries:()=>countries(),'top-by-country':()=>topByCountry(),messaging,accounts,ads:adsTable})[view](ads);
+}
+function render(){
+  save();const ads=filtered(false);kpis(ads);
+  const sp={ACTIVE:t('pLive'),INACTIVE:t('pEnded'),AD_DELETED:t('pDeleted')};
+  const parts=[st.c&&cn(st.c),st.adv&&'@'+st.adv,st.fmt&&FMTn(st.fmt),st.status&&sp[st.status],st.period&&t('pLast',{n:st.period}),st.q&&t('pQ',{q:st.q})].filter(Boolean);
+  $('#scope').textContent=parts.length?t('scopeF',{p:parts.join(' · '),n:ads.length,t:ADS.length}):t('scopeAll',{t:ADS.length});
+  renderView();
+}
+function route(){view=(location.hash||'#overview').slice(1);if(!document.querySelector(`section[data-view="${view}"]`))view='overview';
+  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(ADS)renderView();}
+addEventListener('hashchange',route);
+
+function fillSelects(){
+  const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+  const byC={};ADS.forEach(a=>{for(const [c,v] of Object.entries(a.dm))byC[c]=(byC[c]||0)+v[0]});
+  $('#fCountry').innerHTML=opt('',t('allC'))+Object.entries(byC).sort((x,y)=>y[1]-x[1]).map(([c])=>opt(c,cn(c))).join('');
+  const advs={};ADS.forEach(a=>advs[a.adv]=(advs[a.adv]||0)+1);
+  $('#fAdv').innerHTML=opt('',t('allA'))+Object.entries(advs).sort((x,y)=>y[1]-x[1]).map(([k,n])=>opt(k,`@${k} (${n})`)).join('');
+  $('#fFmt').innerHTML=opt('',t('allF'))+[...new Set(ADS.map(a=>a.fmt))].map(f=>opt(f,FMTn(f))).join('');
+  $('#fStatus').innerHTML=opt('',t('all'))+opt('ACTIVE',t('stActive'))+opt('INACTIVE',t('stEnded'))+opt('AD_DELETED',t('stDeleted'));
+  $('#fPeriod').innerHTML=opt('',t('anyTime'))+[7,14,30].map(n=>opt(n,t('lastN',{n}))).join('');
+  [['#fCountry','c'],['#fAdv','adv'],['#fFmt','fmt'],['#fStatus','status'],['#fPeriod','period'],['#fQ','q']].forEach(([s,k])=>{$(s).value=st[k];if($(s).value!==String(st[k]))st[k]=''});
+}
+function applyStatic(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  $('#fQ').placeholder=t('ph');$('#dlgX').setAttribute('aria-label',t('close'));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+}
+function setLang(l){
+  LANG=l;try{localStorage.setItem('explee-lang',l)}catch(e){}
+  setFormatters();applyStatic();
+  if(ADS){fillSelects();headline();render();if($('#dlg').open)$('#dlg').close()}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+applyStatic();$('#headline').textContent=t('loading');
+
+const bind=(id,k,ev='change')=>$(id).addEventListener(ev,e=>{st[k]=e.target.value;st.crN=24;st.adPage=0;render()});
+bind('#fCountry','c');bind('#fAdv','adv');bind('#fFmt','fmt');bind('#fStatus','status');bind('#fPeriod','period');bind('#fQ','q','input');
+$('#reset').onclick=()=>{Object.assign(st,{c:'',adv:'',fmt:'',status:'',period:'',q:''});['#fCountry','#fAdv','#fFmt','#fStatus','#fPeriod','#fQ'].forEach(s=>$(s).value='');render()};
+$('#crSort').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sort=b.dataset.s;$('#crSort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));creatives(filtered(false));save()});
+$('#crMore').onclick=()=>{st.crN+=24;creatives(filtered(false))};
+$('#adPrev').onclick=()=>{st.adPage=Math.max(0,st.adPage-1);renderView()};$('#adNext').onclick=()=>{st.adPage++;renderView()};
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;CN=d.countries;CRS={};d.creatives.forEach(c=>CRS[c.id]=c);
+  ADS=d.ads.map(a=>({...a,dm:Object.fromEntries(a.del.map(([c,i,r])=>[c,[i,r]]))}));
+  TODAY=new Date(d.asOf+'T00:00:00');
+  fillSelects();
+  $('#crSort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.sort));
+  headline();route();render();
+}).catch(e=>{$('#headline').textContent=t('err');$('#lede').textContent=String(e)});
+}
+</script>
+</body>
+</html>
