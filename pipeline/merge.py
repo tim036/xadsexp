@@ -82,6 +82,25 @@ def landing(post):
     return post.get('cardDomain')
 
 
+def link_info(post):
+    """(full url, variant, ad group code) of the ad's link."""
+    from urllib.parse import parse_qs
+    for u in post.get('urls', []):
+        e = u.get('expanded') or ''
+        if not e:
+            continue
+        p = urlparse(e)
+        q = parse_qs(p.query)
+        variant = '(base)'
+        if q.get('funnel'):
+            variant = 'funnel=' + q['funnel'][0]
+        elif q.get('utm_campaign'):
+            variant = re.sub(r'_(ag|s)\d+.*$', '', q['utm_campaign'][0])
+        m = re.search(r'\b(?:tw|xp)-(ag\d+)', e) or re.search(r'_(ag\d+)', e)
+        return e, variant, (m.group(1) if m else None)
+    return None, None, None
+
+
 def tgt_list(ts):
     out = set()
     for t in ts or []:
@@ -288,6 +307,7 @@ def build_site(R, reg, ads_store, history, pulls):
             'del': [[d['country'], d['impressions'], d['reach']] for d in (a.get('delivery') or [])],
             'tgt': tgt_list(a.get('targeting')),
             'fs': a['_firstSeen'], 'ls': a['_lastSeen'],
+            'url': link_info(post)[0], 'lpv': link_info(post)[1], 'agc': link_info(post)[2],
             'h': [[x[0], x[1]] for x in history.get(ad_id, [])],
         })
     best = {}

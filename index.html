@@ -96,7 +96,7 @@ h3{font-size:18px;margin-bottom:10px}
 </style>
 <div class="tabs"><div class="wrap">
   <nav id="tabs" aria-label="Sections">
-    <a href="#overview" data-i="tOverview"></a><a href="#creatives" data-i="tCreatives"></a><a href="#countries" data-i="tCountries"></a><a href="#top-by-country" data-i="tTop"></a><a href="#messaging" data-i="tMessaging"></a><a href="#accounts" data-i="tAccounts"></a><a href="#ads" data-i="tAds"></a><a href="#cost" data-i="tCost"></a>
+    <a href="#overview" data-i="tOverview"></a><a href="#creatives" data-i="tCreatives"></a><a href="#countries" data-i="tCountries"></a><a href="#top-by-country" data-i="tTop"></a><a href="#messaging" data-i="tMessaging"></a><a href="#landing" data-i="tLanding"></a><a href="#accounts" data-i="tAccounts"></a><a href="#ads" data-i="tAds"></a><a href="#cost" data-i="tCost"></a>
   </nav>
   <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
 </div></div>
@@ -220,8 +220,28 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <div class="grid2" style="margin-top:16px">
     <div><h3 data-i="msgHooks"></h3><div class="scroll"><table class="stack" id="hookTable"></table></div></div>
     <div><h3 data-i="msgCta"></h3><div class="scroll"><table class="stack" id="ctaTable"></table></div>
-      <h3 style="margin-top:28px" data-i="msgLp"></h3><div class="scroll"><table class="stack" id="lpTable"></table></div></div>
+      <h3 style="margin-top:28px" data-i="msgLp"></h3><div class="scroll"><table class="stack" id="lpTableM"></table></div></div>
   </div>
+</section>
+
+<style>
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px}
+.mk div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mk b{display:block;font:700 22px/1.2 "Inter Tight",Inter,sans-serif}.mk span{font-size:12px;color:var(--mut)}
+tr.sel td{background:var(--card)}tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--coral)}
+.hm td.cell{text-align:right;font-size:13px;cursor:pointer;white-space:nowrap}.hm td.cell:hover{outline:2px solid var(--coral);outline-offset:-2px}
+.lpd{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,24px);margin:22px 0;scroll-margin-top:70px}
+.lpd .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+</style>
+<section data-view="landing">
+  <h2 data-i="lpT"></h2>
+  <p class="note" id="lpNote"></p>
+  <div class="mk" id="lpKpis"></div>
+  <div class="scroll"><table class="stack" id="lpTable"></table></div>
+  <div id="lpDetail"></div>
+  <h3 style="margin-top:28px" data-i="lpMatrixT"></h3>
+  <p class="note" data-i="lpMatrixN"></p>
+  <div class="scroll" style="margin-top:8px"><table class="hm" id="lpMatrix"></table></div>
 </section>
 
 <section data-view="accounts">
@@ -252,10 +272,12 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <div class="total num" id="costTotal"></div>
   <div class="presets" id="presets"><span data-i="scenario"></span><button type="button" data-p="low" data-i="pLow"></button><button type="button" data-p="base" data-i="pBase"></button><button type="button" data-p="high" data-i="pHigh"></button></div>
   <div class="scroll"><table class="stack" id="costTable"></table></div>
+  <div class="dls" style="margin-top:18px"><label style="display:flex;gap:10px;align-items:center"><span data-i="ctrL"></span><input class="cpmin" id="ctrIn" type="number" min="0" step="0.01" inputmode="decimal"> %</label><span class="note" data-i="ctrN"></span></div>
   <h3 style="margin-top:28px" data-i="srcT"></h3>
   <ul class="prose note" style="font-size:14px">
     <li><a href="https://blog.hootsuite.com/twitter-ads" target="_blank" rel="noopener">Hootsuite: X ads costs (CPM $2.09, 2025)</a></li>
     <li><a href="https://www.autotweet.io/statistics/x-twitter-advertising-statistics" target="_blank" rel="noopener">AutoTweet: X advertising statistics 2026 (CPM $5–9, B2B higher)</a></li>
+    <li><a href="https://circleboom.com/blog/ctr-click-through-rate/" target="_blank" rel="noopener">Circleboom / Focus Digital: average paid CTR on X 0.86% (Q4 2024 to Q4 2025)</a></li>
     <li><a href="https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/brazil" target="_blank" rel="noopener">Superads: Brazil CPM vs global (Meta, relative pricing)</a></li>
   </ul>
 </section>
@@ -298,6 +320,7 @@ ovCtyT:'Where the impressions went',ovCtyN:'Share of reported impressions by cou
 ovTopT:'Top 8 creatives',ovTopN:'Ranked by impressions under the current filters. Open a card for its copy, countries and every ad that used it.',
 tCost:'Cost model',kCost:'est. spend, avg CPM {cpm}',ledeCost:'At assumed CPMs that is {cost} in spend, an average CPM of {cpm}.',mCost:'Est. spend',sCost:'Est. spend',cCost:'Est. spend',dCost:'Est. spend',cTier:'Market group',cShareCost:'Share of spend',
 costT:'How spend is estimated',costIntro:"X does not publish spend in the Ads Repository, so every dollar figure in this portal is an estimate: each country's impressions multiplied by an assumed CPM (cost per 1,000 impressions). Change the CPMs below or pick a scenario, and every number in the portal updates.",costWhy:"Why these defaults: public 2025–2026 benchmarks put X's median CPM near $2 and broad-audience averages at $5–9, mostly from US campaigns. Explee's delivery looks like cheap, reach-optimized buying: 41% of impressions in Brazil, English-language targeting, very high volume per ad. So the base case sits below US benchmarks, with Brazil cheapest and Western and Nordic Europe most expensive.",costTotal:'Estimated total: {cost} at an average CPM of {cpm}',scenario:'Scenario',pLow:'Low',pBase:'Base',pHigh:'High',srcT:'Benchmarks used',tier_br:'Brazil',tier_west:'Western & Nordic EU',tier_south:'Southern EU',tier_east:'Central & Eastern EU',
+tLanding:'Landing pages',lpT:'Landing pages: where the ads send people',lpNote:'Every link in the ads, grouped by page. Visitors are estimated as impressions × CTR ({ctr}%, editable on the Cost model tab); the repository has no click data. Click a row for the page breakdown. All filters apply.',lpNone:'No link in the post',lpPages:'landing pages',lpTopShare:'top page share',lpVisT:'est. visitors (CTR {ctr}%)',lpCpcT:'avg est. CPC',cLp2:'Landing page',cVis:'Est. visitors',cCpc:'Est. CPC',cAg:'Ad groups',cLive2:'Live',cVariant:'Variant (funnel / campaign)',lpMatrixT:'Landing pages by country',lpMatrixN:'Impressions of each landing page per country. Darker means a bigger share of that page. Click a cell to filter by that country and open the page.',lpOpen:'Open page',lpFilter:'Filter whole portal to this page',lpClose:'Close',lpVariants:'Variants',lpWeeks:'Impressions by launch week',weekOf:'week of {d}',lpTopCr:'Top creatives sending traffic here',lpAccounts:'Accounts',ctrL:'CTR for visitor estimates',ctrN:'X paid average is about 0.86%. Low preset 0.5%, high 1.5%.',
 dl:'Download',dlMock:'Download post mockup',mockNote:'Text ad with no image of its own. This mockup is rebuilt from the ad copy and the link card X shows for its landing page.',dlOrig:'Download original ({d})',repoL:'Ad Repository',postL:'Post on X',postGone:'Post removed (account suspended)',allAdsL:'All {n} ads',dlZip:'Download all creatives, ranked (ZIP)',dlCsvCr:'Creatives ranking (CSV)',dlCsvAds:'All ads (CSV)',dlJson:'Full data (JSON)',dlT:'Downloads:',
 suspT:'Account suspended by X',suspD:'X suspended the account that posted this ad, so the post and its image are gone. Delivery numbers remain.',suspB:'suspended by X',perT:'Impressions period',pulledT:'Data pulled',daysN:'{n} days',pullsN:'Updates',sinceT:'+{v} since {d}',newSince:'New since last update',scopeLbl:'Filters',showingAll:'All {t} ads, period {p}',showingF:'{n} of {t} ads, period {p}',fDay:'launched {d}',fTgt:'targeting: {x}',fLp:'landing: {x}',clearAll:'Clear all',remove:'Remove',allInCountry:'All creatives in {c}',
 adT:'Ad {id}',aImp:'Impressions',aReach:'Unique users',aFreq:'Frequency',aCost:'Est. spend',aDates:'Impressions from / to',aSched:'Scheduled',aDays:'Days with impressions',aPerDay:'Impressions per day',aTgt:'Targeting',aCopy:'Copy',aHist:'Impressions at each update',aCreative:'Creative',openCr:'Open creative',aPaid:'Paid for by',aBrand:'Brand',aLp:'Landing page',none:'none',
@@ -317,7 +340,7 @@ adsT:'All ads',adsN:'Every ad record. Click a column to sort, click a row for de
 prev:'Previous',next:'Next',page:'Page {a} of {b} · {n} ads',
 dlgT:'{f} creative · {imp} impressions · {n} ads',video:'Video ad; the image is its poster frame.',card:'Link card',variants:'Copy variants ({n})',varLine:'{n} ads · {imp} impressions',
 dImp:'Impressions',dReach:'Unique users (summed)',dAds:'Ads',dAdsV:'{n} ({a} live)',dAcc:'Accounts',dRan:'Ran',dDay:'Per day',dByC:'Impressions by country',dList:'Ads using this creative',cImpS:'Impr.',cLinks:'Links',repo:'Repository',post:'Post',liveW:'live',close:'Close',
-foot:'Period: {p}. Source: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, search "explee"</a>, all {n} results, each ad\'s detail record read on {d}. Impressions and unique users come from the repository\'s delivery tables, which cover EU countries and Brazil only. Unique users is X\'s per-ad estimate; adding it across ads double-counts people who saw several ads. Creatives are grouped by identical image or video; text-only posts are grouped by identical copy. Spend figures are estimates from assumed CPMs (see Cost model).',
+foot:'Period: {p}. Source: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, search "explee"</a>, all {n} results, each ad\'s detail record read on {d}. Impressions and unique users come from the repository\'s delivery tables, which cover EU countries and Brazil only. Unique users is X\'s per-ad estimate; adding it across ads double-counts people who saw several ads. Creatives are grouped by identical image or video; text-only posts are grouped by identical copy. Spend figures are estimates from assumed CPMs, visitors from an assumed CTR (see Cost model).',
 err:'Could not load the ad data',
 FMT:{IMAGE:'Image',VIDEO:'Video',TEXT:'Text post',GIF:'GIF',DELETED:'Deleted ad'},STAT:{ACTIVE:'Live',INACTIVE:'Ended',AD_DELETED:'Deleted'},TGT:{}},
 ru:{docTitle:'Реклама Explee в X: аналитика',tOverview:'Обзор',tCreatives:'Креативы',tCountries:'Страны',tTop:'Лучший креатив по странам',tMessaging:'Тексты',tAccounts:'Аккаунты',tAds:'Все объявления',
@@ -334,6 +357,7 @@ ovCtyT:'Куда ушли показы',ovCtyN:'Доля показов по с�
 ovTopT:'Топ-8 креативов',ovTopN:'Рейтинг по показам с учётом фильтров. Откройте карточку, чтобы увидеть тексты, страны и все объявления с этим креативом.',
 tCost:'Стоимость',kCost:'оценка затрат, CPM {cpm}',ledeCost:'По предполагаемым CPM это {cost} затрат, средний CPM {cpm}.',mCost:'Затраты',sCost:'Затраты',cCost:'Затраты',dCost:'Затраты',cTier:'Группа рынков',cShareCost:'Доля затрат',
 costT:'Как считается стоимость',costIntro:'X не раскрывает расходы в репозитории, поэтому все суммы в портале оценочные: показы в каждой стране умножаются на предполагаемый CPM (цена 1000 показов). Измените CPM ниже или выберите сценарий, и все цифры в портале пересчитаются.',costWhy:'Почему такие значения: публичные бенчмарки 2025–2026 дают медианный CPM в X около $2 и $5–9 для широких аудиторий, в основном по кампаниям в США. Доставка Explee похожа на дешёвую закупку на охват: 41% показов в Бразилии, таргетинг по английскому языку, очень большой объём на объявление. Поэтому базовый сценарий ниже американских бенчмарков: дешевле всего Бразилия, дороже всего Западная и Северная Европа.',costTotal:'Итого оценочно: {cost} при среднем CPM {cpm}',scenario:'Сценарий',pLow:'Низкий',pBase:'Базовый',pHigh:'Высокий',srcT:'Использованные бенчмарки',tier_br:'Бразилия',tier_west:'Западная и Северная Европа',tier_south:'Южная Европа',tier_east:'Центральная и Восточная Европа',
+tLanding:'Посадочные страницы',lpT:'Посадочные страницы: куда ведёт реклама',lpNote:'Все ссылки из объявлений, сгруппированные по страницам. Посетители оценочные: показы × CTR ({ctr}%, меняется на вкладке «Стоимость»); данных о кликах в репозитории нет. Нажмите на строку, чтобы открыть разбор страницы. Все фильтры действуют.',lpNone:'Без ссылки в посте',lpPages:'посадочных страниц',lpTopShare:'доля главной страницы',lpVisT:'оценка посетителей (CTR {ctr}%)',lpCpcT:'средний CPC (оценка)',cLp2:'Страница',cVis:'Посетители (оценка)',cCpc:'CPC (оценка)',cAg:'Группы объявлений',cLive2:'Активно',cVariant:'Вариант (воронка / кампания)',lpMatrixT:'Посадочные страницы по странам',lpMatrixN:'Показы каждой страницы по странам. Чем темнее, тем больше доля этой страны для страницы. Нажмите на ячейку, чтобы отфильтровать по стране и открыть страницу.',lpOpen:'Открыть страницу',lpFilter:'Отфильтровать весь портал по этой странице',lpClose:'Закрыть',lpVariants:'Варианты',lpWeeks:'Показы по неделе запуска',weekOf:'неделя с {d}',lpTopCr:'Лучшие креативы, ведущие сюда',lpAccounts:'Аккаунты',ctrL:'CTR для оценки посетителей',ctrN:'Средний CTR платной рекламы в X около 0,86%. Низкий сценарий 0,5%, высокий 1,5%.',
 dl:'Скачать',dlMock:'Скачать макет поста',mockNote:'Текстовое объявление без своей картинки. Макет собран из текста объявления и карточки ссылки, которую X показывает для его страницы.',dlOrig:'Скачать оригинал ({d})',repoL:'Ad Repository',postL:'Пост в X',postGone:'Пост удалён (аккаунт заблокирован)',allAdsL:'Все объявления ({n})',dlZip:'Скачать все креативы по рейтингу (ZIP)',dlCsvCr:'Рейтинг креативов (CSV)',dlCsvAds:'Все объявления (CSV)',dlJson:'Все данные (JSON)',dlT:'Скачать:',
 suspT:'Аккаунт заблокирован в X',suspD:'X заблокировал аккаунт, который публиковал это объявление, поэтому пост и картинка недоступны. Цифры показов сохранились.',suspB:'заблокирован в X',perT:'Период показов',pulledT:'Данные собраны',daysN:'{n} дн.',pullsN:'Обновлений',sinceT:'+{v} с {d}',newSince:'Новые с прошлого обновления',scopeLbl:'Фильтры',showingAll:'Все объявления: {t}, период {p}',showingF:'Объявлений: {n} из {t}, период {p}',fDay:'запуск {d}',fTgt:'таргетинг: {x}',fLp:'страница: {x}',clearAll:'Сбросить всё',remove:'Убрать',allInCountry:'Все креативы: {c}',
 adT:'Объявление {id}',aImp:'Показы',aReach:'Уник. пользователи',aFreq:'Частота',aCost:'Затраты',aDates:'Показы с / по',aSched:'Запланировано',aDays:'Дней с показами',aPerDay:'Показов в день',aTgt:'Таргетинг',aCopy:'Текст',aHist:'Показы на каждом обновлении',aCreative:'Креатив',openCr:'Открыть креатив',aPaid:'Оплачено',aBrand:'Бренд',aLp:'Страница',none:'нет',
@@ -353,7 +377,7 @@ adsT:'Все объявления',adsN:'Все записи. Нажмите н�
 prev:'Назад',next:'Далее',page:'Стр. {a} из {b} · объявлений: {n}',
 dlgT:'{f} · показов: {imp} · объявлений: {n}',video:'Видео; показан кадр-обложка.',card:'Карточка ссылки',variants:'Варианты текста ({n})',varLine:'объявлений: {n} · показов: {imp}',
 dImp:'Показы',dReach:'Уник. пользователи (сумма)',dAds:'Объявления',dAdsV:'{n} (активно: {a})',dAcc:'Аккаунты',dRan:'Период',dDay:'В день',dByC:'Показы по странам',dList:'Объявления с этим креативом',cImpS:'Показы',cLinks:'Ссылки',repo:'Репозиторий',post:'Пост',liveW:'активно',close:'Закрыть',
-foot:'Период: {p}. Источник: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, поиск «explee»</a>, все результаты ({n}); карточка каждого объявления прочитана {d}. Показы и уникальные пользователи взяты из таблиц доставки репозитория, которые охватывают только страны ЕС и Бразилию. Уникальные пользователи: оценка X по каждому объявлению; при сложении по объявлениям люди, видевшие несколько объявлений, считаются повторно. Креативы сгруппированы по одинаковому изображению или видео, текстовые посты по одинаковому тексту. Суммы затрат оценочные, по предполагаемым CPM (см. вкладку «Стоимость»).',
+foot:'Период: {p}. Источник: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, поиск «explee»</a>, все результаты ({n}); карточка каждого объявления прочитана {d}. Показы и уникальные пользователи взяты из таблиц доставки репозитория, которые охватывают только страны ЕС и Бразилию. Уникальные пользователи: оценка X по каждому объявлению; при сложении по объявлениям люди, видевшие несколько объявлений, считаются повторно. Креативы сгруппированы по одинаковому изображению или видео, текстовые посты по одинаковому тексту. Суммы затрат оценочные, по предполагаемым CPM, посетители по предполагаемому CTR (см. вкладку «Стоимость»).',
 err:'Не удалось загрузить данные',
 FMT:{IMAGE:'Изображение',VIDEO:'Видео',TEXT:'Текстовый пост',GIF:'GIF',DELETED:'Удалённое объявление'},STAT:{ACTIVE:'Активно',INACTIVE:'Завершено',AD_DELETED:'Удалено'},
 TGT:{'Language: English':'Язык: английский','Excludes a custom audience':'Исключена своя аудитория','Uses a custom audience':'Своя аудитория','Operating system: Desktop':'ОС: десктоп','Location list':'Список стран','Follower-based audience':'Аудитория по подписчикам','Keywords':'Ключевые слова'}}
@@ -377,6 +401,7 @@ const TIER_OF={BR:'br'};'DE FR NL BE AT IE LU DK SE FI'.split(' ').forEach(c=>TI
 const TIERS=['br','west','south','east'];
 const PRESETS={low:{br:.5,west:1.8,south:1.1,east:.7},base:{br:.8,west:3,south:1.8,east:1.2},high:{br:1.5,west:5.5,south:3.2,east:2.2}};
 let CPM={...PRESETS.base};try{const sv=JSON.parse(localStorage.getItem('explee-cpm')||'null');if(sv&&TIERS.every(k=>typeof sv[k]==='number'&&sv[k]>=0))CPM=sv}catch(e){}
+const CTRP={low:.5,base:.86,high:1.5};let CTR=.86;try{const v=parseFloat(localStorage.getItem('explee-ctr'));if(isFinite(v)&&v>0)CTR=v}catch(e){}
 const tierOf=c=>TIER_OF[c]||'west';const cpmOf=c=>CPM[tierOf(c)];
 const usd=n=>'$'+NF.format(Math.round(n));const money=n=>'≈ '+usd(n);const cpmTxt=n=>'$'+n.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
 const costIn=(a,c)=>c?(a.dm[c]?.[0]||0)*cpmOf(c)/1000:a.cost;
@@ -554,9 +579,9 @@ function groupTable(el,ads,keyFn,label){
 function messaging(ads){
   groupTable($('#hookTable'),ads,a=>a.hook,t('cHook'));
   groupTable($('#ctaTable'),ads,a=>a.cta,t('cCta'));
-  groupTable($('#lpTable'),ads,a=>a.lp,t('cLp'));
+  groupTable($('#lpTableM'),ads,a=>a.lp,t('cLp'));
   ['#hookTable','#ctaTable'].forEach(s=>$(s).querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{st.q=r.dataset.q.slice(0,60);$('#fQ').value=st.q;render();goto('creatives')}));
-  $('#lpTable').querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{st.lp=r.dataset.q;render();goto('creatives')});
+  $('#lpTableM').querySelectorAll('tr[data-q]').forEach(r=>r.onclick=()=>{lpSel=r.dataset.q;goto('landing');setTimeout(()=>$('#lpDetail').scrollIntoView({behavior:'smooth'}),80)});
 }
 
 function accounts(ads){
@@ -608,7 +633,7 @@ function openAd(id){
   if(a.h.length>1)bars($('#dlgH'),a.h.map(([d,i])=>[d,i,dLong(d),fmt(i)]));
   $('#dlgB').querySelectorAll('[data-fadv]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.adv=b.dataset.fadv;$('#fAdv').value=st.adv;render();goto('creatives')});
   $('#dlgB').querySelectorAll('[data-ftgt]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.tgt=b.dataset.ftgt;render();goto('creatives')});
-  $('#dlgB').querySelectorAll('[data-flp]').forEach(b=>b.onclick=()=>{$('#dlg').close();st.lp=b.dataset.flp;render();goto('creatives')});
+  $('#dlgB').querySelectorAll('[data-flp]').forEach(b=>b.onclick=()=>{$('#dlg').close();lpSel=b.dataset.flp;goto('landing');setTimeout(()=>$('#lpDetail').scrollIntoView({behavior:'smooth'}),80)});
   if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;
 }
 document.addEventListener('click',e=>{if(e.target.closest('a'))return;const ad=e.target.closest('[data-ad]');if(ad){openAd(ad.dataset.ad);return}const b=e.target.closest('[data-cr]');if(b)openCreative(b.dataset.cr)});
@@ -618,6 +643,7 @@ function costView(){
   const ads=filtered(true);const by={};TIERS.forEach(k=>by[k]={imp:0,cs:new Set()});
   ads.forEach(a=>a.del.forEach(([c,i])=>{const k=tierOf(c);by[k].imp+=i;by[k].cs.add(c)}));
   const tot=TIERS.reduce((x,k)=>x+by[k].imp*CPM[k]/1000,0),imp=TIERS.reduce((x,k)=>x+by[k].imp,0);
+  $('#ctrIn').value=CTR;
   $('#costTotal').textContent=t('costTotal',{cost:money(tot),cpm:cpmTxt(imp?tot/imp*1000:0)});
   const pk=Object.keys(PRESETS).find(k=>TIERS.every(x=>PRESETS[k][x]===CPM[x]));
   document.querySelectorAll('#presets [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
@@ -626,12 +652,61 @@ function costView(){
   $('#costTable').querySelectorAll('input[data-t]').forEach(inp=>inp.addEventListener('change',()=>{const v=parseFloat(String(inp.value).replace(',','.'));if(isFinite(v)&&v>=0){CPM[inp.dataset.t]=v;applyCpm()}else inp.value=CPM[inp.dataset.t]}));
 }
 function applyCpm(){try{localStorage.setItem('explee-cpm',JSON.stringify(CPM))}catch(e){}recost();headline();render()}
-document.querySelectorAll('#presets [data-p]').forEach(b=>b.onclick=()=>{CPM={...PRESETS[b.dataset.p]};applyCpm()});
+document.querySelectorAll('#presets [data-p]').forEach(b=>b.onclick=()=>{CPM={...PRESETS[b.dataset.p]};CTR=CTRP[b.dataset.p];try{localStorage.setItem('explee-ctr',CTR)}catch(e){}applyCpm()});
+$('#ctrIn').addEventListener('change',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(isFinite(v)&&v>0){CTR=v;try{localStorage.setItem('explee-ctr',CTR)}catch(e){}render()}else e.target.value=CTR});
+
+let lpSel=null,lpSort='imp',lpDir=-1;
+const LPN=k=>k==='__none'?t('lpNone'):k;
+function lpAgg(ads){const m={};
+  ads.forEach(a=>{const k=a.lp||'__none';const o=m[k]=m[k]||{k,imp:0,reach:0,cost:0,n:0,act:0,crs:new Set(),ag:new Set(),advs:{},cs:{},vars:{},weeks:{},first:'9',last:''};
+    const i=impIn(a,st.c);o.imp+=i;o.reach+=reachIn(a,st.c);o.cost+=costIn(a,st.c);o.n++;if(a.status==='ACTIVE')o.act++;o.crs.add(a.cr);if(a.agc)o.ag.add(a.agc);
+    o.advs[a.adv]=(o.advs[a.adv]||0)+i;for(const [c,v] of Object.entries(a.dm))o.cs[c]=(o.cs[c]||0)+v[0];
+    const vk=a.lpv||'(base)';const vo=o.vars[vk]=o.vars[vk]||{imp:0,n:0,cost:0};vo.imp+=i;vo.n++;vo.cost+=costIn(a,st.c);
+    if(a.start){const d=new Date(a.start+'T00:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));const wk=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;o.weeks[wk]=(o.weeks[wk]||0)+i}
+    if(a.start&&a.start<o.first)o.first=a.start;if(a.last>o.last)o.last=a.last});
+  return Object.values(m).map(o=>Object.assign(o,{vis:o.imp*CTR/100,cpc:o.imp?o.cost/(o.imp*CTR/100):0}));
+}
+const LPC=[['k','cLp2',o=>o.k],['imp','cImp',o=>o.imp],['share','cShare',o=>o.imp],['reach','cReach',o=>o.reach],['vis','cVis',o=>o.vis],['cost','cCost',o=>o.cost],['cpc','cCpc',o=>o.cpc],['n','cAds',o=>o.n],['act','cLive2',o=>o.act],['crs','cCr',o=>o.crs.size],['ag','cAg',o=>o.ag.size],['first','cActive',o=>o.first]];
+const cpcTxt=v=>'$'+v.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
+function landing(ads){
+  const rows=lpAgg(ads);const col=LPC.find(c=>c[0]===lpSort)||LPC[1];
+  rows.sort((x,y)=>{const a=col[2](x),b=col[2](y);return (a>b?1:a<b?-1:0)*lpDir});
+  const tot=rows.reduce((x,o)=>x+o.imp,0)||1,vis=rows.reduce((x,o)=>x+o.vis,0),cost=rows.reduce((x,o)=>x+o.cost,0);
+  const real=rows.filter(o=>o.k!=='__none');const top=[...real].sort((a,b)=>b.imp-a.imp)[0];
+  $('#lpNote').textContent=t('lpNote',{ctr:CTR.toLocaleString(loc())});
+  $('#lpKpis').innerHTML=[[real.length,t('lpPages')],[top?pct(top.imp/tot):'—',t('lpTopShare')+(top?' ('+top.k+')':'')],[fmt(vis),t('lpVisT',{ctr:CTR.toLocaleString(loc())})],[vis?cpcTxt(cost/vis):'—',t('lpCpcT')],[usd(cost),t('kCost',{cpm:cpmTxt(tot>1?cost/tot*1000:0)})]].map(([b,l])=>`<div><b class="num">${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#lpTable').innerHTML=`<thead><tr>${LPC.map(c=>`<th data-k="${c[0]}" class="${c[0]==='k'?'':'r'}">${t(c[1])}${lpSort===c[0]?(lpDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>`+rows.map(o=>`<tr data-lp="${esc(o.k)}" class="${o.k===lpSel?'sel':''}"><td><b>${esc(LPN(o.k))}</b></td><td class="r num">${fmt(o.imp)}</td><td class="r num">${pct(o.imp/tot)}</td><td class="r num">${fmt(o.reach)}</td><td class="r num">${fmt(o.vis)}</td><td class="r num">${money(o.cost)}</td><td class="r num">${o.vis?cpcTxt(o.cpc):'—'}</td><td class="r num">${o.n}</td><td class="r num">${o.act}</td><td class="r num">${o.crs.size}</td><td class="r num">${o.ag.size}</td><td class="num">${dShort(o.first)} – ${dShort(o.last)}</td></tr>`).join('')+'</tbody>';
+  $('#lpTable').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{if(lpSort===th.dataset.k)lpDir*=-1;else{lpSort=th.dataset.k;lpDir=th.dataset.k==='k'?1:-1}landing(filtered(false))});
+  $('#lpTable').querySelectorAll('tr[data-lp]').forEach(r=>r.onclick=()=>{lpSel=lpSel===r.dataset.lp?null:r.dataset.lp;landing(filtered(false));if(lpSel)$('#lpDetail').scrollIntoView({behavior:'smooth',block:'start'})});
+  // matrix
+  const cAll={};rows.forEach(o=>Object.entries(o.cs).forEach(([c,v])=>cAll[c]=(cAll[c]||0)+v));
+  const topC=Object.entries(cAll).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+  const byImp=[...rows].sort((a,b)=>b.imp-a.imp);
+  $('#lpMatrix').innerHTML=`<thead><tr><th>${t('cLp2')}</th>${topC.map(c=>`<th class="r">${esc(cn(c))}</th>`).join('')}</tr></thead><tbody>`+byImp.map(o=>{const rowTot=Object.values(o.cs).reduce((a,b)=>a+b,0)||1;return `<tr style="cursor:default"><td><b>${esc(LPN(o.k))}</b></td>${topC.map(c=>{const v=o.cs[c]||0,sh=v/rowTot;return `<td class="cell num" data-lp="${esc(o.k)}" data-c="${esc(c)}" style="background:color-mix(in srgb,var(--bar) ${Math.round(Math.min(1,sh*2.2)*85)}%,transparent);color:${sh>.25?'#fff':'inherit'}" title="${esc(pct(sh))}">${v?fmt(v):'·'}</td>`}).join('')}</tr>`}).join('')+'</tbody>';
+  $('#lpMatrix').querySelectorAll('td.cell').forEach(td=>td.onclick=()=>{lpSel=td.dataset.lp;setCountry(td.dataset.c)});
+  // detail
+  const o=rows.find(x=>x.k===lpSel);
+  if(!o){$('#lpDetail').innerHTML='';return}
+  const vars=Object.entries(o.vars).sort((a,b)=>b[1].imp-a[1].imp);
+  const crs=aggCreatives(ads.filter(a=>(a.lp||'__none')===o.k),st.c).sort(sorters.imp).slice(0,8);
+  $('#lpDetail').innerHTML=`<div class="lpd"><div class="top"><h3 style="margin:0">${esc(LPN(o.k))}</h3><div class="dls" style="margin:0">${o.k!=='__none'?`<a class="btn" href="https://${esc(o.k)}" target="_blank" rel="noopener">${esc(t('lpOpen'))} ↗</a><button type="button" class="btn2" id="lpF" style="background:none;cursor:pointer">${esc(t('lpFilter'))}</button>`:''}<button type="button" class="btn2" id="lpX" style="background:none;cursor:pointer">${esc(t('lpClose'))}</button></div></div>
+  <div class="mk">${[[fmt(o.imp),t('kImp')+(st.c?' · '+cn(st.c):'')],[pct(o.imp/tot),t('cShare')],[fmt(o.reach),t('kReach')],[fmt(o.vis),t('lpVisT',{ctr:CTR.toLocaleString(loc())})],[usd(o.cost),t('cCost')],[o.vis?cpcTxt(o.cpc):'—',t('cCpc')],[`${o.n} (${o.act})`,t('cAds')+' ('+t('cLive2').toLowerCase()+')'],[o.crs.size,t('cCr')],[o.ag.size,t('cAg')],[`${dShort(o.first)} – ${dShort(o.last)}`,t('cActive')]].map(([b,l])=>`<div><b class="num">${esc(b)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  <div class="grid2"><div><h3>${esc(t('lpVariants'))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${t('cVariant')}</th><th class="r">${t('cImp')}</th><th class="r">${t('cVis')}</th><th class="r">${t('cAds')}</th><th class="r">${t('cPer')}</th></tr></thead><tbody>${vars.map(([k,v])=>`<tr style="cursor:default"><td>${esc(k)}</td><td class="r num">${fmt(v.imp)}</td><td class="r num">${fmt(v.imp*CTR/100)}</td><td class="r num">${v.n}</td><td class="r num">${fmt(v.imp/v.n)}</td></tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:22px">${esc(t('lpWeeks'))}</h3><div class="bars" id="lpW"></div>
+    <h3 style="margin-top:22px">${esc(t('lpAccounts'))}</h3><div class="bars" id="lpA"></div></div>
+  <div><h3>${esc(t('dByC'))}</h3><div class="bars" id="lpC"></div></div></div>
+  <h3 style="margin-top:22px">${esc(t('lpTopCr'))}</h3><div class="cgrid" style="margin-top:10px">${crs.map((g,i)=>card(g,i,st.c)).join('')}</div></div>`;
+  bars($('#lpC'),Object.entries(o.cs).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[c,v,cn(c),fmt(v)+' · '+fmt(v*CTR/100)+' '+t('cVis').toLowerCase()]),k=>setCountry(k));
+  bars($('#lpW'),Object.entries(o.weeks).sort().map(([w,v])=>[w,v,t('weekOf',{d:dShort(w)}),fmt(v)]));
+  bars($('#lpA'),Object.entries(o.advs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,'@'+k,fmt(v)]),k=>{st.adv=k;$('#fAdv').value=k;render()});
+  $('#lpX').onclick=()=>{lpSel=null;landing(filtered(false))};
+  const f=$('#lpF');if(f)f.onclick=()=>{st.lp=o.k;render();goto('creatives')};
+}
 
 let view='overview';
 function renderView(){
   const ads=filtered(false);
-  ({overview,creatives,countries:()=>countries(),'top-by-country':()=>topByCountry(),messaging,accounts,ads:adsTable,cost:()=>costView()})[view](ads);
+  ({overview,creatives,countries:()=>countries(),'top-by-country':()=>topByCountry(),messaging,accounts,ads:adsTable,cost:()=>costView(),landing})[view](ads);
 }
 function render(){
   save();const ads=filtered(false);kpis(ads);
