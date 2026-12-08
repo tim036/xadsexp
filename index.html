@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explee X Ads Portal</title>
+<meta property="og:title" content="Explee X Ads Portal">
+<meta property="og:description" content="Every Explee ad in the X Ads Repository: top creatives, countries, messaging and accounts.">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="An analytics portal for every Explee ad found in the X Ads Repository, in Russian or English with a language switch. It ranks creatives by impressions and reach, breaks delivery down by country, shows the top creative in each country, and lists every ad with its copy, dates and targeting. Dark green header, creative gallery cards and sortable tables, like an ad library or competitor ad tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
@@ -234,7 +237,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const I18N={
-en:{tOverview:'Overview',tCreatives:'Creatives',tCountries:'Countries',tTop:'Top creative per country',tMessaging:'Messaging',tAccounts:'Accounts',tAds:'All ads',
+en:{docTitle:'Explee X Ads Portal',tOverview:'Overview',tCreatives:'Creatives',tCountries:'Countries',tTop:'Top creative per country',tMessaging:'Messaging',tAccounts:'Accounts',tAds:'All ads',
 fCountry:'Country',fAccount:'Account',fFormat:'Format',fStatus:'Status',fLaunched:'Launched',fSearch:'Search copy',ph:'e.g. $30 free',reset:'Reset',
 allC:'All countries',allA:'All accounts',allF:'All formats',all:'All',stActive:'Active now',stEnded:'Ended',stDeleted:'Deleted',anyTime:'Any time',lastN:'Last {n} days',
 eyebrow:'X Ads Repository · search "explee" · data pulled {d}',loading:"Loading Explee's ads…",
@@ -265,7 +268,7 @@ dImp:'Impressions',dReach:'Unique users (summed)',dAds:'Ads',dAdsV:'{n} ({a} liv
 foot:'Source: <a href="https://ads.x.com/ads-repository?q=explee" target="_blank" rel="noopener">X Ads Repository, search "explee"</a>, all {n} results, each ad\'s detail record read on {d}. Impressions and unique users come from the repository\'s delivery tables, which cover EU countries and Brazil only. Unique users is X\'s per-ad estimate; adding it across ads double-counts people who saw several ads. Creatives are grouped by identical image or video; text-only posts are grouped by identical copy.',
 err:'Could not load the ad data',
 FMT:{IMAGE:'Image',VIDEO:'Video',TEXT:'Text post',GIF:'GIF',DELETED:'Deleted ad'},STAT:{ACTIVE:'Live',INACTIVE:'Ended',AD_DELETED:'Deleted'},TGT:{}},
-ru:{tOverview:'Обзор',tCreatives:'Креативы',tCountries:'Страны',tTop:'Лучший креатив по странам',tMessaging:'Тексты',tAccounts:'Аккаунты',tAds:'Все объявления',
+ru:{docTitle:'Реклама Explee в X: аналитика',tOverview:'Обзор',tCreatives:'Креативы',tCountries:'Страны',tTop:'Лучший креатив по странам',tMessaging:'Тексты',tAccounts:'Аккаунты',tAds:'Все объявления',
 fCountry:'Страна',fAccount:'Аккаунт',fFormat:'Формат',fStatus:'Статус',fLaunched:'Запуск',fSearch:'Поиск по тексту',ph:'например, $30 free',reset:'Сбросить',
 allC:'Все страны',allA:'Все аккаунты',allF:'Все форматы',all:'Все',stActive:'Активные',stEnded:'Завершённые',stDeleted:'Удалённые',anyTime:'За всё время',lastN:'За {n} дн.',
 eyebrow:'X Ads Repository · поиск «explee» · данные на {d}',loading:'Загружаю рекламу Explee…',
@@ -299,7 +302,9 @@ FMT:{IMAGE:'Изображение',VIDEO:'Видео',TEXT:'Текстовый 
 TGT:{'Language: English':'Язык: английский','Excludes a custom audience':'Исключена своя аудитория','Uses a custom audience':'Своя аудитория','Operating system: Desktop':'ОС: десктоп','Location list':'Список стран','Follower-based audience':'Аудитория по подписчикам','Keywords':'Ключевые слова'}}
 };
 let LANG='ru';
-try{const s=localStorage.getItem('explee-lang');LANG=s||((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en')}catch(e){}
+const urlLang=(()=>{const m=location.pathname.match(/^\/(ru|en)(\/|$)/);if(m)return m[1];try{const q=new URLSearchParams(location.search).get('lang');return q==='ru'||q==='en'?q:null}catch(e){return null}})();
+try{const s=localStorage.getItem('explee-lang');LANG=urlLang||s||((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en')}catch(e){LANG=urlLang||'ru'}
+const ownSite=/\.railway\.app$/.test(location.hostname)||location.hostname==='localhost';
 if(!I18N[LANG])LANG='ru';
 const t=(k,v)=>{let s=I18N[LANG][k]??I18N.en[k]??k;if(v)for(const [a,b] of Object.entries(v))s=s.split('{'+a+'}').join(b);return s};
 const loc=()=>LANG==='ru'?'ru-RU':'en-US';
@@ -529,18 +534,20 @@ function fillSelects(){
   [['#fCountry','c'],['#fAdv','adv'],['#fFmt','fmt'],['#fStatus','status'],['#fPeriod','period'],['#fQ','q']].forEach(([s,k])=>{$(s).value=st[k];if($(s).value!==String(st[k]))st[k]=''});
 }
 function applyStatic(){
-  document.documentElement.lang=LANG;
+  document.documentElement.lang=LANG;document.title=t('docTitle');
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   $('#fQ').placeholder=t('ph');$('#dlgX').setAttribute('aria-label',t('close'));
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
 }
 function setLang(l){
   LANG=l;try{localStorage.setItem('explee-lang',l)}catch(e){}
+  if(ownSite){try{history.replaceState(null,'','/'+l+location.hash)}catch(e){}}
   setFormatters();applyStatic();
   if(ADS){fillSelects();headline();render();if($('#dlg').open)$('#dlg').close()}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 applyStatic();$('#headline').textContent=t('loading');
+if(ownSite&&!urlLang){try{history.replaceState(null,'','/'+LANG+location.search+location.hash)}catch(e){}}
 
 const bind=(id,k,ev='change')=>$(id).addEventListener(ev,e=>{st[k]=e.target.value;st.crN=24;st.adPage=0;render()});
 bind('#fCountry','c');bind('#fAdv','adv');bind('#fFmt','fmt');bind('#fStatus','status');bind('#fPeriod','period');bind('#fQ','q','input');
